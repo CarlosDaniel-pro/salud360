@@ -40,7 +40,33 @@ export class AuthService {
     return localStorage.getItem('rol') || '';
   }
 
+  getToken(): string | null {
+    return localStorage.getItem('token');
+  }
+
+  // Lee la fecha de vencimiento del token. No valida la firma: eso lo hace el servidor.
+  sesionVigente(): boolean {
+    const token = this.getToken();
+    if (!token) return false;
+    try {
+      const datos = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(atob(datos)).exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
+  }
+
+  rutaInicio(): string {
+    switch (this.getRol()) {
+      case 'Admin': return '/admin/inicio';
+      case 'Medico': return '/medico/agenda';
+      case 'Recepcionista': return '/recepcionista/agenda';
+      default: return '/login';
+    }
+  }
+
+  // Solo borra los datos de la sesión, no todo el almacenamiento del navegador.
   cerrarSesion() {
-    localStorage.clear();
+    ['token', 'usuario', 'rol'].forEach((clave) => localStorage.removeItem(clave));
   }
 }
