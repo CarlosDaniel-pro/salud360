@@ -1,0 +1,61 @@
+ion-content {
+    --background: #e8f2eb;
+}
+
+.contenedor {
+    padding: 15px;
+}
+
+.bienvenida {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.bienvenida img {
+    width: 220px;
+    max-width: 80%;
+}
+
+.bienvenida h1 {
+    color: #104b25;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.bienvenida p {
+    color: #444;
+}
+
+.bienvenida ion-button {
+    --background: #198b3b;
+    --border-radius: 8px;
+    margin-top: 15px;
+}
+
+.opciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.opcion {
+    flex: 1;
+    background: white;
+    padding: 14px 5px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.opcion ion-icon {
+    color: #198b3b;
+    font-size: 32px;
+}
+
+.opcion p {
+    color: #222;
+    font-size: 12px;
+    margin: 5px 0 0;
+}

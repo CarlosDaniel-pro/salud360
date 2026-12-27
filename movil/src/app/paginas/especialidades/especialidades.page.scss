@@ -1,0 +1,240 @@
+ion-content {
+    --background: #e8f2eb;
+}
+
+ion-toolbar {
+    --background: #ffffff;
+    --color: #174d28;
+}
+
+.contenedor {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: 16px 14px 110px;
+}
+
+.portada-seccion {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1a943e, #11732f);
+    box-shadow: 0 12px 26px rgba(22, 117, 48, 0.22);
+}
+
+.icono-portada {
+    display: grid;
+    place-items: center;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.icono-portada ion-icon {
+    font-size: 40px;
+}
+
+.portada-seccion span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.portada-seccion h1 {
+    margin: 3px 0 5px;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.portada-seccion p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0.94;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    margin: 14px 0;
+    padding: 0 16px;
+    border: 1px solid #dbe9df;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 7px 18px rgba(30, 86, 48, 0.07);
+}
+
+.buscador ion-icon {
+    flex: 0 0 auto;
+    color: #198f3d;
+    font-size: 26px;
+}
+
+.buscador input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #25372a;
+    font: inherit;
+    font-size: 16px;
+}
+
+.buscador input::placeholder {
+    color: #7d8780;
+}
+
+.mensaje-error {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #9f2934;
+    background: #ffe4e7;
+    font-size: 13px;
+}
+
+.mensaje-error ion-icon {
+    flex: 0 0 auto;
+    font-size: 21px;
+}
+
+.lista-especialidades {
+    display: grid;
+    gap: 13px;
+}
+
+.tarjeta-especialidad {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    overflow: hidden;
+    min-height: 132px;
+    padding: 18px;
+    border: 1px solid #dfeae2;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(28, 78, 43, 0.08);
+}
+
+.tarjeta-especialidad::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    content: "";
+    background: #198f3d;
+}
+
+.icono-especialidad {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    color: #198f3d;
+    background: #e5f4e9;
+}
+
+.icono-especialidad ion-icon {
+    font-size: 42px;
+}
+
+.informacion {
+    min-width: 0;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 4px;
+    color: #198f3d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.informacion h2 {
+    margin: 0 0 7px;
+    color: #174d28;
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1.25;
+}
+
+.informacion p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #5d6860;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.sin-resultados {
+    padding: 38px 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(28, 78, 43, 0.06);
+}
+
+.icono-vacio {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto;
+    border-radius: 50%;
+    color: #198f3d;
+    background: #e6f4ea;
+}
+
+.icono-vacio ion-icon {
+    font-size: 38px;
+}
+
+.sin-resultados h3 {
+    margin: 15px 0 5px;
+    color: #174d28;
+    font-size: 19px;
+}
+
+.sin-resultados p {
+    margin: 0;
+    color: #748078;
+    font-size: 14px;
+}
+
+@media (max-width: 380px) {
+    .tarjeta-especialidad {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 12px;
+        padding: 15px 13px;
+    }
+    .icono-especialidad {
+        width: 60px;
+        height: 60px;
+    }
+    .icono-especialidad ion-icon {
+        font-size: 36px;
+    }
+    .portada-seccion h1 {
+        font-size: 20px;
+    }
+}

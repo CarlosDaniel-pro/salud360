@@ -1,0 +1,86 @@
+<ion-header>
+    <ion-toolbar>
+
+        <ion-title>Salud360</ion-title>
+
+        <ion-buttons slot="end">
+            <app-menu-usuario></app-menu-usuario>
+        </ion-buttons>
+
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <main class="contenedor">
+
+        <section class="portada-seccion">
+
+            <div class="icono-portada">
+                <ion-icon name="medical-outline"></ion-icon>
+            </div>
+
+            <div>
+                <span>Atención integral</span>
+                <h1>Especialidades médicas</h1>
+                <p>Encuentra la atención que necesitas.</p>
+            </div>
+
+        </section>
+
+        <div class="buscador">
+
+            <ion-icon name="search-outline"></ion-icon>
+
+            <input type="search" inputmode="search" [(ngModel)]="textoBuscar" placeholder="Buscar especialidad" aria-label="Buscar especialidad">
+
+        </div>
+
+        <div class="mensaje-error" *ngIf="mensajeError">
+
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>{{ mensajeError }}</span>
+
+        </div>
+
+        <section class="lista-especialidades">
+
+            <article class="tarjeta-especialidad" *ngFor="let especialidad of especialidadesFiltradas">
+
+                <div class="icono-especialidad">
+                    <ion-icon name="medical-outline"></ion-icon>
+                </div>
+
+                <div class="informacion">
+
+                    <span class="etiqueta">Especialidad</span>
+
+                    <h2>{{ especialidad.nombres }}</h2>
+
+                    <p>
+                        {{ especialidad.descripcion || 'Atención médica especializada para cuidar de tu salud.' }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <div class="sin-resultados" *ngIf="
+        !mensajeError &&
+        especialidadesFiltradas.length === 0
+      ">
+
+            <div class="icono-vacio">
+                <ion-icon name="search-outline"></ion-icon>
+            </div>
+
+            <h3>No se encontraron especialidades</h3>
+            <p>Prueba escribiendo otro término de búsqueda.</p>
+
+        </div>
+
+    </main>
+
+</ion-content>

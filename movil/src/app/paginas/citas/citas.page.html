@@ -1,0 +1,228 @@
+<ion-header>
+
+    <ion-toolbar>
+
+        <ion-title>
+            {{ usuario?.rol === 'MEDICO' ? 'Mi agenda' : usuario?.rol === 'RECEPCIONISTA' ? 'Gestión de citas' : 'Mis citas' }}
+        </ion-title>
+
+        <ion-buttons slot="end">
+
+            <ion-button class="boton-actualizar" aria-label="Actualizar citas" (click)="cargarCitas()">
+
+                <ion-icon name="refresh-outline"></ion-icon>
+
+            </ion-button>
+
+            <app-menu-usuario></app-menu-usuario>
+
+        </ion-buttons>
+
+    </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+    <div class="contenedor">
+
+        <section class="bienvenida">
+
+            <div class="icono-bienvenida">
+
+                <ion-icon name="calendar-outline"></ion-icon>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    Hola, {{ usuario?.nombres }}
+                </h2>
+
+                <p>
+                    Consulta la información de tus citas médicas.
+                </p>
+
+            </div>
+
+        </section>
+
+        <div class="filtros-citas">
+
+            <button type="button" [class.activo]="filtro === 'todas'" (click)="filtro = 'todas'">
+
+                Todas
+
+            </button>
+
+            <button type="button" [class.activo]="filtro === 'proximas'" (click)="filtro = 'proximas'">
+
+                Próximas
+
+            </button>
+
+            <button type="button" [class.activo]="filtro === 'hoy'" (click)="filtro = 'hoy'">
+
+                Hoy
+
+            </button>
+
+            <button type="button" [class.activo]="filtro === 'historial'" (click)="filtro = 'historial'">
+
+                Historial
+
+            </button>
+
+            <button type="button" [class.activo]="filtro === 'canceladas'" (click)="filtro = 'canceladas'">
+
+                Canceladas
+
+            </button>
+
+        </div>
+
+        <ion-text color="danger" *ngIf="mensajeError">
+
+            <p class="mensaje-error">
+                {{ mensajeError }}
+            </p>
+
+        </ion-text>
+
+        <section class="lista-citas">
+
+            <ion-card class="tarjeta-cita" *ngFor="let cita of citasFiltradas">
+
+                <ion-card-content>
+
+                    <div class="cabecera-cita">
+
+                        <div class="fecha">
+
+                            <div class="icono-fecha">
+
+                                <ion-icon name="calendar-outline"></ion-icon>
+
+                            </div>
+
+                            <div>
+
+                                <small>
+                                    Fecha y hora
+                                </small>
+
+                                <strong>
+                                    {{ cita.fecha | date:'dd/MM/yyyy' }}
+                                </strong>
+
+                                <span>
+                                    {{ cita.hora_inicio.substring(0, 5) }}
+                                    -
+                                    {{ cita.hora_fin.substring(0, 5) }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <ion-badge [color]="obtenerColorEstado(cita.estado)">
+
+                            {{ cita.estado }}
+
+                        </ion-badge>
+
+                    </div>
+
+                    <div class="medico-cita">
+
+                        <div class="avatar-medico">
+
+                            <ion-icon name="person-outline"></ion-icon>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                {{ obtenerNombrePrincipal(cita) }}
+                            </h2>
+
+                            <h3>
+                                {{ obtenerSubtitulo(cita) }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="detalles-cita">
+
+                        <div class="fila-detalle">
+
+                            <ion-icon name="document-text-outline">
+                            </ion-icon>
+
+                            <div>
+
+                                <strong>Motivo</strong>
+
+                                <span>
+                                    {{
+                                        cita.motivo ||
+                                        'No especificado'
+                                    }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="fila-detalle" *ngIf="cita.observaciones">
+
+                            <ion-icon name="chatbox-outline">
+                            </ion-icon>
+
+                            <div>
+
+                                <strong>Observaciones</strong>
+
+                                <span>
+                                    {{ cita.observaciones }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </ion-card-content>
+
+            </ion-card>
+
+        </section>
+
+        <div class="sin-citas" *ngIf="
+                !mensajeError &&
+                citasFiltradas.length === 0
+            ">
+
+            <div class="icono-vacio">
+
+                <ion-icon name="calendar-clear-outline">
+                </ion-icon>
+
+            </div>
+
+            <h3>No hay citas</h3>
+
+            <p>
+                No tienes citas en este apartado.
+            </p>
+
+        </div>
+
+    </div>
+
+</ion-content>

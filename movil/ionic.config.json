@@ -1,0 +1,7 @@
+{
+  "name": "Salud360",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

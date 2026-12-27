@@ -1,0 +1,41 @@
+<ion-router-outlet></ion-router-outlet>
+
+<nav class="barra-navegacion">
+
+    <button type="button" (click)="navegar('/tabs/inicio')">
+
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Inicio</span>
+    </button>
+
+    <button type="button" (click)="navegar('/tabs/especialidades')">
+
+        <ion-icon name="medical-outline"></ion-icon>
+        <span>Especialidades</span>
+    </button>
+
+    <button type="button" (click)="navegar('/tabs/medicos')">
+
+        <ion-icon name="people-outline"></ion-icon>
+        <span>Médicos</span>
+    </button>
+
+    <button type="button" *ngIf="authService.usuarioActual$ | async as usuario" (click)="navegar('/tabs/citas')">
+
+        <ion-icon name="calendar-outline"></ion-icon>
+
+        <span>
+            {{ usuario.rol === 'MEDICO'
+                ? 'Mi agenda'
+                : 'Citas' }}
+        </span>
+
+    </button>
+
+    <button type="button" (click)="navegar('/tabs/contacto')">
+
+        <ion-icon name="call-outline"></ion-icon>
+        <span>Contacto</span>
+    </button>
+
+</nav>

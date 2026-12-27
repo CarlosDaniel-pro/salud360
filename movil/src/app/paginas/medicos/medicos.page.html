@@ -1,0 +1,221 @@
+<ion-header>
+    <ion-toolbar>
+
+        <ion-title>Salud360</ion-title>
+
+        <ion-buttons slot="end">
+            <app-menu-usuario></app-menu-usuario>
+        </ion-buttons>
+
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <main class="contenedor">
+
+        <section class="portada-seccion">
+
+            <div class="icono-portada">
+                <ion-icon name="medkit-outline"></ion-icon>
+            </div>
+
+            <div>
+                <span>Nuestro equipo</span>
+                <h1>Médicos especialistas</h1>
+                <p>Profesionales comprometidos con tu salud.</p>
+            </div>
+
+        </section>
+
+        <div class="buscador">
+
+            <ion-icon name="search-outline"></ion-icon>
+
+            <input type="search" inputmode="search" [(ngModel)]="textoBuscar" placeholder="Buscar médico o especialidad" aria-label="Buscar médico o especialidad">
+
+        </div>
+
+        <button type="button" class="boton-actualizar" (click)="cargarMedicos()">
+
+      <ion-icon name="refresh-outline"></ion-icon>
+      <span>Actualizar médicos</span>
+
+    </button>
+
+        <div class="mensaje-error" *ngIf="mensajeError">
+
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>{{ mensajeError }}</span>
+
+        </div>
+
+        <section class="lista-medicos">
+
+            <article class="tarjeta-medico" *ngFor="let medico of medicosFiltrados">
+
+                <div class="avatar-medico">
+                    <ion-icon name="person-outline"></ion-icon>
+                </div>
+
+                <div class="datos-medico">
+
+                    <div class="cabecera-medico">
+
+                        <h2>
+                            Dr(a). {{ medico.nombres }} {{ medico.apellidos }}
+                        </h2>
+
+                        <span class="especialidad">
+              {{ medico.especialidades }}
+            </span>
+
+                    </div>
+
+                    <div class="detalles">
+
+                        <p>
+
+                            <ion-icon name="ribbon-outline"></ion-icon>
+
+                            <span>
+                <small>Licencia</small>
+                {{ medico.numero_licencia }}
+              </span>
+
+                        </p>
+
+                        <p *ngIf="medico.telefono">
+
+                            <ion-icon name="call-outline"></ion-icon>
+
+                            <span>
+                <small>Teléfono</small>
+                {{ medico.telefono }}
+              </span>
+
+                        </p>
+
+                    </div>
+
+                    <button type="button" class="boton-horarios" (click)="verHorarios(medico)">
+
+  <ion-icon name="time-outline"></ion-icon>
+
+  <span>Ver horarios</span>
+
+  <ion-icon name="chevron-forward-outline"></ion-icon>
+
+</button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <div class="sin-resultados" *ngIf="!mensajeError && medicosFiltrados.length === 0">
+
+            <div class="icono-vacio">
+                <ion-icon name="search-outline"></ion-icon>
+            </div>
+
+            <h3>No se encontraron médicos</h3>
+            <p>Prueba con otro nombre o especialidad.</p>
+
+        </div>
+
+    </main>
+
+</ion-content>
+<!-- Ventana de horarios original -->
+
+<div class="fondo-modal" *ngIf="mostrarHorarios" (click)="cerrarHorarios()">
+
+    <section class="modal-horarios" (click)="$event.stopPropagation()">
+
+        <div class="cabecera-modal">
+
+            <div>
+
+                <h2>
+                    Dr(a). {{ medicoSeleccionado?.nombres }} {{ medicoSeleccionado?.apellidos }}
+                </h2>
+
+                <p>
+                    {{ medicoSeleccionado?.especialidades }}
+                </p>
+
+            </div>
+
+            <button type="button" aria-label="Cerrar" (click)="cerrarHorarios()">
+
+        ×
+
+      </button>
+
+        </div>
+
+        <div class="cargando-horarios" *ngIf="cargandoHorarios">
+
+            <ion-icon name="refresh-outline"></ion-icon>
+
+            Consultando horarios...
+
+        </div>
+
+        <p class="mensaje-horarios" *ngIf="
+        !cargandoHorarios &&
+        mensajeHorarios
+      ">
+
+            {{ mensajeHorarios }}
+
+        </p>
+
+        <div class="lista-horarios" *ngIf="
+        !cargandoHorarios &&
+        horarios.length > 0
+      ">
+
+            <div class="horario" *ngFor="let horario of horarios">
+
+                <div class="dia">
+
+                    <ion-icon name="calendar-outline"></ion-icon>
+
+                    {{ obtenerDia(horario.dia_semana) }}
+
+                </div>
+
+                <strong>
+
+          {{ horario.hora_inicio.substring(0, 5) }}
+
+          -
+
+          {{ horario.hora_fin.substring(0, 5) }}
+
+        </strong>
+
+                <span>
+
+          Citas de
+          {{ horario.duracion_cita }}
+          minutos
+
+        </span>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="cerrar-modal" (click)="cerrarHorarios()">
+
+      Cerrar
+
+    </button>
+
+    </section>
+
+</div>

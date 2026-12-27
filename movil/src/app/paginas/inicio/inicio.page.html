@@ -1,0 +1,70 @@
+<ion-header>
+
+    <ion-toolbar>
+
+        <ion-title>Salud360</ion-title>
+
+        <ion-buttons slot="end">
+            <app-menu-usuario></app-menu-usuario>
+        </ion-buttons>
+
+    </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+    <div class="contenedor">
+
+        <div class="bienvenida">
+
+            <img src="assets/portada.png" alt="Doctor">
+
+            <h1>
+                Bienvenido a
+                <br> Clínica Salud 360
+            </h1>
+
+            <p>
+                Cuidando de ti y tu familia.
+            </p>
+
+            <ion-button expand="block" routerLink="/tabs/especialidades">
+
+                Ver nuestros servicios
+
+            </ion-button>
+
+        </div>
+
+        <div class="opciones">
+
+            <div class="opcion" routerLink="/tabs/medicos">
+
+                <ion-icon name="people-outline"></ion-icon>
+
+                <p>Nuestros médicos</p>
+
+            </div>
+
+            <div class="opcion" routerLink="/tabs/contacto">
+
+                <ion-icon name="location-outline"></ion-icon>
+
+                <p>Ubicación y mapas</p>
+
+            </div>
+
+            <div class="opcion" routerLink="/tabs/contacto">
+
+                <ion-icon name="call-outline"></ion-icon>
+
+                <p>Contáctanos</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</ion-content>

@@ -1,0 +1,346 @@
+ion-content {
+    --background: #e8f2eb;
+}
+
+ion-toolbar {
+    --background: #ffffff;
+    --color: #174d28;
+    --min-height: 66px;
+}
+
+.boton-actualizar {
+    --color: #174d28;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px 14px 26px;
+    box-sizing: border-box;
+}
+
+.bienvenida {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient( 135deg, #1b943f, #126b2c);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(23, 77, 40, 0.18);
+}
+
+.icono-bienvenida {
+    display: flex;
+    flex: 0 0 58px;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.icono-bienvenida ion-icon {
+    font-size: 35px;
+}
+
+.bienvenida h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.bienvenida p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+    opacity: 0.94;
+}
+
+.filtros-citas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.filtros-citas button {
+    flex: 1 1 28%;
+    min-width: 88px;
+    min-height: 41px;
+    padding: 8px 13px;
+    border: 1px solid #91c5a0;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #177334;
+    font-size: 13px;
+    font-weight: 750;
+    transition: 0.18s ease;
+}
+
+.filtros-citas button:nth-child(4),
+.filtros-citas button:nth-child(5) {
+    flex-basis: 42%;
+}
+
+.filtros-citas button.activo {
+    border-color: #198b3b;
+    background: #198b3b;
+    color: #ffffff;
+    box-shadow: 0 5px 12px rgba(25, 139, 59, 0.22);
+}
+
+.filtros-citas button:active {
+    transform: scale(0.97);
+}
+
+.lista-citas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tarjeta-cita {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #dce9df;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 6px 17px rgba(23, 77, 40, 0.09);
+}
+
+.tarjeta-cita::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: #198b3b;
+    content: "";
+}
+
+.tarjeta-cita ion-card-content {
+    padding: 17px 16px 17px 20px;
+}
+
+.cabecera-cita {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e7eee9;
+}
+
+.fecha {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.icono-fecha {
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #e4f3e8;
+    color: #198b3b;
+}
+
+.icono-fecha ion-icon {
+    font-size: 27px;
+}
+
+.fecha>div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.fecha small {
+    margin-bottom: 2px;
+    color: #7a817c;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+}
+
+.fecha strong {
+    color: #174d28;
+    font-size: 16px;
+}
+
+.fecha span {
+    margin-top: 3px;
+    color: #606762;
+    font-size: 13px;
+}
+
+ion-badge {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+}
+
+.medico-cita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0 11px;
+}
+
+.avatar-medico {
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #eef7f0;
+    color: #198b3b;
+}
+
+.avatar-medico ion-icon {
+    font-size: 29px;
+}
+
+.medico-cita h2 {
+    margin: 0 0 4px;
+    color: #174d28;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.medico-cita h3 {
+    display: inline-block;
+    margin: 0;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: #e3f3e7;
+    color: #198b3b;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.detalles-cita {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 13px;
+    background: #f5f8f6;
+}
+
+.fila-detalle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.fila-detalle>ion-icon {
+    flex: 0 0 20px;
+    margin-top: 2px;
+    color: #198b3b;
+    font-size: 20px;
+}
+
+.fila-detalle>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fila-detalle strong {
+    color: #3e4941;
+    font-size: 12px;
+}
+
+.fila-detalle span {
+    margin-top: 2px;
+    color: #626963;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.sin-citas {
+    padding: 42px 18px;
+    border: 1px solid #dce9df;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #777e79;
+    text-align: center;
+    box-shadow: 0 6px 17px rgba(23, 77, 40, 0.07);
+}
+
+.icono-vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #e8f4eb;
+}
+
+.icono-vacio ion-icon {
+    color: #198b3b;
+    font-size: 45px;
+}
+
+.sin-citas h3 {
+    margin: 15px 0 6px;
+    color: #174d28;
+    font-size: 21px;
+}
+
+.sin-citas p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.mensaje-error {
+    padding: 12px;
+    border-radius: 10px;
+    background: #ffe2e2;
+    color: #b71c1c;
+}
+
+@media (max-width: 380px) {
+    .contenedor {
+        padding-inline: 11px;
+    }
+    .bienvenida {
+        padding: 17px;
+    }
+    .icono-bienvenida {
+        flex-basis: 51px;
+        width: 51px;
+        height: 51px;
+    }
+    .tarjeta-cita ion-card-content {
+        padding: 15px 13px 15px 18px;
+    }
+    .cabecera-cita {
+        gap: 6px;
+    }
+    ion-badge {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+}

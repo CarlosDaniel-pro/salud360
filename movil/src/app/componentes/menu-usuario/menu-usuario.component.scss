@@ -1,0 +1,188 @@
+:host {
+    display: inline-flex;
+}
+
+.boton-usuario,
+.boton-ingresar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 5px 7px;
+    border: 0;
+    background: transparent;
+    color: #174d28;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.boton-usuario ion-icon {
+    font-size: 42px;
+}
+
+.boton-ingresar ion-icon {
+    font-size: 24px;
+}
+
+.boton-usuario:active,
+.boton-ingresar:active {
+    opacity: 0.68;
+    transform: scale(0.97);
+}
+
+
+/* Ventana principal */
+
+.dialogo-usuario {
+    position: fixed;
+    top: calc( var(--ion-safe-area-top, 24px) + 58px);
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 17px;
+    background: transparent;
+    color: #26372b;
+}
+
+.dialogo-usuario[open] {
+    animation: mostrar-menu 0.17s ease-out;
+}
+
+
+/* Fondo oscuro */
+
+.dialogo-usuario::backdrop {
+    background: rgba(11, 32, 18, 0.22);
+}
+
+
+/* Tarjeta blanca */
+
+.tarjeta-usuario {
+    overflow: hidden;
+    border: 1px solid #dce8df;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 14px 38px rgba(17, 62, 31, 0.28);
+}
+
+
+/* Información del usuario */
+
+.cabecera-usuario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 21px 17px 17px;
+    background: linear-gradient( 145deg, #edf7f0, #dceee2);
+    text-align: center;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 9px;
+    border-radius: 50%;
+    background: #198f3d;
+    color: #ffffff;
+    box-shadow: 0 7px 16px rgba(25, 143, 61, 0.24);
+}
+
+.avatar ion-icon {
+    font-size: 32px;
+}
+
+.cabecera-usuario strong {
+    color: #174d28;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+.cabecera-usuario span {
+    margin-top: 5px;
+    color: #198f3d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+
+/* Opción de perfil */
+
+.opcion-perfil,
+.cerrar-sesion {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 14px 17px;
+}
+
+.opcion-perfil {
+    border-bottom: 1px solid #edf2ee;
+    color: #35493b;
+}
+
+.opcion-perfil>ion-icon,
+.cerrar-sesion>ion-icon {
+    flex: 0 0 auto;
+    font-size: 23px;
+}
+
+.opcion-perfil div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.opcion-perfil strong {
+    font-size: 14px;
+}
+
+.opcion-perfil small {
+    color: #7b887f;
+    font-size: 12px;
+}
+
+
+/* Botón de cerrar sesión */
+
+.cerrar-sesion {
+    min-height: 52px;
+    border: 0;
+    background: #ffffff;
+    color: #bd3340;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: left;
+}
+
+.cerrar-sesion:active {
+    background: #fff0f2;
+}
+
+
+/* Animación */
+
+@keyframes mostrar-menu {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

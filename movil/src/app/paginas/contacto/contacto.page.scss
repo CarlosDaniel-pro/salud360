@@ -1,0 +1,130 @@
+ion-content {
+    --background: #e8f2eb;
+}
+
+ion-toolbar {
+    --background: #ffffff;
+    --color: #174d28;
+}
+
+.portada {
+    padding: 30px 20px;
+    background: linear-gradient( 135deg, #198b3b, #0f5c28);
+    color: #ffffff;
+    text-align: center;
+}
+
+.logo-contacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 12px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+}
+
+.logo-contacto ion-icon {
+    font-size: 45px;
+}
+
+.portada h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.portada p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.tarjeta-contacto {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.titulo-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.titulo-tarjeta ion-icon {
+    flex: 0 0 auto;
+    color: #198b3b;
+    font-size: 27px;
+}
+
+.titulo-tarjeta h2 {
+    margin: 0;
+    color: #174d28;
+    font-size: 21px;
+}
+
+.tarjeta-contacto p {
+    margin: 0;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.dato {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    color: #444444;
+    font-size: 15px;
+}
+
+.dato ion-icon {
+    flex: 0 0 auto;
+    color: #198b3b;
+    font-size: 24px;
+}
+
+.boton-contacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 9px;
+    background: #198b3b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.boton-contacto:active {
+    background: #147531;
+}
+
+.boton-contacto ion-icon {
+    font-size: 22px;
+}
+
+.boton-contacto.whatsapp {
+    background: #25a244;
+}

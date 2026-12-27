@@ -1,0 +1,130 @@
+<ion-header>
+    <ion-toolbar>
+
+        <ion-title>Salud360</ion-title>
+
+        <ion-buttons slot="end">
+            <app-menu-usuario></app-menu-usuario>
+        </ion-buttons>
+
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <section class="portada">
+
+        <div class="logo-contacto">
+            <ion-icon name="medical-outline"></ion-icon>
+        </div>
+
+        <h1>Clínica Salud 360</h1>
+
+        <p>Cuidando de ti y de tu familia.</p>
+
+    </section>
+
+    <main class="contenedor">
+
+        <section class="tarjeta-contacto">
+
+            <div class="titulo-tarjeta">
+
+                <ion-icon name="heart-outline"></ion-icon>
+                Nuestra misión
+
+            </div>
+
+            <p>
+                Brindar servicios médicos integrales, oportunos y de calidad, mediante profesionales comprometidos con el bienestar de nuestros pacientes y sus familias.
+            </p>
+
+        </section>
+
+        <section class="tarjeta-contacto">
+
+            <div class="titulo-tarjeta">
+                <ion-icon name="eye-outline"></ion-icon>
+                <h2>Nuestra visión</h2>
+            </div>
+
+            <p>
+                Ser una clínica reconocida por su atención humana, innovación, responsabilidad y excelencia en los servicios de salud.
+            </p>
+
+        </section>
+
+        <section class="tarjeta-contacto">
+
+            <div class="titulo-tarjeta">
+                <ion-icon name="location-outline"></ion-icon>
+                <h2>Ubicación</h2>
+            </div>
+
+            <div class="dato">
+                <ion-icon name="navigate-outline"></ion-icon>
+
+                <span>
+                    Machala, El Oro, Ecuador
+                </span>
+            </div>
+
+            <div class="dato">
+                <ion-icon name="time-outline"></ion-icon>
+
+                <span>
+                    Lunes a viernes: 08:00 - 18:00
+                </span>
+            </div>
+
+            <button type="button" class="boton-contacto" (click)="abrirMapa()">
+
+                <ion-icon name="map-outline"></ion-icon>
+                Ver ubicación en Google Maps
+
+            </button>
+
+        </section>
+
+        <section class="tarjeta-contacto">
+
+            <div class="titulo-tarjeta">
+                <ion-icon name="call-outline"></ion-icon>
+                <h2>Contáctanos</h2>
+            </div>
+
+            <div class="dato">
+                <ion-icon name="call-outline"></ion-icon>
+
+                <span>
+                    +593 99 374 7044
+                </span>
+            </div>
+
+            <div class="dato">
+                <ion-icon name="mail-outline"></ion-icon>
+
+                <span>
+                    contacto@salud360.com
+                </span>
+            </div>
+
+            <button type="button" class="boton-contacto" (click)="llamar()">
+
+                <ion-icon name="call-outline"></ion-icon>
+                Llamar
+
+            </button>
+
+            <button type="button" class="boton-contacto whatsapp" (click)="abrirWhatsApp()">
+
+                <ion-icon name="logo-whatsapp"></ion-icon>
+                Escribir por WhatsApp
+
+            </button>
+
+        </section>
+
+    </main>
+
+</ion-content>
