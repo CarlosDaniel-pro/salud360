@@ -1,6 +1,14 @@
 //inicio de sesion uwu
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const { autorizar } = require('./seguridad/autorizacion');
+const { auditar, listarAuditoria, ocultarCorreo } = require('./seguridad/auditoria');
+const { crearLimitador } = require('./seguridad/intentos');
+const { protegerErrores, errorFinal } = require('./seguridad/respuestas');
+const {
+    validarConfiguracion, origenesPermitidos, cabeceras, exigirClaveSegura
+} = require('./seguridad/configuracion');
 
 const express = require('express');
 const cors = require('cors');
@@ -8,57 +16,96 @@ const pool = require('./db');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(cabeceras);
+app.use(auditar);
+app.use(cors({ origin: origenesPermitidos() }));
+app.use(express.json({ limit: '100kb' }));
+app.use(protegerErrores);
+
+// Estado del servicio y de su base de datos (medición de disponibilidad).
+app.get('/api/salud', async(req, res) => {
+    try {
+        await pool.query('SELECT 1');
+        res.json({ estado: 'disponible' });
+    } catch (error) {
+        res.status(503).json({ estado: 'sin base de datos' });
+    }
+});
 
 
 // ==========================================
 // INICIO MÓDULO: AUTENTICACIÓN (LOGIN)
 // ==========================================
+const limitador = crearLimitador({
+    maximo: Number(process.env.LOGIN_MAX_INTENTOS) || 5,
+    bloqueoMs: (Number(process.env.LOGIN_BLOQUEO_MINUTOS) || 15) * 60000
+});
+// Hash de relleno: el tiempo de respuesta no delata si un correo existe.
+const HASH_RELLENO = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 10);
+
 app.post('/api/auth/login', async(req, res) => {
-    const { correo, contrasena } = req.body;
+    const { correo, contrasena } = req.body || {};
+    res.locals.errorPropio = true;
+    if (typeof correo !== 'string' || typeof contrasena !== 'string' || !correo.trim() || !contrasena) {
+        return res.status(400).json({ error: 'Ingrese su correo y contraseña.' });
+    }
+    const correoLimpio = correo.trim().toLowerCase();
+    req.detalleAuditoria = ocultarCorreo(correoLimpio);
+    const clave = `${req.ip}|${correoLimpio.slice(0, 150)}`;
 
     try {
-        // 1. Buscar si el usuario existe por su correo
-        const query = 'SELECT * FROM usuario WHERE correo_electronico = $1';
-        const result = await pool.query(query, [correo]);
+        const espera = limitador.segundosBloqueado(clave);
+        if (espera > 0) {
+            res.set('Retry-After', String(espera));
+            return res.status(429).json({
+                error: `Demasiados intentos. Vuelva a intentar en ${Math.ceil(espera / 60)} minuto(s).`
+            });
+        }
+        limitador.contar(clave);
 
-        // Si no existe el usuario, rebotamos la petición
-        if (result.rows.length === 0) {
+        const { rows } = await pool.query(
+            `SELECT u.id_usuario, u.correo_electronico, u.contrasena, u.rol_usuario, p.estado
+               FROM usuario u JOIN persona p ON p.id_persona = u.id_persona
+              WHERE LOWER(u.correo_electronico) = $1`, [correoLimpio]);
+        const usuario = rows[0];
+        const claveValida = await bcrypt.compare(contrasena, usuario ? usuario.contrasena : HASH_RELLENO);
+
+        // Misma respuesta para correo inexistente, clave errónea y usuario inactivo.
+        if (!usuario || !claveValida || usuario.estado !== true) {
             return res.status(401).json({ error: 'Credenciales incorrectas' });
         }
+        limitador.limpiar(clave);
+        req.usuario = { id_usuario: usuario.id_usuario, rol: usuario.rol_usuario };
 
-        const usuario = result.rows[0];
-
-        // 2. Verificar la contraseña
-        // NOTA: bcrypt.compare compara la contraseña que envía Angular con el Hash de la BD
-        const passwordValida = await bcrypt.compare(contrasena, usuario.contrasena);
-
-        if (!passwordValida) {
-            return res.status(401).json({ error: 'Credenciales incorrectas' });
-        }
-
-        // 3. Si todo está bien, generamos el "Pase VIP" (Token JWT)
         const token = jwt.sign({ id_usuario: usuario.id_usuario, rol: usuario.rol_usuario },
-            process.env.JWT_SECRET, { expiresIn: '2h' } // El token dura 2 horas
-        );
+            process.env.JWT_SECRET, { expiresIn: '2h', algorithm: 'HS256' });
 
-        // 4. Devolvemos el token y el rol a Angular
         res.json({
             mensaje: 'Login exitoso',
-            token: token,
+            token,
             usuario: {
                 id_usuario: usuario.id_usuario,
                 correo_electronico: usuario.correo_electronico,
                 rol_usuario: usuario.rol_usuario
             }
         });
-
     } catch (error) {
-        console.error('Error en el login:', error.message);
+        console.error('Error en el login:', error.code || error.name);
         res.status(500).json({ error: 'Error interno del servidor' });
     }
 });
+
+// A partir de aquí, toda ruta exige sesión válida, rol y pertenencia.
+app.use('/api', (req, res, next) => {
+    res.locals.errorPropio = true;
+    return autorizar(req, res, (error) => {
+        res.locals.errorPropio = false;
+        next(error);
+    });
+});
+app.get('/api/auditoria', listarAuditoria);
+app.post(['/api/medicos', '/api/recepcionistas'], exigirClaveSegura);
 
 // ==========================================
 // FIN MÓDULO: AUTENTICACIÓN (LOGIN)
@@ -332,6 +379,14 @@ app.get('/api/medicos', async(req, res) => {
             GROUP BY m.id_medico, m.numero_licencia, p.cedula, p.nombres, p.apellidos, p.telefono, p.estado, u.correo_electronico;
         `;
         const resultado = await pool.query(query);
+        // Cédula, teléfono y correo solo los necesita el administrador.
+        if (req.usuario.rol !== 'Admin') {
+            for (const medico of resultado.rows) {
+                delete medico.cedula;
+                delete medico.telefono;
+                delete medico.correo_electronico;
+            }
+        }
         res.json(resultado.rows);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -1283,7 +1338,18 @@ app.get('/api/pacientes/cedula/:cedula', async(req, res) => {
     }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`Servidor corriendo en el puerto ${PORT}`);
+app.use('/api', (req, res) => {
+    res.locals.errorPropio = true;
+    res.status(404).json({ error: 'Recurso no encontrado' });
 });
+app.use(errorFinal);
+
+if (require.main === module) {
+    validarConfiguracion();
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Servidor corriendo en el puerto ${PORT}`);
+    });
+}
+
+module.exports = app;
