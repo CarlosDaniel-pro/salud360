@@ -1,0 +1,11 @@
+id|ataque|esperado|obtenido|resultado
+AT-01|Leer pacientes sin sesión|401|200|FALLA
+AT-02|Leer historiales sin sesión|401|200|FALLA
+AT-03|Crear especialidad sin sesión|401|201|FALLA
+AT-04|Crear usuario con clave "1" sin sesión|401|201|FALLA
+AT-05|Borrar un historial sin sesión|401|200|FALLA
+AT-06|Entrar con un usuario inactivo|401|200|FALLA
+AT-07|Provocar un error SQL sin sesión|401|500|FALLA
+AT-08|Sexto intento de contraseña|429|401|FALLA
+AT-09|Recepción lee historiales clínicos|403|200|FALLA
+AT-10|Recepción lista las cuentas de recepcionistas|403|200|FALLA

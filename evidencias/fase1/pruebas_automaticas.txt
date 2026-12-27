@@ -1,0 +1,36 @@
+Versión: 1dae6b3 | Fecha: 2026-12-27 18:12:23 -05 | Node v22.24.0 | PostgreSQL 16.16 | Linux (laboratorio) | BD: salud360_prueba, datos ficticios
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+✔ PS-01 las rutas privadas responden 401 sin token (474.380405ms)
+✔ PS-02 cada ruta rechaza con 403 a los roles no autorizados (133.57959ms)
+✔ PS-03 cada rol puede consultar lo suyo (76.786225ms)
+✔ PS-04 token alterado, vencido o sin firma se rechaza (5.682685ms)
+✔ PS-05 el rol se toma de la base y no del token (2.344136ms)
+✔ PS-06 un usuario inactivo no puede entrar (86.242517ms)
+✔ PS-07 desactivar a un usuario corta su sesión abierta (10.089337ms)
+✔ PS-08 el sexto intento de login se bloquea, también en paralelo (913.162321ms)
+✔ PS-09 un médico no accede a registros de otro (20.811879ms)
+✔ PS-10 las operaciones legítimas siguen funcionando (13.108909ms)
+Error al registrar paciente: null value in column "apellidos" of relation "persona" violates not-null constraint
+Error al registrar paciente: La cédula debe tener exactamente 10 dígitos numéricos.
+✔ PS-11 los errores no revelan SQL ni detalles internos (17.106526ms)
+✔ PS-12 intentos de inyección no alteran la consulta (89.67458ms)
+✔ PS-13 se rechazan contraseñas débiles al crear usuarios (3.161779ms)
+✔ PS-14 la recepción no recibe cédula ni teléfono de los médicos (7.92122ms)
+✔ PS-15 la auditoría registra eventos y no se puede alterar (225.725503ms)
+CONEXION_BD_PERDIDA 57P01
+CONEXION_BD_PERDIDA 57P01
+✔ PR-01 el servidor sobrevive a un corte de conexiones de la base (327.551908ms)
+✔ PU-01 toda ruta privada de index.js tiene política de acceso (3.817774ms)
+✔ PU-02 una ruta desconocida no tiene permiso (0.330906ms)
+✔ PU-03 el límite bloquea al quinto fallo y vence (0.339418ms)
+✔ PU-04 política de contraseñas en sus límites (0.485128ms)
+✔ PU-05 no arranca sin claves o con JWT_SECRET corto (0.580499ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2722.657392

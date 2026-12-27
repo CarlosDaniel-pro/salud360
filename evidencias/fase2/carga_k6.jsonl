@@ -1,0 +1,7 @@
+{"version":"antes","usuarios":50,"solicitudes":14701,"solicitudes_por_s":485.3,"errores_pct":0,"promedio_ms":2,"p95_ms":4.29,"p99_ms":9.55,"max_ms":134.8}
+{"version":"despues","usuarios":50,"solicitudes":14427,"solicitudes_por_s":475.8,"errores_pct":0,"promedio_ms":3.88,"p95_ms":8.35,"p99_ms":28.16,"max_ms":165.91}
+{"version":"antes","usuarios":100,"solicitudes":29291,"solicitudes_por_s":966.6,"errores_pct":0,"promedio_ms":2.33,"p95_ms":4.4,"p99_ms":32.62,"max_ms":119.4}
+{"version":"despues","usuarios":100,"solicitudes":27677,"solicitudes_por_s":914,"errores_pct":0,"promedio_ms":8.12,"p95_ms":21.43,"p99_ms":74.81,"max_ms":203.06}
+{"version":"antes","usuarios":200,"solicitudes":57621,"solicitudes_por_s":1901.7,"errores_pct":0,"promedio_ms":3.93,"p95_ms":10.6,"p99_ms":21.34,"max_ms":189.6}
+{"version":"despues","usuarios":200,"solicitudes":42859,"solicitudes_por_s":1412,"errores_pct":0,"promedio_ms":39.75,"p95_ms":68.36,"p99_ms":153.71,"max_ms":260.25}
+{"version":"servidor_apagado","usuarios":100,"solicitudes":5000,"solicitudes_por_s":978.4,"errores_pct":100,"promedio_ms":0,"p95_ms":0,"p99_ms":0,"max_ms":0}
