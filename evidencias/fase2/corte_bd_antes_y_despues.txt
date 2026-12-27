@@ -1,0 +1,18 @@
+Corte de conexiones a PostgreSQL en ambas versiones
+2026-12-27 18:36:07 -05 | laboratorio Linux, PostgreSQL 16.16, datos ficticios
+
+=== ORIGINAL (v0.0-original)
+Antes del corte:   GET /api/especialidades -> HTTP 200
+Después del corte: GET /api/especialidades -> SIN RESPUESTA (el proceso terminó)
+Registro del servidor (extracto):
+  Servidor corriendo en el puerto 3100
+  error: terminating connection due to administrator command
+    code: '57P01',
+  Node.js v22.24.0
+
+=== EVALUADA (b546239)
+Antes del corte:   GET /api/salud -> HTTP 200
+Después del corte: GET /api/salud -> HTTP 200
+Registro del servidor (extracto):
+  Servidor corriendo en el puerto 3000
+  CONEXION_BD_PERDIDA 57P01
