@@ -1,0 +1,55 @@
+Fecha: 2026-12-29 09:40 (Ecuador)
+Versión evaluada: 7a2bed6 (jackeline/integracion)
+Ambiente: laboratorio Linux, Node v22.24.0, PostgreSQL 16.16, Chrome 159, datos ficticios
+
+API: npm test con los scripts 01 a 06 de db/
+ok 1 - PB-01 RF_06 no se agenda en el pasado, fuera de horario ni en otra especialidad
+ok 2 - PB-02 RF_06 no se solapan las citas del médico; dos citas seguidas sí se permiten
+ok 3 - PB-03 RF_06 un paciente no puede tener dos citas a la misma hora
+ok 4 - PB-04 RF_06 dos transacciones a la vez no ocupan el mismo cupo
+ok 5 - PB-05 RF_09 una cita cancelada libera el cupo y ya no se puede atender
+ok 6 - PB-06 RF_05 y RF_07 no se da de baja a quien tiene citas pendientes
+ok 7 - PB-07 RF_04 no se da de baja una especialidad en uso; una libre sí
+ok 8 - PB-08 RF_08 no se quita un horario con citas; ampliarlo sí se permite
+ok 9 - PB-09 RF_10 eliminar un historial lo oculta pero lo conserva
+ok 10 - PB-10 RF_11 se rechazan signos vitales imposibles
+ok 11 - PB-11 el médico recibe sus citas cerradas solo si las pide con ?todas=true
+ok 12 - PB-12 editar un historial conserva sus datos y diagnósticos
+ok 13 - PB-13 los cupos descuentan las citas y ofrecen la propia al reprogramar
+ok 14 - PB-14 la cita guarda el motivo y se reprograma validando la agenda
+ok 15 - PB-15 RF_04 no se repite el nombre de una especialidad
+ok 16 - PS-01 las rutas privadas responden 401 sin token
+ok 17 - PS-02 cada ruta rechaza con 403 a los roles no autorizados
+ok 18 - PS-03 cada rol puede consultar lo suyo
+ok 19 - PS-04 token alterado, vencido o sin firma se rechaza
+ok 20 - PS-05 el rol se toma de la base y no del token
+ok 21 - PS-06 un usuario inactivo no puede entrar
+ok 22 - PS-07 desactivar a un usuario corta su sesión abierta
+ok 23 - PS-08 el sexto intento de login se bloquea, también en paralelo
+ok 24 - PS-09 un médico no accede a registros de otro
+ok 25 - PS-10 las operaciones legítimas siguen funcionando
+ok 26 - PS-11 los errores no revelan SQL ni detalles internos
+ok 27 - PS-12 intentos de inyección no alteran la consulta
+ok 28 - PS-13 se rechazan contraseñas débiles al crear usuarios
+ok 29 - PS-14 la recepción no recibe cédula ni teléfono de los médicos
+ok 30 - PS-15 la auditoría registra eventos y no se puede alterar
+ok 31 - PS-16 la información pública no incluye datos personales
+ok 32 - PS-17 el médico solo ve historiales de sus pacientes y el panel no los nombra
+ok 33 - PR-01 el servidor sobrevive a un corte de conexiones de la base
+ok 34 - PU-01 toda ruta privada tiene política de acceso
+ok 35 - PU-02 una ruta desconocida no tiene permiso
+ok 36 - PU-03 el límite bloquea al quinto fallo y vence
+ok 37 - PU-04 política de contraseñas en sus límites
+ok 38 - PU-05 no arranca sin claves o con JWT_SECRET corto
+ok 39 - PU-06 detecta bloques de horario superpuestos solo en el mismo día
+ok 40 - PU-07 los cupos respetan el horario, las citas y la hora actual
+# tests 40
+# pass 40
+# fail 0
+
+Web: npx ng test --watch=false
+ Test Files  4 passed (4)
+      Tests  10 passed (10)
+
+App móvil: npm run test:ci
+TOTAL: 17 SUCCESS
