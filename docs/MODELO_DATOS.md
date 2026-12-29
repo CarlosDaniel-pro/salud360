@@ -52,9 +52,10 @@ La tabla `auditoria` no tiene clave foránea a `usuario`, para que el registro s
 | `trg_asignar_rol_medico`, `trg_asignar_rol_recepcionista` | Asignan el rol a la cuenta | RF_02 | Sin prueba propia |
 | `trg_auditoria_inmutable`, `trg_auditoria_no_truncate` | La auditoría no se altera | RF-10 del enunciado | PS-15 |
 
-## Pendiente de aprobar por el equipo
+## Decisiones aprobadas con la ERS 2.0
 
-- Los rangos de signos vitales: la ERS pide validarlos, pero no indica los valores.
-- «Pendiente» se interpreta como una cita `Agendada` con fecha de hoy en adelante.
+Aprobadas por Jackeline Toapanta el 29 de diciembre de 2026:
+- Los rangos de signos vitales de RF_11.
+- «Pendiente» significa una cita `Agendada` con fecha de hoy en adelante.
 
 Evidencia: `evidencias/base-datos/`.
