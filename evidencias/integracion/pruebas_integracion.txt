@@ -1,0 +1,45 @@
+Fecha: 2026-12-29 08:49 (Ecuador)
+Versión evaluada: 88fee2a (jackeline/integracion)
+Ambiente: laboratorio Linux, Node v22.24.0, PostgreSQL 16.16, datos ficticios
+
+API: npm test con db/01 a 04
+ok 1 - PB-01 RF_06 no se agenda en el pasado, fuera de horario ni en otra especialidad
+ok 2 - PB-02 RF_06 no se solapan las citas del médico; dos citas seguidas sí se permiten
+ok 3 - PB-03 RF_06 un paciente no puede tener dos citas a la misma hora
+ok 4 - PB-04 RF_06 dos transacciones a la vez no ocupan el mismo cupo
+ok 5 - PB-05 RF_09 una cita cancelada libera el cupo y ya no se puede atender
+ok 6 - PB-06 RF_05 y RF_07 no se da de baja a quien tiene citas pendientes
+ok 7 - PB-07 RF_04 no se da de baja una especialidad en uso; una libre sí
+ok 8 - PB-08 RF_08 no se quita un horario con citas; ampliarlo sí se permite
+ok 9 - PB-09 RF_10 eliminar un historial lo oculta pero lo conserva
+ok 10 - PB-10 RF_11 se rechazan signos vitales imposibles
+ok 11 - PB-11 el médico recibe sus citas cerradas solo si las pide con ?todas=true
+ok 12 - PB-12 editar un historial conserva sus datos y diagnósticos
+ok 13 - PS-01 las rutas privadas responden 401 sin token
+ok 14 - PS-02 cada ruta rechaza con 403 a los roles no autorizados
+ok 15 - PS-03 cada rol puede consultar lo suyo
+ok 16 - PS-04 token alterado, vencido o sin firma se rechaza
+ok 17 - PS-05 el rol se toma de la base y no del token
+ok 18 - PS-06 un usuario inactivo no puede entrar
+ok 19 - PS-07 desactivar a un usuario corta su sesión abierta
+ok 20 - PS-08 el sexto intento de login se bloquea, también en paralelo
+ok 21 - PS-09 un médico no accede a registros de otro
+ok 22 - PS-10 las operaciones legítimas siguen funcionando
+ok 23 - PS-11 los errores no revelan SQL ni detalles internos
+ok 24 - PS-12 intentos de inyección no alteran la consulta
+ok 25 - PS-13 se rechazan contraseñas débiles al crear usuarios
+ok 26 - PS-14 la recepción no recibe cédula ni teléfono de los médicos
+ok 27 - PS-15 la auditoría registra eventos y no se puede alterar
+ok 28 - PR-01 el servidor sobrevive a un corte de conexiones de la base
+ok 29 - PU-01 toda ruta privada de index.js tiene política de acceso
+ok 30 - PU-02 una ruta desconocida no tiene permiso
+ok 31 - PU-03 el límite bloquea al quinto fallo y vence
+ok 32 - PU-04 política de contraseñas en sus límites
+ok 33 - PU-05 no arranca sin claves o con JWT_SECRET corto
+# tests 33
+# pass 33
+# fail 0
+
+Web: npx ng test --watch=false
+ Test Files  3 passed (3)
+      Tests  7 passed (7)

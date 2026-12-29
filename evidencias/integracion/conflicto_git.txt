@@ -1,0 +1,73 @@
+$ git merge --no-ff jackeline/correcciones-web
+Auto-merging backend/.env.example
+CONFLICT (add/add): Merge conflict in backend/.env.example
+Auto-merging backend/index.js
+CONFLICT (content): Merge conflict in backend/index.js
+Auto-merging backend/package-lock.json
+Auto-merging backend/package.json
+Auto-merging frontend/src/app/features/medico/historial/historial.ts
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch jackeline/integracion
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	modified:   backend/package-lock.json
+	modified:   backend/package.json
+	modified:   frontend/src/app/features/medico/agenda/agenda.spec.ts
+	modified:   frontend/src/app/features/medico/agenda/agenda.ts
+	modified:   frontend/src/app/features/medico/historial/historial.spec.ts
+	modified:   frontend/src/app/features/medico/historial/historial.ts
+	modified:   frontend/tsconfig.json
+	new file:   frontend/tsconfig.spec.json
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both added:      backend/.env.example
+	both modified:   backend/index.js
+
+
+Líneas terminadas en CRLF en backend/index.js:
+  v0.0-original: 1288
+  celi/fases-1-2: 0
+  jackeline/correcciones-web: 1297
+
+=== backend/.env.example con marcadores ===
+<<<<<<< HEAD
+# Copiar como .env y completar. El archivo .env nunca se sube al repositorio.
+PORT=3000
+DB_USER=
+DB_PASSWORD=
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=
+DB_POOL_MAX=20
+# Mínimo 32 caracteres. Generar con:
+# node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+JWT_SECRET=
+# Orígenes web permitidos, separados por coma
+CORS_ORIGENES=http://localhost:4200
+LOGIN_MAX_INTENTOS=5
+LOGIN_BLOQUEO_MINUTOS=15
+=======
+# Copie este archivo como .env y complete los valores.
+# El archivo .env NO debe subirse al repositorio.
+DB_USER=postgres
+DB_PASSWORD=
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=salud360
+PORT=3000
+
+# Cadena aleatoria larga, p. ej.: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+JWT_SECRET=
+>>>>>>> jackeline/correcciones-web
+
+=== backend/index.js: posición de los marcadores ===
+1:<<<<<<< HEAD
+1344:=======
+2643:>>>>>>> jackeline/correcciones-web
+Total de líneas del archivo: 2643
