@@ -8,6 +8,8 @@ const MENSAJES_PUBLICOS = [
     /^El médico no atiende la especialidad seleccionada\.$/,
     /^El médico tiene citas pendientes\. Reprográmelas o cancélelas antes de darlo de baja\.$/,
     /^El paciente tiene citas pendientes\. Cancélelas antes de darlo de baja\.$/,
+    /^Ya existe una especialidad con ese nombre\.$/,
+    /^Escriba el nombre de la especialidad\.$/,
     /^La especialidad tiene médicos vinculados o citas pendientes\.$/,
     /^El horario tiene citas agendadas\. Reprográmelas antes de cambiarlo\.$/,
     /^(La estatura|El peso|La temperatura|La frecuencia cardíaca|La saturación de oxígeno) debe estar entre [\d.]+ y [\d.]+ (metros|kilogramos|grados|latidos por minuto|por ciento)\.$/,
