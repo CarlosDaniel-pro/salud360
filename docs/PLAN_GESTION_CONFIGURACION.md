@@ -13,13 +13,14 @@ Saber en todo momento qué versión de requisitos, modelos, código, base de dat
 | Seguridad y confiabilidad | Carlos Celi |
 | Requisitos, especificación y modelo formal | Ybellise Ullauri |
 | Métricas, trazabilidad y cambio de emergencia | Jorge Jaramillo |
+| Aprobación de la ERS 2.0 | Jackeline Toapanta, responsable del proyecto |
 | Aprobación de líneas base y cambios | Los cuatro integrantes |
 
 ## Elementos de configuración
 
 | ID | Elemento | Ubicación | Responsable | Depende de | Estado |
 | --- | --- | --- | --- | --- | --- |
-| CI-01 | Requisitos (ERS) | `docs/requisitos/` | Ybellise | — | Revisión 2.0, en revisión |
+| CI-01 | Requisitos (ERS) | `docs/requisitos/` | Ybellise | — | Revisión 2.0, aprobada por Jackeline Toapanta (29/12/2026) |
 | CI-02 | API única | `backend/` | Carlos | CI-05 | En integración |
 | CI-03 | Aplicación web | `frontend/` | Por asignar | CI-02 | En integración |
 | CI-04 | Aplicación móvil | `movil/` | Jackeline | CI-02 | En integración |
