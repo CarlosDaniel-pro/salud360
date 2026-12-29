@@ -132,7 +132,8 @@ cargarDatosDoctor() {
     const idUsuario = this.authService.getIdUsuario();
     if (!idUsuario) return;
 
-    this.http.get<any[]>(`http://localhost:3000/api/medico/citas/${idUsuario}`).subscribe({
+    // ?todas=true: el médico también ve sus citas finalizadas y canceladas
+    this.http.get<any[]>(`http://localhost:3000/api/medico/citas/${idUsuario}?todas=true`).subscribe({
       next: (data) => {
         this.procesarCitasCargadas(data);
       },
@@ -154,7 +155,7 @@ cargarDatosDoctor() {
 
   procesarCitasCargadas(data: any[]) {
     this.citasMedicas = data;
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = this.fechaLocal(new Date());
     this.fechaSeleccionada = hoy;
     this.filtrarCitasPorFecha(hoy);
     this.cdr.detectChanges();
@@ -187,7 +188,7 @@ cargarDatosDoctor() {
 
     const primerDiaIndex = new Date(anio, mes, 1).getDay();
     const ultimoDia = new Date(anio, mes + 1, 0).getDate();
-    const hoyStr = ahora.toISOString().split('T')[0];
+    const hoyStr = this.fechaLocal(ahora);
 
     let dias: { numero: number | null, fechaStr: string, esHoy: boolean }[] = [];
 
@@ -207,6 +208,14 @@ cargarDatosDoctor() {
     }
 
     this.diasMes = dias;
+  }
+
+  /** Fecha local en formato YYYY-MM-DD (toISOString usa UTC y en Ecuador
+   *  después de las 19:00 devolvía el día siguiente). */
+  private fechaLocal(fecha: Date): string {
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+    return `${fecha.getFullYear()}-${mes}-${dia}`;
   }
 
   seleccionarFecha(fechaStr: string) {

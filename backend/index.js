@@ -1225,9 +1225,11 @@ app.get('/api/medico/citas/:idUsuario', async(req, res) => {
             INNER JOIN medico m ON c.id_medico = m.id_medico
             INNER JOIN paciente pac ON c.id_paciente = pac.id_paciente
             INNER JOIN persona p ON pac.id_persona = p.id_persona
-            WHERE m.id_usuario = $1 AND c.estado = 'Agendada';
+            WHERE m.id_usuario = $1 AND ($2 OR c.estado = 'Agendada')
+            ORDER BY c.fecha, c.hora_inicio;
         `;
-        const result = await pool.query(query, [idUsuario]);
+        // ?todas=true incluye también las citas finalizadas y canceladas
+        const result = await pool.query(query, [idUsuario, req.query.todas === 'true']);
         res.json(result.rows);
     } catch (error) {
         // Esto te mostrará en la consola de Node.js el motivo exacto del fallo (ej. columna no encontrada)
