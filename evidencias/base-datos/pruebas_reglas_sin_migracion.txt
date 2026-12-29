@@ -1,0 +1,18 @@
+Fecha: 2026-12-29 08:47 (Ecuador)
+Versión evaluada: dea542f (jackeline/base-datos)
+Ambiente: laboratorio Linux, Node v22.24.0, PostgreSQL 16.16, datos ficticios
+Base: db/01, 02 y 03, SIN db/04_reglas_negocio.sql. Comando: node --test test/reglas.test.js
+
+not ok 1 - PB-01 RF_06 no se agenda en el pasado, fuera de horario ni en otra especialidad
+ok 2 - PB-02 RF_06 no se solapan las citas del médico; dos citas seguidas sí se permiten
+not ok 3 - PB-03 RF_06 un paciente no puede tener dos citas a la misma hora
+not ok 4 - PB-04 RF_06 dos transacciones a la vez no ocupan el mismo cupo
+not ok 5 - PB-05 RF_09 una cita cancelada libera el cupo y ya no se puede atender
+not ok 6 - PB-06 RF_05 y RF_07 no se da de baja a quien tiene citas pendientes
+not ok 7 - PB-07 RF_04 no se da de baja una especialidad en uso; una libre sí
+not ok 8 - PB-08 RF_08 no se quita un horario con citas; ampliarlo sí se permite
+not ok 9 - PB-09 RF_10 eliminar un historial lo oculta pero lo conserva
+not ok 10 - PB-10 RF_11 se rechazan signos vitales imposibles
+# tests 10
+# pass 1
+# fail 9
