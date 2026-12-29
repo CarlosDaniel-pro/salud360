@@ -19,13 +19,13 @@ Saber en todo momento qué versión de requisitos, modelos, código, base de dat
 
 | ID | Elemento | Ubicación | Responsable | Depende de | Estado |
 | --- | --- | --- | --- | --- | --- |
-| CI-01 | Requisitos (ERS) | Falta subirla a `docs/` | Ybellise | — | Revisión 1.0, por corregir |
-| CI-02 | API web | `backend/` | Carlos | CI-05 | En integración |
+| CI-01 | Requisitos (ERS) | `docs/requisitos/` | Ybellise | — | Revisión 2.0, en revisión |
+| CI-02 | API única | `backend/` | Carlos | CI-05 | En integración |
 | CI-03 | Aplicación web | `frontend/` | Por asignar | CI-02 | En integración |
-| CI-04 | Aplicación móvil y su API | `movil/`, `backend-movil/` | Jackeline | CI-05 | Código original |
+| CI-04 | Aplicación móvil | `movil/` | Jackeline | CI-02 | En integración |
 | CI-05 | Base de datos | `db/` | Jackeline | CI-01 | En integración |
 | CI-06 | Modelo formal | Falta crearlo | Ybellise | CI-01 | Pendiente |
-| CI-07 | Pruebas | `backend/test/`, `frontend/src/**/*.spec.ts`, `pruebas/` | Cada autor | CI-02, CI-03, CI-05 | En integración |
+| CI-07 | Pruebas | `backend/test/`, archivos `.spec.ts`, `pruebas/` | Cada autor | CI-02, CI-03, CI-05 | En integración |
 | CI-08 | Informes y evidencias | `docs/`, `evidencias/` | Todos | Todos | En elaboración |
 
 Un elemento pasa por: **en elaboración → en revisión → aprobado → en línea base**. Después de la línea base solo cambia con un RFC.

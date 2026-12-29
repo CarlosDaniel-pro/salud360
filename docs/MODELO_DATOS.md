@@ -1,6 +1,6 @@
 # Modelo de datos
 
-Corresponde a `db/01_esquema.sql`, `db/02_seguridad.sql` y `db/04_reglas_negocio.sql`. La web y la app móvil usan esta misma estructura.
+Corresponde a los scripts `db/01`, `02`, `04`, `05` y `06`. La web y la app móvil usan esta misma estructura.
 
 ```mermaid
 erDiagram
@@ -43,6 +43,7 @@ La tabla `auditoria` no tiene clave foránea a `usuario`, para que el registro s
 | --- | --- | --- | --- |
 | `trg_validar_cita` | Fecha no pasada, médico y paciente activos, especialidad y horario del médico, sin choques; una cita cerrada no cambia | RF_06, RF_09 | PB-01 a PB-05 |
 | `trg_validar_baja_persona` | No dar de baja a un médico o paciente con citas pendientes | RF_05, RF_07 | PB-06 |
+| `trg_validar_nombre_especialidad` | El nombre no se repite | RF_04 | PB-15 |
 | `trg_validar_baja_especialidad` | No dar de baja una especialidad con médicos o citas | RF_04 | PB-07 |
 | `trg_validar_cambio_horario` | No quitar un bloque con citas | RF_08 | PB-08 |
 | `trg_historial_sin_borrado` | El historial no se borra; se usa `estado = false` | RF_10 | PB-09 |
