@@ -1,5 +1,5 @@
-Fecha: 2026-12-29 09:40 (Ecuador)
-Versión evaluada: 7a2bed6 (jackeline/integracion)
+Fecha: 2026-12-29 10:30 (Ecuador)
+Versión evaluada: 4fb9abe (jackeline/integracion)
 Ambiente: laboratorio Linux, Node v22.24.0, PostgreSQL 16.16, Chrome 159, datos ficticios
 
 API: npm test con los scripts 01 a 06 de db/
@@ -41,10 +41,11 @@ ok 35 - PU-02 una ruta desconocida no tiene permiso
 ok 36 - PU-03 el límite bloquea al quinto fallo y vence
 ok 37 - PU-04 política de contraseñas en sus límites
 ok 38 - PU-05 no arranca sin claves o con JWT_SECRET corto
-ok 39 - PU-06 detecta bloques de horario superpuestos solo en el mismo día
-ok 40 - PU-07 los cupos respetan el horario, las citas y la hora actual
-# tests 40
-# pass 40
+ok 39 - PU-08 acepta DATABASE_URL y verifica el certificado salvo que se indique lo contrario
+ok 40 - PU-06 detecta bloques de horario superpuestos solo en el mismo día
+ok 41 - PU-07 los cupos respetan el horario, las citas y la hora actual
+# tests 41
+# pass 41
 # fail 0
 
 Web: npx ng test --watch=false

@@ -1,5 +1,13 @@
-*   7a2bed6 merge: integra jackeline/ers-2.0
+*   4fb9abe merge: integra jackeline/ers-2.0
 |\  
+| * 55ec0c9 docs(requisitos): registra la aprobación de la ERS 2.0
+* |   3e1a4b8 merge: integra jackeline/despliegue
+|\ \  
+| * | 53a5782 feat(despliegue): publica la API y aplica los scripts pendientes
+|/ /  
+* | b4f8854 docs(evidencias): pruebas, ataques, carga y recorrido de la versión corregida
+* | 7a2bed6 merge: integra jackeline/ers-2.0
+|\| 
 | * 60c9b3e docs(requisitos): ERS 2.0 y arquitectura
 * | 84005c4 merge: integra jackeline/dependencias
 |\| 
