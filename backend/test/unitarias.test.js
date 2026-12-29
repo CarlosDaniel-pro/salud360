@@ -4,13 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buscarRegla, politica } = require('../seguridad/permisos');
 const { crearLimitador } = require('../seguridad/intentos');
+const { diaConChoque } = require('../servicios/horarios');
 const { claveSegura, validarConfiguracion } = require('../seguridad/configuracion');
 
-test('PU-01 toda ruta privada de index.js tiene política de acceso', () => {
-    const codigo = fs.readFileSync(path.join(__dirname, '../index.js'), 'utf8');
-    const rutas = [...codigo.matchAll(/app\.(get|post|put|patch|delete)\('\/api([^']+)'/g)]
-        .map((m) => [m[1].toUpperCase(), m[2]])
-        .filter(([, r]) => !['/auth/login', '/salud'].includes(r));
+test('PU-01 toda ruta privada tiene política de acceso', () => {
+    const carpeta = path.join(__dirname, '../rutas');
+    const rutas = fs.readdirSync(carpeta)
+        .filter((archivo) => !['acceso.js', 'manejar.js'].includes(archivo))
+        .flatMap((archivo) => [...fs.readFileSync(path.join(carpeta, archivo), 'utf8')
+            .matchAll(/rutas\.(get|post|put|patch|delete)\('([^']+)'/g)])
+        .map((m) => [m[1].toUpperCase(), m[2]]);
     assert.ok(rutas.length >= 39);
     for (const [metodo, ruta] of rutas) {
         assert.ok(buscarRegla(metodo, ruta.replace(/:\w+/g, '1')), `${metodo} ${ruta} sin política`);
@@ -45,4 +48,10 @@ test('PU-05 no arranca sin claves o con JWT_SECRET corto', () => {
     assert.throws(() => validarConfiguracion({}), /Faltan variables/);
     assert.throws(() => validarConfiguracion({ ...base, JWT_SECRET: 'corto' }), /32 caracteres/);
     assert.doesNotThrow(() => validarConfiguracion({ ...base, JWT_SECRET: 'x'.repeat(32) }));
+});
+test('PU-06 detecta bloques de horario superpuestos solo en el mismo día', () => {
+    const b = (dia_semana, hora_inicio, hora_fin) => ({ dia_semana, hora_inicio, hora_fin });
+    assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(1, '11:00', '13:00')]), 1);
+    assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(1, '12:00', '13:00')]), null);
+    assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(2, '08:00', '12:00')]), null);
 });
