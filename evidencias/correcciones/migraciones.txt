@@ -1,0 +1,22 @@
+Fecha: 2026-12-29 10:30 (Ecuador). Versión: 4fb9abe. Laboratorio, PostgreSQL 16.16
+node migrar.js ejecutado dos veces en cada base
+
+Base nueva:
+Aplicado: 01_esquema.sql
+Aplicado: 02_seguridad.sql
+Aplicado: 03_datos_prueba.sql
+Aplicado: 04_reglas_negocio.sql
+Aplicado: 05_citas_motivo.sql
+Aplicado: 06_especialidad_unica.sql
+Base de datos al día.
+Base de datos al día.
+
+Base existente con datos (01 y 03):
+Aplicado: 02_seguridad.sql
+Aplicado: 04_reglas_negocio.sql
+Aplicado: 05_citas_motivo.sql
+Aplicado: 06_especialidad_unica.sql
+Base de datos al día.
+Base de datos al día.
+
+Las dos bases terminan con el mismo esquema.

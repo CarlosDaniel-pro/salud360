@@ -1,0 +1,56 @@
+*   4fb9abe merge: integra jackeline/ers-2.0
+|\  
+| * 55ec0c9 docs(requisitos): registra la aprobación de la ERS 2.0
+* |   3e1a4b8 merge: integra jackeline/despliegue
+|\ \  
+| * | 53a5782 feat(despliegue): publica la API y aplica los scripts pendientes
+|/ /  
+* | b4f8854 docs(evidencias): pruebas, ataques, carga y recorrido de la versión corregida
+* | 7a2bed6 merge: integra jackeline/ers-2.0
+|\| 
+| * 60c9b3e docs(requisitos): ERS 2.0 y arquitectura
+* | 84005c4 merge: integra jackeline/dependencias
+|\| 
+| * 52234a2 chore(deps): actualiza Angular y Capacitor en la app móvil
+* | b295118 merge: integra jackeline/especialidad-unica
+|\| 
+| * 30cddbd feat(db): impide repetir el nombre de una especialidad (RF_04)
+|/  
+*   79c01f2 merge: integra jackeline/web-ajustes
+|\  
+| * fade929 fix(web): horas libres al agendar, alerta del IMC y agenda por meses
+| * 1479e8b fix(movil): muestra los avisos arriba y usa la hora de la clínica
+* | ed65452 merge: integra jackeline/movil-citas
+|\| 
+| * 7a565d8 feat(movil): la app usa la API única y permite gestionar citas
+* | ca2b0ca merge: integra jackeline/arquitectura
+|\| 
+| * ba306ea refactor(backend): separa la API en rutas, servicios y datos
+|/  
+* a9a1394 docs(integración): documenta el conflicto y sus pruebas
+*   88fee2a merge: agrega el plan de gestión de configuración (jackeline/gestion-configuracion)
+|\  
+| * 54cebb4 docs(configuración): plan, inventario, líneas base y plantillas
+* | 813a5d7 test(integración): comprueba que la unión conserva ambos cambios
+* |   953c15c merge: integra las correcciones web y resuelve dos conflictos
+|\ \  
+| * | 9d231aa chore(backend): agrega la plantilla .env.example y quita bcrypt nativo
+| * | 43b94c2 fix(historial): editar ya no borra los datos ni los diagnósticos
+| * | 8e95629 fix(web): la agenda usa la fecha local y muestra todas las citas del médico
+* | |   e0c4a43 merge: integra las reglas de base de datos (jackeline/base-datos)
+|\ \ \  
+| |_|/  
+|/| |   
+| * | e4f2638 docs(db): modelo de datos y evidencia de las pruebas de reglas
+| * | dea542f feat(db): aplica en la base las reglas de citas, bajas, horarios e historial
+| * | 7998182 fix(pruebas): npm test vuelve a encontrar las pruebas en Node 22
+|/ /  
+* | d55ba46 docs: agrega capturas y evidencia del corte de base de datos al informe
+* | 6780065 docs: informe de las fases 1 y 2 con evidencias
+* | b546239 chore(deps): actualiza Angular 21 y agrega guía de instalación
+* | 7409189 test: ataques antes y después, carga k6, experimento de fallos y capturas
+* | a04d25d chore(deps): corrige vulnerabilidades reportadas por npm audit
+* | 03e75b9 feat(web): envía el token, protege rutas por rol y maneja la sesión vencida
+* | 6e089c9 feat(seguridad): protege la API con sesión, roles, límite de intentos y auditoría
+|/  
+* 7aae527 chore: código original recibido (web, app móvil y su backend)

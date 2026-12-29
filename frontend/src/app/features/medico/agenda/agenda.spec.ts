@@ -1,22 +1,53 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { Agenda } from './agenda';
+import { AgendaComponent } from './agenda';
 
-describe('Agenda', () => {
-  let component: Agenda;
-  let fixture: ComponentFixture<Agenda>;
+describe('AgendaComponent', () => {
+  let component: AgendaComponent;
+  let fixture: ComponentFixture<AgendaComponent>;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
-      imports: [Agenda],
+      imports: [AgendaComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Agenda);
+    fixture = TestBed.createComponent(AgendaComponent);
     component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('se crea correctamente', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('filtra las citas por la fecha seleccionada', () => {
+    component.citasMedicas = [
+      { id: 1, fecha: '2026-12-09', hora_inicio: '09:00', hora_fin: '09:30', paciente: 'Ana', estado: 'Agendada' },
+      { id: 2, fecha: '2026-12-10', hora_inicio: '10:00', hora_fin: '10:30', paciente: 'Luis', estado: 'Agendada' },
+    ];
+    component.filtrarCitasPorFecha('2026-12-10');
+    expect(component.citasDeHoyFiltradas.map(c => c.id)).toEqual([2]);
+    expect(component.citaSeleccionada.id).toBe(2);
+  });
+
+  it('genera el mini calendario del mes actual', () => {
+    component.generarMiniCalendario();
+    const hoy = new Date();
+    const diasDelMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+    expect(component.diasMes.filter(d => d.numero !== null).length).toBe(diasDelMes);
+    expect(component.diasMes.filter(d => d.esHoy).length).toBe(1);
+  });
+
+  it('PW-03 permite ver otros meses y alinea el día 1 con su día de la semana', () => {
+    component.generarMiniCalendario();
+    component.cambiarMes(1);
+    const hoy = new Date();
+    const primero = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 1);
+    const vacios = component.diasMes.findIndex(d => d.numero === 1);
+    expect(vacios).toBe((primero.getDay() + 6) % 7);
+    expect(component.diasMes.some(d => d.esHoy)).toBe(false);
   });
 });

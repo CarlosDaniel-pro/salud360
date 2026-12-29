@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-dashboard',
@@ -26,7 +27,7 @@ export class Dashboard implements OnInit {
   }
 
   cargarEstadisticas() {
-    this.http.get<any>('http://localhost:3000/api/dashboard/estadisticas').subscribe({
+    this.http.get<any>(`${environment.apiUrl}/dashboard/estadisticas`).subscribe({
       next: (data) => {
         this.estadisticas = data;
         this.cdr.detectChanges();
@@ -38,7 +39,7 @@ export class Dashboard implements OnInit {
   }
 
   cargarActividadReciente() {
-    this.http.get<any[]>('http://localhost:3000/api/dashboard/actividad-reciente').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/dashboard/actividad-reciente`).subscribe({
       next: (data) => {
         this.actividadReciente = data;
         this.cdr.detectChanges();

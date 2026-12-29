@@ -1,24 +1,16 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 
 import { MenuUsuarioComponent } from './menu-usuario.component';
 
 describe('MenuUsuarioComponent', () => {
-  let component: MenuUsuarioComponent;
-  let fixture: ComponentFixture<MenuUsuarioComponent>;
-
-  beforeEach(waitForAsync(() => {
+  it('se crea correctamente', () => {
     TestBed.configureTestingModule({
-      declarations: [ MenuUsuarioComponent ],
-      imports: [IonicModule.forRoot()]
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(MenuUsuarioComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  }));
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+      imports: [MenuUsuarioComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
+    });
+    expect(TestBed.createComponent(MenuUsuarioComponent).componentInstance).toBeTruthy();
   });
 });

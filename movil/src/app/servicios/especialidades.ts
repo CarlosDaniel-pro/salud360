@@ -1,35 +1,21 @@
-import {
-  Injectable
-} from '@angular/core';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-import {
-  HttpClient
-} from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
-import {
-  Observable
-} from 'rxjs';
-import {
-  environment
-} from '../../environments/environment';
+export interface Especialidad {
+  id_especialidad: number;
+  nombre: string;
+  descripcion: string | null;
+}
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class EspecialidadesService {
 
-private apiUrl =
-  `${environment.apiUrl}/especialidades`;
+  constructor(private http: HttpClient) {}
 
-  constructor(
-    private http: HttpClient
-  ) {}
-
-  obtenerEspecialidades():
-    Observable<any> {
-
-    return this.http.get<any>(
-      this.apiUrl
-    );
+  obtenerEspecialidades(): Observable<Especialidad[]> {
+    return this.http.get<Especialidad[]>(`${environment.apiUrl}/publico/especialidades`);
   }
 }

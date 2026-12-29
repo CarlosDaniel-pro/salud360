@@ -321,6 +321,47 @@ ion-badge {
     color: #b71c1c;
 }
 
+.boton-nueva {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    background: #14702f;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.mensaje-exito {
+    margin: 0 0 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #dcf3e2;
+    color: #12522a;
+}
+
+.acciones-cita {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+
+    button {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid #91c5a0;
+        border-radius: 11px;
+        background: #ffffff;
+        color: #14702f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .peligro {
+        border-color: #e2a3a3;
+        color: #a51d1d;
+    }
+}
+
 @media (max-width: 380px) {
     .contenedor {
         padding-inline: 11px;

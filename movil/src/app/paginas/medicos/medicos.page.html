@@ -72,32 +72,6 @@
 
                     </div>
 
-                    <div class="detalles">
-
-                        <p>
-
-                            <ion-icon name="ribbon-outline"></ion-icon>
-
-                            <span>
-                <small>Licencia</small>
-                {{ medico.numero_licencia }}
-              </span>
-
-                        </p>
-
-                        <p *ngIf="medico.telefono">
-
-                            <ion-icon name="call-outline"></ion-icon>
-
-                            <span>
-                <small>Teléfono</small>
-                {{ medico.telefono }}
-              </span>
-
-                        </p>
-
-                    </div>
-
                     <button type="button" class="boton-horarios" (click)="verHorarios(medico)">
 
   <ion-icon name="time-outline"></ion-icon>
@@ -197,14 +171,6 @@
           {{ horario.hora_fin.substring(0, 5) }}
 
         </strong>
-
-                <span>
-
-          Citas de
-          {{ horario.duracion_cita }}
-          minutos
-
-        </span>
 
             </div>
 

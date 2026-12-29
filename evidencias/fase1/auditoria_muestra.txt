@@ -1,0 +1,20 @@
+ id_auditoria |      evento       |      rol      | metodo |           ruta            | estado_http |      detalle       
+--------------+-------------------+---------------+--------+---------------------------+-------------+--------------------
+            1 | ACCESO_SIN_SESION |               | GET    | /api/pacientes            |         401 | 
+            2 | ACCESO_SIN_SESION |               | GET    | /api/historiales          |         401 | 
+            3 | ACCESO_SIN_SESION |               | POST   | /api/recepcionistas       |         401 | 
+            4 | ACCESO_SIN_SESION |               | POST   | /api/especialidades       |         401 | 
+            5 | ACCESO_SIN_SESION |               | DELETE | /api/historial/2          |         401 | 
+            6 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | in***@prueba.local
+            7 | ACCESO_SIN_SESION |               | GET    | /api/medicos/abc/horarios |         401 | 
+            8 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | ad***@prueba.local
+            9 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | ad***@prueba.local
+           10 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | ad***@prueba.local
+           11 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | ad***@prueba.local
+           12 | LOGIN_FALLIDO     |               | POST   | /api/auth/login           |         401 | ad***@prueba.local
+           13 | LOGIN_BLOQUEADO   |               | POST   | /api/auth/login           |         429 | ad***@prueba.local
+           14 | LOGIN_CORRECTO    | Recepcionista | POST   | /api/auth/login           |         200 | re***@prueba.local
+           15 | ACCESO_DENEGADO   | Recepcionista | GET    | /api/historiales          |         403 | 
+           16 | ACCESO_DENEGADO   | Recepcionista | GET    | /api/recepcionistas       |         403 | 
+(16 rows)
+

@@ -171,7 +171,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label text-secondary small fw-semibold">Médico</label>
-                    <select class="form-select bg-light border-0" [(ngModel)]="nuevaCita.id_medico" name="id_medico" required>
+                    <select class="form-select bg-light border-0" [(ngModel)]="nuevaCita.id_medico" name="id_medico" required (ngModelChange)="cargarCupos()">
                         <option value="" disabled selected>Seleccione médico</option>
                         @for (med of medicosDisponibles; track med.id_medico) {
                             <option [value]="med.id_medico">Dr. {{ med.nombres }} {{ med.apellidos }}</option>
@@ -181,19 +181,20 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label text-secondary small fw-semibold">Fecha</label>
-                <input type="date" class="form-control bg-light border-0" [(ngModel)]="nuevaCita.fecha" name="fecha" required>
+                <label for="fechaCita" class="form-label text-secondary small fw-semibold">Fecha</label>
+                <input id="fechaCita" type="date" class="form-control bg-light border-0" [min]="hoy" [(ngModel)]="nuevaCita.fecha" (ngModelChange)="cargarCupos()" name="fecha" required>
             </div>
 
-            <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                    <label class="form-label text-secondary small fw-semibold">Hora inicio</label>
-                    <input type="time" class="form-control bg-light border-0" [(ngModel)]="nuevaCita.hora_inicio" name="hora_inicio" required>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label text-secondary small fw-semibold">Hora fin</label>
-                    <input type="time" class="form-control bg-light border-0" [(ngModel)]="nuevaCita.hora_fin" name="hora_fin" required>
-                </div>
+            <div class="mb-3">
+                <label for="horaCita" class="form-label text-secondary small fw-semibold">Hora</label>
+                <select id="horaCita" class="form-select bg-light border-0" [(ngModel)]="cupoSeleccionado" name="cupo" [disabled]="!cupos?.length" required>
+                    <option [ngValue]="null" disabled>
+                        {{ !cupos ? 'Primero elija médico y fecha' : cupos.length ? 'Seleccione una hora libre' : 'Sin horas libres ese día' }}
+                    </option>
+                    @for (c of cupos; track c.hora_inicio) {
+                        <option [ngValue]="c">{{ c.hora_inicio }} - {{ c.hora_fin }}</option>
+                    }
+                </select>
             </div>
 
             <div class="mb-3">
@@ -206,18 +207,9 @@
                 <textarea class="form-control bg-light border-0" rows="3" placeholder="Observaciones adicionales..." [(ngModel)]="nuevaCita.observaciones" name="observaciones"></textarea>
             </div>
 
-            <div class="mb-4">
-                <label class="form-label text-secondary small fw-semibold">Estado</label>
-                <select class="form-select bg-light border-0" [(ngModel)]="nuevaCita.estado" name="estado">
-                    <option value="Agendada">Agendada</option>
-                    <option value="Cancelada">Cancelada</option>
-                    <option value="Finalizada">Finalizada</option>
-                </select>
-            </div>
-
             <div class="d-flex justify-content-end gap-2 pt-3 border-top">
                 <button type="button" class="btn btn-light px-4 py-2 rounded-3 text-secondary fw-semibold" data-bs-dismiss="offcanvas">Cancelar</button>
-                <button type="submit" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" data-bs-dismiss="offcanvas">Guardar Cita</button>
+                <button type="submit" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" data-bs-dismiss="offcanvas" [disabled]="!cupoSeleccionado">Guardar Cita</button>
             </div>
         </form>
     </div>
@@ -278,19 +270,6 @@
                             <select class="form-select bg-light border-0" [(ngModel)]="pacienteActual.sexo" name="sexo">
                                 <option value="M">Masculino</option>
                                 <option value="F">Femenino</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-secondary">Tipo de Sangre</label>
-                            <select class="form-select bg-light border-0" [(ngModel)]="pacienteActual.tipo_sangre" name="tipo_sangre">
-                                <option value="O+">O+</option>
-                                <option value="O-">O-</option>
-                                <option value="A+">A+</option>
-                                <option value="A-">A-</option>
-                                <option value="B+">B+</option>
-                                <option value="B-">B-</option>
-                                <option value="AB+">AB+</option>
-                                <option value="AB-">AB-</option>
                             </select>
                         </div>
                     </div>

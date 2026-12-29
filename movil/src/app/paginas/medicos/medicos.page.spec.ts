@@ -1,17 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+
 import { MedicosPage } from './medicos.page';
 
 describe('MedicosPage', () => {
-  let component: MedicosPage;
-  let fixture: ComponentFixture<MedicosPage>;
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(MedicosPage);
-    component = fixture.componentInstance;
+  it('se crea correctamente', () => {
+    TestBed.configureTestingModule({
+      imports: [MedicosPage],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
+    });
+    const fixture = TestBed.createComponent(MedicosPage);
     fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

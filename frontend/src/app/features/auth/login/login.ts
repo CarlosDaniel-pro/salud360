@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
 
 @Component({
@@ -14,13 +14,18 @@ export class Login {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   loginForm: FormGroup = this.fb.group({
     correo: ['', [Validators.required, Validators.email]],
     contrasena: ['', Validators.required]
   });
 
-  mensajeError: string = '';
+  mensajeError: string =
+    this.ruta.snapshot.queryParamMap.get('motivo') === 'expirada'
+      ? 'Su sesión expiró. Inicie sesión nuevamente.'
+      : '';
 
   ingresar() {
     if (this.loginForm.invalid) {
@@ -34,18 +39,17 @@ export class Login {
         // Delegamos el almacenamiento al servicio
         this.authService.guardarSesion(respuesta.token, respuesta.usuario);
 
-        // Redirección según el rol
-        if (respuesta.usuario.rol_usuario === 'Recepcionista') {
-          this.router.navigate(['/recepcionista/agenda']);
-        } else if (respuesta.usuario.rol_usuario === 'Medico') {
-          this.router.navigate(['/medico/agenda']);
-        } else if (respuesta.usuario.rol_usuario === 'Admin') {
-          this.router.navigate(['/admin/inicio']);
-        }
+        this.router.navigateByUrl(this.authService.rutaInicio());
       },
       error: (err) => {
-        this.mensajeError = 'Credenciales incorrectas. Verifique e intente nuevamente.';
-        setTimeout(() => this.mensajeError = '', 3000);
+        if (err.status === 429) {
+          this.mensajeError = err.error?.error;
+        } else if (err.status === 0 || err.status >= 500) {
+          this.mensajeError = 'No se pudo conectar con el servidor. Intente más tarde.';
+        } else {
+          this.mensajeError = 'Credenciales incorrectas. Verifique e intente nuevamente.';
+        }
+        this.cdr.detectChanges();
       }
     });
   }

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Login } from './features/auth/login/login'; 
+import { rolGuard } from './core/guards/rol.guard';
 import { Layout } from './shared/layout/layout'; 
 
 export const routes: Routes = [
@@ -14,43 +15,62 @@ export const routes: Routes = [
     children: [
       // --- RUTAS DEL ADMINISTRADOR ---
       { 
-        path: 'admin/inicio', 
+        path: 'admin/inicio',
+        canActivate: [rolGuard],
+        data: { roles: ['Admin'] },
         loadComponent: () => import('./features/admin/dashboard/dashboard').then(m => m.Dashboard) 
       },
       { 
-        path: 'admin/especialidades', 
+        path: 'admin/especialidades',
+        canActivate: [rolGuard],
+        data: { roles: ['Admin'] },
         loadComponent: () => import('./features/admin/especialidades/especialidades').then(m => m.Especialidades) 
       },
       { 
-        path: 'admin/medicos', 
+        path: 'admin/medicos',
+        canActivate: [rolGuard],
+        data: { roles: ['Admin'] },
         loadComponent: () => import('./features/admin/medicos/medicos').then(m => m.MedicosComponent) 
       },
       { 
-        path: 'admin/recepcionistas', 
+        path: 'admin/recepcionistas',
+        canActivate: [rolGuard],
+        data: { roles: ['Admin'] },
         loadComponent: () => import('./features/admin/recepcionistas/recepcionistas').then(m => m.RecepcionistasComponent) 
       },
 
       // --- RUTAS DE LA AGENDA, PACIENTES E HISTORIAL MÉDICO ---
       { 
-        path: 'recepcionista/agenda', 
+        path: 'recepcionista/agenda',
+        canActivate: [rolGuard],
+        data: { roles: ['Recepcionista'] },
         loadComponent: () => import('./features/medico/agenda/agenda').then(m => m.AgendaComponent) 
       },
       { 
-        path: 'medico/agenda', 
+        path: 'medico/agenda',
+        canActivate: [rolGuard],
+        data: { roles: ['Medico'] },
         loadComponent: () => import('./features/medico/agenda/agenda').then(m => m.AgendaComponent) 
       },
       { 
-        path: 'recepcionista/pacientes', 
+        path: 'recepcionista/pacientes',
+        canActivate: [rolGuard],
+        data: { roles: ['Recepcionista'] },
         loadComponent: () => import('./features/medico/pacientes/lista-pacientes/lista-pacientes').then(m => m.ListaPacientesComponent) 
       },
       { 
-        path: 'medico/pacientes', 
+        path: 'medico/pacientes',
+        canActivate: [rolGuard],
+        data: { roles: ['Medico'] },
         loadComponent: () => import('./features/medico/pacientes/lista-pacientes/lista-pacientes').then(m => m.ListaPacientesComponent) 
       },
       { 
-        path: 'medico/historial', 
+        path: 'medico/historial',
+        canActivate: [rolGuard],
+        data: { roles: ['Medico'] },
         loadComponent: () => import('./features/medico/historial/historial').then(m => m.HistorialMedicoComponent) 
       }
     ]
-  }
+  },
+  { path: '**', redirectTo: 'login' }
 ];
