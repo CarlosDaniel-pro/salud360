@@ -2,6 +2,19 @@
 
 `render.yaml` crea la API y una base PostgreSQL en Render. Al arrancar, `backend/migrar.js` ejecuta los scripts de `db/` que falten, así que no hay que correrlos a mano.
 
+## Servicio publicado
+
+| Dato | Valor |
+| --- | --- |
+| Dirección | `https://salud360-api-haj7.onrender.com/api` |
+| Cuenta de Render | Jackeline Toapanta |
+| Código | `Jackssuwu/salud360-despliegue`, copia privada de `backend/`, `db/` y `render.yaml` |
+| Publicado | 29 de diciembre de 2026, con datos ficticios |
+| Base de datos | Plan gratuito: vence alrededor del 28 de enero de 2027 |
+
+- Un cambio en este repositorio no se publica solo: hay que copiarlo al repositorio de despliegue.
+- Tras un rato sin uso, la primera petición puede tardar 50 segundos o más. Antes de una demostración, abrir `/api/salud` y esperar la respuesta.
+
 ## Servicio nuevo
 1. En Render: **New > Blueprint** y elegir este repositorio y su rama.
 2. Revisar los recursos y pulsar **Deploy Blueprint**. La clave JWT se genera sola.
