@@ -148,3 +148,12 @@ test('PB-14 la cita guarda el motivo y se reprograma validando la agenda', async
     const cita = (await pedir('GET', '/citas', t.rec)).datos.find((c) => c.id_cita === datos.id_cita);
     assert.deepEqual([cita.fecha, cita.hora_inicio, cita.motivo], [fecha, '11:00:00', 'Control anual']);
 });
+test('PB-15 RF_04 no se repite el nombre de una especialidad', async() => {
+    const crear = (nombre) => pedir('POST', '/especialidades', t.admin, { nombre, descripcion: 'x' });
+    rechaza(await crear(' pediatría '), /Ya existe una especialidad/);
+    rechaza(await crear('   '), /Escriba el nombre/);
+    const { datos } = await crear('Neurología');
+    const ruta = `/especialidades/${datos.especialidad.id_especialidad}`;
+    assert.equal((await pedir('PUT', ruta, t.admin, { nombre: 'Neurología', descripcion: 'y' })).estado, 200);
+    rechaza(await pedir('PUT', ruta, t.admin, { nombre: 'Pediatría' }), /Ya existe/);
+});

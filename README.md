@@ -12,8 +12,8 @@ Sistema clínico: API Node.js/Express, web Angular y PostgreSQL.
 ## Instalar
 Requiere Node 22 y PostgreSQL 16 o superior.
 
-1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql`, `db/03_datos_prueba.sql`, `db/04_reglas_negocio.sql` y `db/05_citas_motivo.sql`.
-   En una base que ya existe, ejecutar **solo** los scripts 02, 04 y 05: sin ellos la API no funciona completa.
+1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql`, `db/03_datos_prueba.sql`, `db/04_reglas_negocio.sql`, `db/05_citas_motivo.sql` y `db/06_especialidad_unica.sql`.
+   En una base que ya existe, ejecutar **solo** los scripts 02, 04, 05 y 06: sin ellos la API no funciona completa.
 2. En `backend/`, copiar `.env.example` como `.env`, completarlo y ejecutar `npm ci` y `npm start`.
 3. En `frontend/`, ejecutar `npm ci` y `npm start`. Abrir http://localhost:4200.
 
