@@ -4,7 +4,7 @@ function validarConfiguracion(env = process.env) {
     if (env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET debe tener al menos 32 caracteres.');
 }
 const origenesPermitidos = (env = process.env) =>
-    (env.CORS_ORIGENES || 'http://localhost:4200').split(',').map((o) => o.trim()).filter(Boolean);
+    (env.CORS_ORIGENES || 'http://localhost:4200,http://localhost:8100,http://localhost').split(',').map((o) => o.trim()).filter(Boolean);
 
 function cabeceras(req, res, next) {
     res.set({

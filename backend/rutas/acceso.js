@@ -4,7 +4,10 @@ const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const rutas = require('express').Router();
 const pool = require('../db');
+const catalogos = require('../datos/catalogos');
+const medicos = require('../datos/medicos');
 const usuarios = require('../datos/usuarios');
+const { manejar } = require('./manejar');
 const { crearLimitador } = require('../seguridad/intentos');
 const { ocultarCorreo } = require('../seguridad/auditoria');
 
@@ -17,6 +20,21 @@ rutas.get('/salud', async(req, res) => {
         res.status(503).json({ estado: 'sin base de datos' });
     }
 });
+
+// Información institucional de la app móvil (RF_M01), sin datos personales.
+rutas.get('/publico/especialidades', manejar(async(req, res) => {
+    res.json(await catalogos.especialidadesPublicas());
+}));
+rutas.get('/publico/medicos', manejar(async(req, res) => {
+    res.json(await medicos.publicos());
+}));
+rutas.get('/publico/medicos/:id/horarios', manejar(async(req, res) => {
+    if (!/^[1-9]\d{0,8}$/.test(req.params.id)) {
+        res.locals.errorPropio = true;
+        return res.status(400).json({ error: 'El identificador no es válido.' });
+    }
+    res.json(await medicos.horarios(req.params.id));
+}));
 
 const limitador = crearLimitador({
     maximo: Number(process.env.LOGIN_MAX_INTENTOS) || 5,
@@ -64,7 +82,9 @@ rutas.post('/auth/login', async(req, res) => {
             usuario: {
                 id_usuario: usuario.id_usuario,
                 correo_electronico: usuario.correo_electronico,
-                rol_usuario: usuario.rol_usuario
+                rol_usuario: usuario.rol_usuario,
+                nombres: usuario.nombres,
+                apellidos: usuario.apellidos
             }
         });
     } catch (error) {

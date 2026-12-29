@@ -1,30 +1,17 @@
-import {
-  Injectable
-} from '@angular/core';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
 
-import {
-  HttpClient
-} from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
-import {
-  BehaviorSubject,
-  Observable,
-  timeout
-} from 'rxjs';
-import {
-  environment
-} from '../../environments/environment';
+export type Rol = 'Admin' | 'Medico' | 'Recepcionista';
 
 export interface UsuarioSesion {
-  idUsuario: number;
-  idPersona: number;
-  correoElectronico: string;
+  id_usuario: number;
+  correo_electronico: string;
+  rol_usuario: Rol;
   nombres: string;
   apellidos: string;
-  telefono: string | null;
-  rol: string;
-  idMedico: number | null;
-  idRecepcionista: number | null;
 }
 
 export interface RespuestaLogin {
@@ -33,137 +20,55 @@ export interface RespuestaLogin {
   usuario: UsuarioSesion;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+const TOKEN = 'salud360_token_v3';
+const USUARIO = 'salud360_usuario_v3';
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  private apiUrl =
-  `${environment.apiUrl}/auth`;
+  private usuarioSubject = new BehaviorSubject<UsuarioSesion | null>(this.leerUsuarioGuardado());
 
-  private usuarioSubject =
-    new BehaviorSubject<UsuarioSesion | null>(
-      this.leerUsuarioGuardado()
-    );
+  usuarioActual$ = this.usuarioSubject.asObservable();
 
-  usuarioActual$ =
-    this.usuarioSubject.asObservable();
+  constructor(private http: HttpClient) {}
 
-  constructor(
-    private http: HttpClient
-  ) {}
-
-  iniciarSesion(
-    correoElectronico: string,
-    password: string
-  ): Observable<RespuestaLogin> {
-
-    return this.http.post<RespuestaLogin>(
-      `${this.apiUrl}/login`,
-      {
-        correoElectronico,
-        password
-      }
-    ).pipe(
-      timeout(10000)
-    );
+  iniciarSesion(correo: string, contrasena: string): Observable<RespuestaLogin> {
+    return this.http.post<RespuestaLogin>(`${environment.apiUrl}/auth/login`, { correo, contrasena });
   }
 
-  guardarSesion(
-    respuesta: RespuestaLogin
-  ): void {
-
-    localStorage.setItem(
-      'salud360_token_v2',
-      respuesta.token
-    );
-
-    localStorage.setItem(
-      'salud360_usuario_v2',
-      JSON.stringify(
-        respuesta.usuario
-      )
-    );
-
-    this.usuarioSubject.next(
-      respuesta.usuario
-    );
+  guardarSesion(respuesta: RespuestaLogin): void {
+    localStorage.setItem(TOKEN, respuesta.token);
+    localStorage.setItem(USUARIO, JSON.stringify(respuesta.usuario));
+    this.usuarioSubject.next(respuesta.usuario);
   }
 
   cerrarSesion(): void {
-
-    localStorage.removeItem(
-      'salud360_token_v2'
-    );
-
-    localStorage.removeItem(
-      'salud360_usuario_v2'
-    );
-
-    /*
-     * También eliminamos los datos de
-     * la versión anterior.
-     */
-    localStorage.removeItem(
-      'salud360_token'
-    );
-
-    localStorage.removeItem(
-      'salud360_usuario'
-    );
-
+    // Incluye las claves que usaban las versiones anteriores de la app.
+    [TOKEN, USUARIO, 'salud360_token_v2', 'salud360_usuario_v2', 'salud360_token', 'salud360_usuario']
+      .forEach((clave) => localStorage.removeItem(clave));
     this.usuarioSubject.next(null);
   }
 
   obtenerToken(): string | null {
-
-    return localStorage.getItem(
-      'salud360_token_v2'
-    );
+    return localStorage.getItem(TOKEN);
   }
 
-  obtenerUsuario():
-    UsuarioSesion | null {
-
+  obtenerUsuario(): UsuarioSesion | null {
     return this.usuarioSubject.value;
   }
 
   estaAutenticado(): boolean {
-
-    return this.obtenerToken() !== null;
+    return this.obtenerToken() !== null && this.obtenerUsuario() !== null;
   }
 
-  tieneRol(rol: string): boolean {
-
-    return (
-      this.obtenerUsuario()?.rol === rol
-    );
+  tieneRol(rol: Rol): boolean {
+    return this.obtenerUsuario()?.rol_usuario === rol;
   }
 
-  private leerUsuarioGuardado():
-    UsuarioSesion | null {
-
-    const datos =
-      localStorage.getItem(
-        'salud360_usuario_v2'
-      );
-
-    if (!datos) {
-      return null;
-    }
-
+  private leerUsuarioGuardado(): UsuarioSesion | null {
     try {
-
-      return JSON.parse(
-        datos
-      ) as UsuarioSesion;
-
+      return JSON.parse(localStorage.getItem(USUARIO) || 'null') as UsuarioSesion | null;
     } catch {
-
-      localStorage.removeItem(
-        'salud360_usuario_v2'
-      );
-
       return null;
     }
   }

@@ -3,7 +3,7 @@
     <ion-toolbar>
 
         <ion-title>
-            {{ usuario?.rol === 'MEDICO' ? 'Mi agenda' : usuario?.rol === 'RECEPCIONISTA' ? 'Gestión de citas' : 'Mis citas' }}
+            {{ puedeGestionar ? 'Gestión de citas' : 'Mi agenda' }}
         </ion-title>
 
         <ion-buttons slot="end">
@@ -41,12 +41,18 @@
                 </h2>
 
                 <p>
-                    Consulta la información de tus citas médicas.
+                    {{ pendientesHoy === 0 ? 'No hay citas pendientes para hoy.' : pendientesHoy === 1 ? 'Hay 1 cita pendiente para hoy.' : 'Hay ' + pendientesHoy + ' citas pendientes para hoy.' }}
                 </p>
 
             </div>
 
         </section>
+
+        <button type="button" class="boton-nueva" *ngIf="puedeGestionar" (click)="abrirFormulario()">
+            Agendar una cita
+        </button>
+
+        <p class="mensaje-exito" role="status" *ngIf="mensajeExito">{{ mensajeExito }}</p>
 
         <div class="filtros-citas">
 
@@ -145,7 +151,7 @@
                         <div>
 
                             <h2>
-                                {{ obtenerNombrePrincipal(cita) }}
+                                {{ cita.paciente }}
                             </h2>
 
                             <h3>
@@ -197,6 +203,11 @@
 
                     </div>
 
+                    <div class="acciones-cita" *ngIf="esModificable(cita)">
+                        <button type="button" (click)="abrirFormulario(cita)">Reprogramar</button>
+                        <button type="button" class="peligro" (click)="confirmarCancelacion(cita)">Cancelar</button>
+                    </div>
+
                 </ion-card-content>
 
             </ion-card>
@@ -218,7 +229,7 @@
             <h3>No hay citas</h3>
 
             <p>
-                No tienes citas en este apartado.
+                No hay citas en este apartado.
             </p>
 
         </div>
@@ -226,3 +237,5 @@
     </div>
 
 </ion-content>
+
+<app-formulario-cita *ngIf="mostrarFormulario" [cita]="citaAReprogramar" (cerrar)="mostrarFormulario = false" (guardada)="citaGuardada()"></app-formulario-cita>

@@ -4,18 +4,21 @@ Sistema clínico: API Node.js/Express, web Angular y PostgreSQL.
 
 | Carpeta | Contenido |
 | --- | --- |
-| `backend/`, `frontend/` | API y aplicación web |
-| `movil/`, `backend-movil/` | App móvil y su backend, sin modificar |
+| `backend/` | API única para la web y la app móvil |
+| `frontend/`, `movil/` | Aplicación web (Angular) y móvil (Ionic) |
 | `db/` | Esquema, auditoría, datos ficticios y reglas de negocio |
 | `pruebas/`, `evidencias/`, `docs/` | Pruebas, resultados e informes |
 
 ## Instalar
 Requiere Node 22 y PostgreSQL 16 o superior.
 
-1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql`, `db/03_datos_prueba.sql` y `db/04_reglas_negocio.sql`.
-   En una base que ya existe, ejecutar **solo** `db/02_seguridad.sql` y `db/04_reglas_negocio.sql`: sin ellos no se guarda la auditoría ni se aplican las reglas de negocio.
+1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql`, `db/03_datos_prueba.sql`, `db/04_reglas_negocio.sql` y `db/05_citas_motivo.sql`.
+   En una base que ya existe, ejecutar **solo** los scripts 02, 04 y 05: sin ellos la API no funciona completa.
 2. En `backend/`, copiar `.env.example` como `.env`, completarlo y ejecutar `npm ci` y `npm start`.
 3. En `frontend/`, ejecutar `npm ci` y `npm start`. Abrir http://localhost:4200.
+
+4. En `movil/`, ejecutar `npm ci` y `npm start` para verla en el navegador. En Android: `npm run android` y abrir la carpeta `movil/android` en Android Studio. El emulador se conecta a la API de la computadora con la dirección `10.0.2.2`.
+   La versión de producción usa la dirección de `movil/src/environments/environment.prod.ts`.
 
 Los usuarios ficticios están en `db/03_datos_prueba.sql`.
 

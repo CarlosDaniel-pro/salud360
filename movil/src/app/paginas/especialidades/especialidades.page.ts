@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import {
   EspecialidadesService
 } from '../../servicios/especialidades';
+import { mensajeDeError } from '../../servicios/errores';
 import { MenuUsuarioComponent } from "src/app/componentes/menu-usuario/menu-usuario.component";
 
 @Component({
@@ -38,14 +39,14 @@ export class EspecialidadesPage implements OnInit {
     this.servicio.obtenerEspecialidades().subscribe({
 
       next: (respuesta) => {
-        this.especialidades = respuesta.especialidades;
+        this.especialidades = respuesta;
         this.mensajeError = '';
       },
 
       error: (error) => {
         console.error(error);
         this.mensajeError =
-          'No se pudieron cargar las especialidades.';
+          mensajeDeError(error, 'No se pudieron cargar las especialidades.');
       }
     });
   }
@@ -57,29 +58,11 @@ export class EspecialidadesPage implements OnInit {
       .toLowerCase()
       .trim();
 
-  const especialidadesUnicas =
-    this.especialidades.filter(
-      (especialidad, posicion, arreglo) => {
-
-        const nombre =
-          especialidad.nombres
-            .toLowerCase()
-            .trim();
-
-        return posicion ===
-          arreglo.findIndex(item =>
-            item.nombres
-              .toLowerCase()
-              .trim() === nombre
-          );
-      }
-    );
-
-  return especialidadesUnicas.filter(
+  return this.especialidades.filter(
     especialidad => {
 
       const nombre =
-        especialidad.nombres
+        especialidad.nombre
           .toLowerCase();
 
       const descripcion =

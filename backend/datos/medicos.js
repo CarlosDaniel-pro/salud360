@@ -23,6 +23,18 @@ const porEspecialidad = async(idEspecialidad) => (await pool.query(`
      WHERE me.id_especialidad = $1 AND p.estado
      ORDER BY p.apellidos, p.nombres`, [idEspecialidad])).rows;
 
+// Lo que cualquier persona puede ver sin iniciar sesión: sin cédula, teléfono, correo ni licencia.
+const publicos = async() => (await pool.query(`
+    SELECT m.id_medico, p.nombres, p.apellidos,
+           COALESCE(string_agg(e.nombre, ', ' ORDER BY e.nombre), 'Sin especialidad') AS especialidades
+      FROM medico m
+      JOIN persona p ON p.id_persona = m.id_persona
+      LEFT JOIN medico_especialidad me ON me.id_medico = m.id_medico
+      LEFT JOIN especialidad e ON e.id_especialidad = me.id_especialidad AND e.estado
+     WHERE p.estado
+     GROUP BY m.id_medico, p.id_persona
+     ORDER BY p.apellidos, p.nombres`)).rows;
+
 const perfil = async(idUsuario) => (await pool.query(`
     SELECT m.id_medico, p.nombres, p.apellidos, u.correo_electronico
       FROM medico m
@@ -89,4 +101,4 @@ const guardarHorarios = (id, bloques) => transaccion(async(c) => {
     }
 });
 
-module.exports = { listar, porEspecialidad, perfil, crear, actualizar, desactivar, horarios, guardarHorarios };
+module.exports = { listar, publicos, porEspecialidad, perfil, crear, actualizar, desactivar, horarios, guardarHorarios };

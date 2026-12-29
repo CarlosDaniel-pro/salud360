@@ -9,6 +9,7 @@ import {
 } from '@angular/common';
 
 import {
+  AlertController,
   IonicModule
 } from '@ionic/angular';
 
@@ -23,6 +24,13 @@ import {
 } from '../../servicios/auth';
 
 import {
+  FormularioCitaComponent,
+  fechaLocal
+} from '../../componentes/formulario-cita/formulario-cita.component';
+
+import { mensajeDeError } from '../../servicios/errores';
+
+import {
   MenuUsuarioComponent
 } from '../../componentes/menu-usuario/menu-usuario.component';
 
@@ -34,6 +42,7 @@ import {
   imports: [
     CommonModule,
     IonicModule,
+    FormularioCitaComponent,
     MenuUsuarioComponent
   ]
 })
@@ -42,11 +51,16 @@ export class CitasPage implements OnInit {
   citas: Cita[] = [];
   filtro = 'todas';
   mensajeError = '';
+  mensajeExito = '';
   usuario: UsuarioSesion | null = null;
+
+  mostrarFormulario = false;
+  citaAReprogramar: Cita | null = null;
 
   constructor(
     private citasService: CitasService,
     private authService: AuthService,
+    private alertas: AlertController,
     private changeDetector:
       ChangeDetectorRef
   ) {}
@@ -68,7 +82,7 @@ export class CitasPage implements OnInit {
         next: (respuesta) => {
 
           this.citas =
-            respuesta.citas || [];
+            respuesta;
 
           this.mensajeError = '';
 
@@ -78,12 +92,8 @@ export class CitasPage implements OnInit {
 
         error: (error) => {
 
-          console.error(error);
-
           this.mensajeError =
-            error.error?.mensaje ||
-            error.message ||
-            'No se pudieron consultar las citas.';
+            mensajeDeError(error, 'No se pudieron consultar las citas.');
 
           this.changeDetector
             .detectChanges();
@@ -91,10 +101,66 @@ export class CitasPage implements OnInit {
       });
   }
 
+  /** Solo la recepcionista registra y cambia citas desde la app (RF_M02). */
+  get puedeGestionar(): boolean {
+    return this.usuario?.rol_usuario === 'Recepcionista';
+  }
+
+  /** Aviso de la agenda del día (RF_M03). */
+  get pendientesHoy(): number {
+    const hoy = fechaLocal();
+    return this.citas.filter(
+      cita => cita.fecha === hoy && cita.estado === 'Agendada'
+    ).length;
+  }
+
+  esModificable(cita: Cita): boolean {
+    return this.puedeGestionar && cita.estado === 'Agendada';
+  }
+
+  abrirFormulario(cita: Cita | null = null): void {
+    this.mensajeExito = '';
+    this.citaAReprogramar = cita;
+    this.mostrarFormulario = true;
+  }
+
+  citaGuardada(): void {
+    this.mensajeExito = this.citaAReprogramar
+      ? 'La cita se reprogramó.'
+      : 'La cita se agendó.';
+    this.mostrarFormulario = false;
+    this.cargarCitas();
+  }
+
+  async confirmarCancelacion(cita: Cita): Promise<void> {
+    const alerta = await this.alertas.create({
+      header: 'Cancelar cita',
+      message: `¿Cancelar la cita de ${cita.paciente}? No se puede deshacer.`,
+      buttons: [
+        { text: 'Volver', role: 'cancel' },
+        { text: 'Cancelar cita', role: 'destructive', handler: () => this.cancelar(cita) }
+      ]
+    });
+    await alerta.present();
+  }
+
+  cancelar(cita: Cita): void {
+    this.citasService.cancelar(cita.id_cita).subscribe({
+      next: () => {
+        this.mensajeExito = 'La cita se canceló y la hora quedó libre.';
+        this.cargarCitas();
+      },
+      error: (error) => {
+        this.mensajeError = mensajeDeError(error, 'No se pudo cancelar la cita.');
+        this.changeDetector.detectChanges();
+      }
+    });
+  }
+
   get citasFiltradas(): Cita[] {
 
     const hoy =
-      this.obtenerFechaActual();
+      fechaLocal();
 
     return this.citas.filter(
       cita => {
@@ -156,24 +222,14 @@ export class CitasPage implements OnInit {
     );
   }
 
-  obtenerNombrePrincipal(
-    cita: Cita
-  ): string {
-
-    return (
-      cita.paciente_nombres +
-      ' ' +
-      cita.paciente_apellidos
-    );
-  }
-
   obtenerSubtitulo(
     cita: Cita
   ): string {
 
     return (
-      cita.especialidad ||
-      'Paciente sin especialidad'
+      this.puedeGestionar
+        ? `${cita.medico}${cita.especialidad ? ' · ' + cita.especialidad : ''}`
+        : cita.especialidad || 'Sin especialidad'
     );
   }
 
@@ -194,31 +250,8 @@ export class CitasPage implements OnInit {
       case 'CANCELADA':
         return 'danger';
 
-      case 'EN ATENCION':
-      case 'EN_ATENCION':
-        return 'warning';
-
       default:
         return 'medium';
     }
-  }
-
-  private obtenerFechaActual():
-    string {
-
-    const fecha = new Date();
-
-    const anio =
-      fecha.getFullYear();
-
-    const mes = String(
-      fecha.getMonth() + 1
-    ).padStart(2, '0');
-
-    const dia = String(
-      fecha.getDate()
-    ).padStart(2, '0');
-
-    return `${anio}-${mes}-${dia}`;
   }
 }

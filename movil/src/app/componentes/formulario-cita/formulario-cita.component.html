@@ -1,0 +1,71 @@
+<div class="fondo" (click)="cerrar.emit()">
+  <section class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-cita" (click)="$event.stopPropagation()">
+
+    <header>
+      <h2 id="titulo-cita">{{ cita ? 'Reprogramar cita' : 'Nueva cita' }}</h2>
+      <button type="button" class="cerrar" aria-label="Cerrar" (click)="cerrar.emit()">×</button>
+    </header>
+
+    <p class="resumen" *ngIf="cita">
+      <strong>{{ cita.paciente }}</strong>
+      Dr(a). {{ cita.medico }}<ng-container *ngIf="cita.especialidad"> · {{ cita.especialidad }}</ng-container>
+    </p>
+
+    <ng-container *ngIf="!cita">
+      <label for="paciente">Paciente</label>
+      <div class="elegido" *ngIf="paciente; else buscador">
+        <span>{{ paciente.nombres }} {{ paciente.apellidos }}</span>
+        <button type="button" (click)="elegirPaciente(null)">Cambiar</button>
+      </div>
+      <ng-template #buscador>
+        <input id="paciente" type="search" placeholder="Nombre o cédula" autocomplete="off" [(ngModel)]="textoPaciente">
+        <button type="button" class="opcion" *ngFor="let p of pacientesEncontrados" (click)="elegirPaciente(p)">
+          {{ p.nombres }} {{ p.apellidos }} <small>{{ p.cedula }}</small>
+        </button>
+        <small class="ayuda" *ngIf="textoPaciente.trim().length > 1 && pacientesEncontrados.length === 0">
+          No hay pacientes activos con ese dato.
+        </small>
+      </ng-template>
+
+      <label for="especialidad">Especialidad</label>
+      <select id="especialidad" [(ngModel)]="idEspecialidad" (ngModelChange)="cambiarEspecialidad()">
+        <option [ngValue]="null" disabled>Seleccione</option>
+        <option *ngFor="let e of especialidades" [ngValue]="e.id_especialidad">{{ e.nombre }}</option>
+      </select>
+
+      <label for="medico">Médico</label>
+      <select id="medico" [(ngModel)]="idMedico" (ngModelChange)="cargarCupos()" [disabled]="medicos.length === 0">
+        <option [ngValue]="null" disabled>{{ idEspecialidad ? 'Seleccione' : 'Primero elija la especialidad' }}</option>
+        <option *ngFor="let m of medicos" [ngValue]="m.id_medico">{{ m.nombres }} {{ m.apellidos }}</option>
+      </select>
+    </ng-container>
+
+    <label for="fecha">Fecha</label>
+    <input id="fecha" type="date" [min]="hoy" [(ngModel)]="fecha" (ngModelChange)="cargarCupos()">
+
+    <ng-container *ngIf="cupos">
+      <span class="etiqueta">Hora</span>
+      <div class="cupos" *ngIf="cupos.length > 0; else sinCupos">
+        <button type="button" *ngFor="let c of cupos" [class.activo]="c === cupo" [attr.aria-pressed]="c === cupo" (click)="cupo = c">
+          {{ c.hora_inicio }}
+        </button>
+      </div>
+      <ng-template #sinCupos>
+        <p class="ayuda">El médico no tiene horas libres ese día. Elija otra fecha.</p>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngIf="!cita">
+      <label for="motivo">Motivo</label>
+      <input id="motivo" type="text" maxlength="200" [(ngModel)]="motivo">
+      <label for="observaciones">Observaciones (opcional)</label>
+      <textarea id="observaciones" rows="2" maxlength="500" [(ngModel)]="observaciones"></textarea>
+    </ng-container>
+
+    <p class="error" role="alert" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+    <button type="button" class="guardar" [disabled]="!completa || procesando" (click)="guardar()">
+      {{ procesando ? 'Guardando...' : cita ? 'Guardar cambio' : 'Agendar cita' }}
+    </button>
+  </section>
+</div>

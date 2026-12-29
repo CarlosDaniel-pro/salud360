@@ -24,6 +24,7 @@ const politica = [
     ['PUT', '/medicos/:id', [A]],
     ['PATCH', '/medicos/:id/desactivar', [A]],
     ['GET', '/medicos/:id/horarios', [A, M, R]],
+    ['GET', '/medicos/:id/cupos', [M, R]],
     ['POST', '/medicos/:id/horarios', [A]],
 
     ['GET', '/medico/perfil/:idPropio', [M]],

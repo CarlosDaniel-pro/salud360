@@ -1,5 +1,5 @@
+// Desarrollo en el navegador: la API corre en esta misma computadora.
 export const environment = {
   production: false,
-  apiUrl:
-    'https://salud360-backend-carlos.onrender.com/api'
+  apiUrl: 'http://localhost:3000/api'
 };

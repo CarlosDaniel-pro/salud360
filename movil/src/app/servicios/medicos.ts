@@ -1,52 +1,37 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {
-  environment
-} from '../../environments/environment';
+
+import { environment } from '../../environments/environment';
 
 export interface Medico {
   id_medico: number;
   nombres: string;
   apellidos: string;
-  correo: string;
-  telefono: string;
-  numero_licencia: string;
   especialidades: string;
 }
 
-export interface RespuestaMedicos {
-  mensaje: string;
-  total: number;
-  medicos: Medico[];
+export interface Horario {
+  dia_semana: number;
+  hora_inicio: string;
+  hora_fin: string;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class MedicosService {
 
-  private apiUrl =
-  `${environment.apiUrl}/medicos`;
+  constructor(private http: HttpClient) {}
 
-  constructor(
-    private http: HttpClient
-  ) {}
-
-  obtenerMedicos():
-    Observable<RespuestaMedicos> {
-
-    return this.http.get<RespuestaMedicos>(
-      `${this.apiUrl}?t=${Date.now()}`
-    );
+  obtenerMedicos(): Observable<Medico[]> {
+    return this.http.get<Medico[]>(`${environment.apiUrl}/publico/medicos`);
   }
 
-  obtenerHorarios(
-    idMedico: number
-  ): Observable<any> {
+  obtenerHorarios(idMedico: number): Observable<Horario[]> {
+    return this.http.get<Horario[]>(`${environment.apiUrl}/publico/medicos/${idMedico}/horarios`);
+  }
 
-    return this.http.get<any>(
-      `${this.apiUrl}/${idMedico}/horarios?t=${Date.now()}`
-    );
+  /** Exige sesión: se usa al agendar. */
+  porEspecialidad(idEspecialidad: number): Observable<Pick<Medico, 'id_medico' | 'nombres' | 'apellidos'>[]> {
+    return this.http.get<Medico[]>(`${environment.apiUrl}/medicos/especialidad/${idEspecialidad}`);
   }
 }
