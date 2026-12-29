@@ -1,4 +1,4 @@
-// Requiere una base de PRUEBAS cargada con db/01, 02, 03 y 04. Los datos cambian.
+// Requiere una base de PRUEBAS cargada con todos los scripts de db/. Los datos cambian.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const jwt = require('jsonwebtoken');
@@ -163,6 +163,16 @@ test('PS-15 la auditoría registra eventos y no se puede alterar', async() => {
     const texto = JSON.stringify((await pool.query('SELECT * FROM auditoria')).rows);
     assert.ok(!texto.includes(CLAVE) && !texto.includes('0100000006') && !texto.includes('medico1@'));
     assert.equal((await pedir('GET', '/auditoria?evento=LOGIN_FALLIDO', { token: t.admin })).estado, 200);
+});
+test('PS-16 la información pública no incluye datos personales', async() => {
+    for (const ruta of ['/publico/especialidades', '/publico/medicos', '/publico/medicos/1/horarios']) {
+        const r = await pedir('GET', ruta);
+        assert.equal(r.estado, 200, ruta);
+        assert.ok(r.datos.length > 0, ruta);
+        assert.doesNotMatch(JSON.stringify(r.datos), /cedula|telefono|correo|licencia|estado|@/i);
+    }
+    assert.equal((await pedir('GET', '/publico/medicos/abc/horarios')).estado, 400);
+    assert.equal((await pedir('GET', '/publico/pacientes')).estado, 401);
 });
 test('PR-01 el servidor sobrevive a un corte de conexiones de la base', async() => {
     await pool.query('SELECT 1');

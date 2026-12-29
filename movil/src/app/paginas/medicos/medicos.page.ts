@@ -16,6 +16,8 @@ import {
   MedicosService
 } from '../../servicios/medicos';
 
+import { mensajeDeError } from '../../servicios/errores';
+
 import {
   MenuUsuarioComponent
 } from '../../componentes/menu-usuario/menu-usuario.component';
@@ -63,13 +65,8 @@ export class MedicosPage implements OnInit {
 
         next: async (respuesta) => {
 
-          console.log(
-            'Médicos recibidos:',
-            respuesta
-          );
-
           this.medicos =
-            respuesta.medicos || [];
+            respuesta;
 
           this.mensajeError = '';
 
@@ -83,9 +80,7 @@ export class MedicosPage implements OnInit {
           console.error(error);
 
           this.mensajeError =
-            error.error?.mensaje ||
-            error.message ||
-            'No se pudieron consultar los médicos.';
+            mensajeDeError(error, 'No se pudieron consultar los médicos.');
 
           await this.cerrarLoading();
 
@@ -138,7 +133,7 @@ export class MedicosPage implements OnInit {
         next: (respuesta) => {
 
           this.horarios =
-            respuesta.horarios || [];
+            respuesta;
 
           if (this.horarios.length === 0) {
 
@@ -159,7 +154,7 @@ export class MedicosPage implements OnInit {
           this.cargandoHorarios = false;
 
           this.mensajeHorarios =
-            'No se pudieron consultar los horarios.';
+            mensajeDeError(error, 'No se pudieron consultar los horarios.');
 
           this.changeDetector.detectChanges();
         }

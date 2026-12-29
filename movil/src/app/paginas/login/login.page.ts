@@ -15,8 +15,11 @@ import {
 } from '@ionic/angular';
 
 import {
+  ActivatedRoute,
   Router
 } from '@angular/router';
+
+import { mensajeDeError } from '../../servicios/errores';
 
 import {
   AuthService
@@ -43,8 +46,14 @@ export class LoginPage {
 
   constructor(
     private authService: AuthService,
-    private router: Router
-  ) {}
+    private router: Router,
+    ruta: ActivatedRoute
+  ) {
+
+    if (ruta.snapshot.queryParamMap.get('motivo') === 'expirada') {
+      this.mensajeError = 'Su sesión terminó. Inicie sesión nuevamente.';
+    }
+  }
 
   iniciarSesion(): void {
 
@@ -70,49 +79,26 @@ export class LoginPage {
 
       next: (respuesta) => {
 
-        this.authService.guardarSesion(
-          respuesta
-        );
-
         this.procesando = false;
 
-        this.router.navigateByUrl(
-          '/tabs/inicio',
-          {
-            replaceUrl: true
-          }
-        );
+        // La administración se hace solo desde la aplicación web.
+        if (respuesta.usuario.rol_usuario === 'Admin') {
+          this.mensajeError =
+            'La cuenta de administrador se usa solo en la aplicación web.';
+          return;
+        }
+
+        this.authService.guardarSesion(respuesta);
+
+        this.router.navigateByUrl('/tabs/citas', { replaceUrl: true });
       },
 
       error: (error) => {
 
-        console.error(
-          'Error de inicio de sesión:',
-          error
-        );
-
         this.procesando = false;
 
-        if (
-          error.name === 'TimeoutError'
-        ) {
-
-          this.mensajeError =
-            'El servidor tardó demasiado en responder.';
-
-        } else if (
-          error.status === 0
-        ) {
-
-          this.mensajeError =
-            'No se pudo conectar con el servidor.';
-
-        } else {
-
-          this.mensajeError =
-            error.error?.mensaje ||
-            'Correo o contraseña incorrectos.';
-        }
+        this.mensajeError =
+          mensajeDeError(error, 'No se pudo iniciar sesión.');
       }
     });
   }

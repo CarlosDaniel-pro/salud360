@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buscarRegla, politica } = require('../seguridad/permisos');
 const { crearLimitador } = require('../seguridad/intentos');
-const { diaConChoque } = require('../servicios/horarios');
+const { diaConChoque, diaDeLaSemana, cuposLibres } = require('../servicios/horarios');
 const { claveSegura, validarConfiguracion } = require('../seguridad/configuracion');
 
 test('PU-01 toda ruta privada tiene política de acceso', () => {
@@ -54,4 +54,13 @@ test('PU-06 detecta bloques de horario superpuestos solo en el mismo día', () =
     assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(1, '11:00', '13:00')]), 1);
     assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(1, '12:00', '13:00')]), null);
     assert.equal(diaConChoque([b(1, '08:00', '12:00'), b(2, '08:00', '12:00')]), null);
+});
+test('PU-07 los cupos respetan el horario, las citas y la hora actual', () => {
+    const bloque = [{ hora_inicio: '08:00:00', hora_fin: '10:15:00' }];
+    const horas = (ocupadas, opciones) => cuposLibres(bloque, ocupadas, opciones).map((c) => c.hora_inicio);
+    assert.deepEqual(horas([]), ['08:00', '08:30', '09:00', '09:30']);
+    assert.deepEqual(horas([{ hora_inicio: '08:45:00', hora_fin: '09:00:00' }]), ['08:00', '09:00', '09:30']);
+    assert.deepEqual(horas([], { desde: '08:31' }), ['09:00', '09:30']);
+    assert.equal(diaDeLaSemana('2027-01-04'), 1);
+    assert.equal(diaDeLaSemana('2027-01-03'), 7);
 });

@@ -8,7 +8,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "android": "ng build --configuration android && cap sync android",
+    "android:prod": "ng build && cap sync android",
     "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeSinVentana",
     "lint": "ng lint"
   },
   "private": true,

@@ -1,5 +1,5 @@
-// Reglas de negocio de db/04_reglas_negocio.sql, probadas a través de la API.
-// Requiere una base de PRUEBAS cargada con db/01, 02, 03 y 04. Los datos cambian.
+// Reglas de negocio de la base de datos, probadas a través de la API.
+// Requiere una base de PRUEBAS cargada con todos los scripts de db/. Los datos cambian.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 if (!/prueba/i.test(process.env.DB_NAME || '')) {
@@ -127,4 +127,24 @@ test('PB-12 editar un historial conserva sus datos y diagnósticos', async() => 
     for (const campo of ['peso', 'temperatura', 'antecedentes', 'diagnosticos_ids']) {
         assert.deepEqual(despues[campo], antes[campo], campo);
     }
+});
+test('PB-13 los cupos descuentan las citas y ofrecen la propia al reprogramar', async() => {
+    const fecha = lunes(7);
+    const horas = async(q = '') => (await pedir('GET', `/medicos/1/cupos?fecha=${fecha}${q}`, t.rec)).datos.map((c) => c.hora_inicio);
+    assert.ok((await horas()).includes('09:00'));
+    const { datos } = await agendar({ fecha, hora_inicio: '09:00', hora_fin: '09:30' });
+    assert.ok(!(await horas()).includes('09:00'));
+    assert.ok((await horas(`&sin=${datos.id_cita}`)).includes('09:00'));
+    assert.deepEqual((await pedir('GET', `/medicos/1/cupos?fecha=${lunes(-3)}`, t.rec)).datos, []);
+    assert.equal((await pedir('GET', '/medicos/1/cupos?fecha=ayer', t.rec)).estado, 400);
+});
+test('PB-14 la cita guarda el motivo y se reprograma validando la agenda', async() => {
+    const fecha = lunes(8);
+    const { datos } = await agendar({ fecha, motivo: 'Control anual' });
+    await agendar({ fecha, id_paciente: 2, hora_inicio: '10:00', hora_fin: '10:30' });
+    const ruta = `/citas/${datos.id_cita}`;
+    rechaza(await pedir('PUT', ruta, t.rec, { fecha, hora_inicio: '10:00', hora_fin: '10:30' }), /para este médico/);
+    assert.equal((await pedir('PUT', ruta, t.rec, { fecha, hora_inicio: '11:00', hora_fin: '11:30' })).estado, 200);
+    const cita = (await pedir('GET', '/citas', t.rec)).datos.find((c) => c.id_cita === datos.id_cita);
+    assert.deepEqual([cita.fecha, cita.hora_inicio, cita.motivo], [fecha, '11:00:00', 'Control anual']);
 });

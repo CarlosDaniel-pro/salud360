@@ -1,7 +1,7 @@
 const pool = require('../db');
 
 const CAMPOS = `
-    SELECT c.id_cita, c.id_cita AS id, c.fecha, c.hora_inicio, c.hora_fin, c.estado, c.observaciones,
+    SELECT c.id_cita, c.id_cita AS id, c.fecha, c.hora_inicio, c.hora_fin, c.estado, c.motivo, c.observaciones,
            c.id_paciente, c.id_medico, c.id_especialidad,
            pp.nombres || ' ' || pp.apellidos AS paciente,
            pm.nombres || ' ' || pm.apellidos AS medico,
@@ -21,9 +21,9 @@ const delMedico = async(idUsuario, todas) => (await pool.query(
     [idUsuario, todas])).rows;
 
 const agendar = async(c) => (await pool.query(
-    `INSERT INTO cita_medica (id_paciente, id_medico, id_especialidad, fecha, hora_inicio, hora_fin, observaciones)
-     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id_cita`,
-    [c.id_paciente, c.id_medico, c.id_especialidad, c.fecha, c.hora_inicio, c.hora_fin, c.observaciones])).rows[0].id_cita;
+    `INSERT INTO cita_medica (id_paciente, id_medico, id_especialidad, fecha, hora_inicio, hora_fin, motivo, observaciones)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id_cita`,
+    [c.id_paciente, c.id_medico, c.id_especialidad, c.fecha, c.hora_inicio, c.hora_fin, c.motivo, c.observaciones])).rows[0].id_cita;
 const reprogramar = async(id, c) => (await pool.query(
     `UPDATE cita_medica SET fecha = $1, hora_inicio = $2, hora_fin = $3 WHERE id_cita = $4
      RETURNING id_cita, fecha, hora_inicio, hora_fin`,
@@ -31,4 +31,16 @@ const reprogramar = async(id, c) => (await pool.query(
 const cambiarEstado = async(id, estado) => (await pool.query(
     'UPDATE cita_medica SET estado = $1 WHERE id_cita = $2', [estado, id])).rowCount > 0;
 
-module.exports = { listar, deHoy, delMedico, agendar, reprogramar, cambiarEstado };
+// Horario del médico, citas que ocupan ese día y hora actual de la base.
+const agendaDelDia = async(idMedico, fecha, dia) => {
+    const [bloques, ocupadas, reloj] = await Promise.all([
+        pool.query(`SELECT hora_inicio, hora_fin FROM horario_medico
+                     WHERE id_medico = $1 AND dia_semana = $2 ORDER BY hora_inicio`, [idMedico, dia]),
+        pool.query(`SELECT id_cita, hora_inicio, hora_fin FROM cita_medica
+                     WHERE id_medico = $1 AND fecha = $2 AND estado = 'Agendada'`, [idMedico, fecha]),
+        pool.query("SELECT CURRENT_DATE AS hoy, to_char(LOCALTIME, 'HH24:MI') AS hora")
+    ]);
+    return { bloques: bloques.rows, ocupadas: ocupadas.rows, ...reloj.rows[0] };
+};
+
+module.exports = { agendaDelDia, listar, deHoy, delMedico, agendar, reprogramar, cambiarEstado };
