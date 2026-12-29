@@ -54,7 +54,7 @@ La tabla `auditoria` no tiene clave foránea a `usuario`, para que el registro s
 
 ## Decisiones aprobadas con la ERS 2.0
 
-Aprobadas por Jackeline Toapanta el 29 de diciembre de 2026:
+Aprobadas por el grupo el 29 de diciembre de 2026:
 - Los rangos de signos vitales de RF_11.
 - «Pendiente» significa una cita `Agendada` con fecha de hoy en adelante.
 

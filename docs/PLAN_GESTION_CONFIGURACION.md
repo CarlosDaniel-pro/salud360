@@ -1,28 +1,28 @@
 # Plan de gestión de configuración
 
-**Estado:** propuesta de Jackeline Toapanta, pendiente de aprobación del equipo.
+**Estado:** aprobado por el grupo el 29 de diciembre de 2026.
 
 ## Objetivo
 Saber en todo momento qué versión de requisitos, modelos, código, base de datos, pruebas y documentos forma el producto, y poder reconstruirla.
 
 ## Responsables
 
-| Rol | Persona |
-| --- | --- |
-| Configuración, repositorio y base de datos | Jackeline Toapanta |
-| Seguridad y confiabilidad | Carlos Celi |
-| Requisitos, especificación y modelo formal | Ybellise Ullauri |
-| Métricas, trazabilidad y cambio de emergencia | Jorge Jaramillo |
-| Aprobación de la ERS 2.0 | Jackeline Toapanta, responsable del proyecto |
-| Aprobación de líneas base y cambios | Los cuatro integrantes |
+| Integrante | Función | Responsabilidades |
+| --- | --- | --- |
+| Jackeline Mishell Toapanta Loján | Responsable de configuración | Repositorio, ramas, versiones, inventario, base de datos y registro de solicitudes de cambio |
+| Carlos Daniel Celi Sagbay | Responsable de seguridad y confiabilidad | Controles de la API, pruebas de seguridad y disponibilidad |
+| Ybellise Emely Ullauri Sanchez | Responsable de requisitos y modelado | ERS, especificación formal, modelo y requisitos contradictorios |
+| Jorge Sebastian Jaramillo Delgado | Responsable de métricas y trazabilidad | Indicadores, matriz de trazabilidad y cambio de emergencia |
+
+Los cuatro integrantes aprueban en conjunto los requisitos, las solicitudes de cambio y las líneas base.
 
 ## Elementos de configuración
 
 | ID | Elemento | Ubicación | Responsable | Depende de | Estado |
 | --- | --- | --- | --- | --- | --- |
-| CI-01 | Requisitos (ERS) | `docs/requisitos/` | Ybellise | — | Revisión 2.0, aprobada por Jackeline Toapanta (29/12/2026) |
+| CI-01 | Requisitos (ERS) | `docs/requisitos/` | Ybellise | — | Revisión 2.0, aprobada por el grupo (29/12/2026) |
 | CI-02 | API única | `backend/` | Carlos | CI-05 | En integración |
-| CI-03 | Aplicación web | `frontend/` | Por asignar | CI-02 | En integración |
+| CI-03 | Aplicación web | `frontend/` | Jackeline | CI-02 | En integración |
 | CI-04 | Aplicación móvil | `movil/` | Jackeline | CI-02 | En integración |
 | CI-05 | Base de datos | `db/` | Jackeline | CI-01 | En integración |
 | CI-06 | Modelo formal | Falta crearlo | Ybellise | CI-01 | Pendiente |
@@ -73,6 +73,7 @@ Antes de LB-1, cada arreglo se registra como *issue*. Después, se usa la planti
 | ID | Solicitud | Origen | Decisión | Versión |
 | --- | --- | --- | --- | --- |
 | RFC-01 | Autenticación multifactor en operaciones críticas | Enunciado del proyecto | Pendiente: requiere LB-1 aprobada | — |
+| RFC-02 | Borrado definitivo del historial a pedido del paciente | Sugerencia para el requisito contradictorio | Pendiente: análisis de Ybellise Ullauri | — |
 
 ## Integridad
 - Git identifica cada commit con un código calculado a partir de su contenido.
