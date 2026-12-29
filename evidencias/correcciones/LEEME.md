@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | `pruebas_automaticas.txt` | Pruebas de la API, la web y la app | 4fb9abe |
 | `migraciones.txt` | Los scripts pendientes se aplican una sola vez y conservan los datos | 4fb9abe |
+| `render_publicado.png` | La API publicada aplicó los seis scripts | 974a8f0 |
 | `ataques.csv` | Los diez ataques de Carlos se siguen rechazando | 79c01f2 |
 | `carga.jsonl` | Carga con 50, 100 y 200 usuarios | b546239 y 79c01f2 |
 | `experimento_fallos.json` | Ocho fallos provocados en 540 s | «antes» es b546239 y «despues» es 79c01f2 |
