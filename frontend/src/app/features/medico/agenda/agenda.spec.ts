@@ -40,4 +40,14 @@ describe('AgendaComponent', () => {
     expect(component.diasMes.filter(d => d.numero !== null).length).toBe(diasDelMes);
     expect(component.diasMes.filter(d => d.esHoy).length).toBe(1);
   });
+
+  it('PW-03 permite ver otros meses y alinea el día 1 con su día de la semana', () => {
+    component.generarMiniCalendario();
+    component.cambiarMes(1);
+    const hoy = new Date();
+    const primero = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 1);
+    const vacios = component.diasMes.findIndex(d => d.numero === 1);
+    expect(vacios).toBe((primero.getDay() + 6) % 7);
+    expect(component.diasMes.some(d => d.esHoy)).toBe(false);
+  });
 });

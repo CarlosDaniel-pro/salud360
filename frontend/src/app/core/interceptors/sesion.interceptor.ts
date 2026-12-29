@@ -3,8 +3,9 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth';
+import { environment } from '../../../environments/environment';
 
-const API = 'http://localhost:3000/api/';
+const API = `${environment.apiUrl}/`;
 
 // Agrega el token solo a la API propia y cierra la sesión cuando deja de ser válida.
 export const sesionInterceptor: HttpInterceptorFn = (req, next) => {

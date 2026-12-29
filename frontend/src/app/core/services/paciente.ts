@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Paciente } from '../models/paciente';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class PacienteService {
   private http = inject(HttpClient);
   
   // La URL base de tu backend para el módulo de pacientes
-  private apiUrl = 'http://localhost:3000/api/pacientes';
+  private apiUrl = `${environment.apiUrl}/pacientes`;
 
   /**
    * 1. Obtener todos los pacientes (GET)

@@ -1,7 +1,8 @@
 const pool = require('../db');
 const { transaccion } = require('../db');
 
-const listar = async() => (await pool.query(`
+// Cada médico ve los historiales de sus pacientes: los que ha atendido o tienen cita con él.
+const listarDelMedico = async(idMedico) => (await pool.query(`
     SELECT h.id_historial AS id, h.id_paciente, h.id_medico, h.id_especialidad, h.id_cita,
            p.cedula,
            p.nombres || ' ' || p.apellidos AS paciente,
@@ -22,8 +23,10 @@ const listar = async() => (await pool.query(`
       LEFT JOIN historial_diagnostico hd ON hd.id_historial = h.id_historial
       LEFT JOIN diagnostico d ON d.id_diagnostico = hd.id_diagnostico
      WHERE h.estado
+       AND h.id_paciente IN (SELECT id_paciente FROM cita_medica WHERE id_medico = $1
+                             UNION SELECT id_paciente FROM historial_medico WHERE id_medico = $1)
      GROUP BY h.id_historial, p.id_persona, m.id_persona, e.id_especialidad
-     ORDER BY h.id_historial DESC`)).rows;
+     ORDER BY h.id_historial DESC`, [idMedico])).rows;
 
 // Un campo vacío del formulario se guarda como nulo.
 const valores = (h) => [
@@ -67,4 +70,4 @@ const actualizar = (id, h) => transaccion(async(c) => {
 const darDeBaja = async(id) => (await pool.query(
     'UPDATE historial_medico SET estado = false WHERE id_historial = $1 AND estado', [id])).rowCount > 0;
 
-module.exports = { listar, crear, actualizar, darDeBaja };
+module.exports = { listarDelMedico, crear, actualizar, darDeBaja };

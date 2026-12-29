@@ -46,23 +46,22 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="fw-bold text-dark small">{{ mesActualTexto }}</span>
-                    <div class="text-muted small" style="cursor: pointer;">‹ ›</div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-light" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
+                        <button type="button" class="btn btn-sm btn-light" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
+                    </div>
                 </div>
 
-                <div class="row text-center text-muted fw-bold mb-2" style="font-size: 0.75rem;">
-                    <div class="col">Do</div>
-                    <div class="col">Lu</div>
-                    <div class="col">Ma</div>
-                    <div class="col">Mi</div>
-                    <div class="col">Ju</div>
-                    <div class="col">Vi</div>
-                    <div class="col">Sa</div>
+                <div class="text-center text-muted fw-bold mb-2" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 0.75rem;">
+                    @for (dia of ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do']; track dia) {
+                    <div>{{ dia }}</div>
+                    }
                 </div>
 
-                <div class="row text-center g-1" style="font-size: 0.85rem;">
+                <div class="text-center" style="display: grid; grid-template-columns: repeat(7, 1fr); font-size: 0.85rem;">
                     @for (d of diasMes; track $index) {
-                    <div class="col p-1">
-                        <div class="py-1 rounded-circle" [ngClass]="{
+                    <div class="py-1">
+                        <div class="rounded-circle" [ngClass]="{
                             'bg-success text-white fw-bold': d.fechaStr === fechaSeleccionada,
                             'border border-success text-success fw-bold': d.esHoy && d.fechaStr !== fechaSeleccionada,
                             'text-dark': d.fechaStr !== fechaSeleccionada && d.numero !== null,
@@ -209,21 +208,20 @@
             <div class="modal-body" *ngIf="citaParaModificar">
                 <div class="mb-3">
                     <label class="form-label small fw-bold text-secondary">Fecha de la cita</label>
-                    <input type="date" class="form-control bg-light border-0" [(ngModel)]="citaParaModificar.fecha" />
+                    <input type="date" class="form-control bg-light border-0" aria-label="Fecha de la cita" [min]="hoy" [(ngModel)]="citaParaModificar.fecha" (ngModelChange)="cargarCupos()" />
                 </div>
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <label class="form-label small fw-bold text-secondary">Hora inicio</label>
-                        <input type="time" class="form-control bg-light border-0" [(ngModel)]="citaParaModificar.hora_inicio" />
-                    </div>
-                    <div class="col-6">
-                        <label class="form-label small fw-bold text-secondary">Hora fin</label>
-                        <input type="time" class="form-control bg-light border-0" [(ngModel)]="citaParaModificar.hora_fin" />
-                    </div>
+                <div class="mb-3">
+                    <label for="nuevaHora" class="form-label small fw-bold text-secondary">Hora</label>
+                    <select id="nuevaHora" class="form-select bg-light border-0" [(ngModel)]="cupoSeleccionado" [disabled]="!cupos?.length">
+                        <option [ngValue]="null" disabled>{{ cupos && !cupos.length ? 'Sin horas libres ese día' : 'Seleccione una hora libre' }}</option>
+                        @for (c of cupos; track c.hora_inicio) {
+                            <option [ngValue]="c">{{ c.hora_inicio }} - {{ c.hora_fin }}</option>
+                        }
+                    </select>
                 </div>
                 <div class="d-flex justify-content-end gap-2 pt-2">
                     <button type="button" class="btn btn-light px-4 py-2 rounded-3 text-secondary fw-semibold" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" data-bs-dismiss="modal" (click)="guardarModificacionCita()">Guardar Cambios</button>
+                    <button type="button" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" data-bs-dismiss="modal" [disabled]="!cupoSeleccionado" (click)="guardarModificacionCita()">Guardar Cambios</button>
                 </div>
             </div>
         </div>

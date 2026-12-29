@@ -3,7 +3,7 @@ const historiales = require('../datos/historiales');
 const { manejar, noEncontrado } = require('./manejar');
 
 rutas.get('/historiales', manejar(async(req, res) => {
-    res.json(await historiales.listar());
+    res.json(await historiales.listarDelMedico(req.usuario.id_medico));
 }));
 rutas.post('/historial', manejar(async(req, res) => {
     const nuevo = await historiales.crear(req.body);

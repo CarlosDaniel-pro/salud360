@@ -1,7 +1,8 @@
 import {
   ChangeDetectorRef,
   Component,
-  OnInit
+  OnInit,
+  ViewChild
 } from '@angular/core';
 
 import {
@@ -10,6 +11,7 @@ import {
 
 import {
   AlertController,
+  IonContent,
   IonicModule
 } from '@ionic/angular';
 
@@ -47,6 +49,8 @@ import {
   ]
 })
 export class CitasPage implements OnInit {
+
+  @ViewChild(IonContent) contenido?: IonContent;
 
   citas: Cita[] = [];
   filtro = 'todas';
@@ -94,6 +98,8 @@ export class CitasPage implements OnInit {
 
           this.mensajeError =
             mensajeDeError(error, 'No se pudieron consultar las citas.');
+          this.mensajeExito = '';
+          this.mostrarMensaje();
 
           this.changeDetector
             .detectChanges();
@@ -129,7 +135,13 @@ export class CitasPage implements OnInit {
       ? 'La cita se reprogramó.'
       : 'La cita se agendó.';
     this.mostrarFormulario = false;
+    this.mostrarMensaje();
     this.cargarCitas();
+  }
+
+  /** Los avisos están arriba: se sube la pantalla para que se vean. */
+  private mostrarMensaje(): void {
+    void this.contenido?.scrollToTop?.(200);
   }
 
   async confirmarCancelacion(cita: Cita): Promise<void> {
@@ -148,10 +160,12 @@ export class CitasPage implements OnInit {
     this.citasService.cancelar(cita.id_cita).subscribe({
       next: () => {
         this.mensajeExito = 'La cita se canceló y la hora quedó libre.';
+        this.mostrarMensaje();
         this.cargarCitas();
       },
       error: (error) => {
         this.mensajeError = mensajeDeError(error, 'No se pudo cancelar la cita.');
+        this.mostrarMensaje();
         this.changeDetector.detectChanges();
       }
     });

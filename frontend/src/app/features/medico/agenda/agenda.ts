@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth';
+import Swal from 'sweetalert2';
+import { Cupo, fechaLocal } from '../../../core/utils/citas';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-agenda',
@@ -23,6 +26,9 @@ export class AgendaComponent implements OnInit {
   citaSeleccionada: any = null;
   citaParaCancelar: any = null;
   citaParaModificar: any = null; // <--- Añadido para recepcionista
+  hoy: string = fechaLocal();
+  cupos: Cupo[] | null = null;
+  cupoSeleccionado: Cupo | null = null;
 
   filtroEstadoModal: string = '';
   citasModalFiltradas: any[] = [];
@@ -85,7 +91,7 @@ export class AgendaComponent implements OnInit {
       return;
     }
 
-    this.http.get<any>(`http://localhost:3000/api/recepcionista/perfil/${idUsuario}`).subscribe({
+    this.http.get<any>(`${environment.apiUrl}/recepcionista/perfil/${idUsuario}`).subscribe({
       next: (data) => {
         if (data && data.nombres) {
           this.nombreDoctor = `${data.nombres} ${data.apellidos}`;
@@ -105,7 +111,7 @@ cargarDatosDoctor() {
     const idUsuario = this.authService.getIdUsuario();
     if (!idUsuario) return;
 
-    this.http.get<any>(`http://localhost:3000/api/medico/perfil/${idUsuario}`).subscribe({
+    this.http.get<any>(`${environment.apiUrl}/medico/perfil/${idUsuario}`).subscribe({
       next: (data) => {
         if (data && data.nombres) {
           this.nombreDoctor = `${data.nombres} ${data.apellidos}`;
@@ -119,7 +125,7 @@ cargarDatosDoctor() {
   }
 
   cargarMedicos() {
-    this.http.get<any[]>('http://localhost:3000/api/medicos').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/medicos`).subscribe({
       next: (data) => {
         this.medicos = data;
         this.cdr.detectChanges();
@@ -133,7 +139,7 @@ cargarDatosDoctor() {
     if (!idUsuario) return;
 
     // ?todas=true: el médico también ve sus citas finalizadas y canceladas
-    this.http.get<any[]>(`http://localhost:3000/api/medico/citas/${idUsuario}?todas=true`).subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/medico/citas/${idUsuario}?todas=true`).subscribe({
       next: (data) => {
         this.procesarCitasCargadas(data);
       },
@@ -145,7 +151,7 @@ cargarDatosDoctor() {
 
   // Cargar todas las citas si es recepcionista
   cargarTodasLasCitas() {
-    this.http.get<any[]>('http://localhost:3000/api/citas').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/citas`).subscribe({
       next: (data) => {
         this.procesarCitasCargadas(data);
       },
@@ -155,7 +161,7 @@ cargarDatosDoctor() {
 
   procesarCitasCargadas(data: any[]) {
     this.citasMedicas = data;
-    const hoy = this.fechaLocal(new Date());
+    const hoy = fechaLocal(new Date());
     this.fechaSeleccionada = hoy;
     this.filtrarCitasPorFecha(hoy);
     this.cdr.detectChanges();
@@ -178,17 +184,26 @@ cargarDatosDoctor() {
     this.cdr.detectChanges();
   }
 
+  // Meses que se avanzó o retrocedió desde el actual
+  desfaseMes: number = 0;
+
+  cambiarMes(cambio: number) {
+    this.desfaseMes += cambio;
+    this.generarMiniCalendario();
+  }
+
   generarMiniCalendario() {
     const ahora = new Date();
-    const anio = ahora.getFullYear();
-    const mes = ahora.getMonth();
+    const visible = new Date(ahora.getFullYear(), ahora.getMonth() + this.desfaseMes, 1);
+    const anio = visible.getFullYear();
+    const mes = visible.getMonth();
 
     const nombresMeses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-    this.mesActualTexto = `${nombresMeses[mes]} De ${anio}`;
+    this.mesActualTexto = `${nombresMeses[mes]} de ${anio}`;
 
     const primerDiaIndex = new Date(anio, mes, 1).getDay();
     const ultimoDia = new Date(anio, mes + 1, 0).getDate();
-    const hoyStr = this.fechaLocal(ahora);
+    const hoyStr = fechaLocal(ahora);
 
     let dias: { numero: number | null, fechaStr: string, esHoy: boolean }[] = [];
 
@@ -208,14 +223,6 @@ cargarDatosDoctor() {
     }
 
     this.diasMes = dias;
-  }
-
-  /** Fecha local en formato YYYY-MM-DD (toISOString usa UTC y en Ecuador
-   *  después de las 19:00 devolvía el día siguiente). */
-  private fechaLocal(fecha: Date): string {
-    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
-    const dia = String(fecha.getDate()).padStart(2, '0');
-    return `${fecha.getFullYear()}-${mes}-${dia}`;
   }
 
   seleccionarFecha(fechaStr: string) {
@@ -249,13 +256,38 @@ cargarDatosDoctor() {
 
   prepararModificacion(cita: any) {
     this.citaParaModificar = { ...cita };
+    this.cargarCupos();
+  }
+
+  /** Horas libres del médico; incluye la que ya ocupa esta cita. */
+  cargarCupos() {
+    this.cupos = null;
+    this.cupoSeleccionado = null;
+    const cita = this.citaParaModificar;
+    if (!cita?.fecha) return;
+    const fecha = cita.fecha;
+    this.http.get<Cupo[]>(`${environment.apiUrl}/medicos/${cita.id_medico}/cupos?fecha=${fecha}&sin=${cita.id_cita}`).subscribe({
+      next: (data) => {
+        if (this.citaParaModificar === cita && cita.fecha === fecha) {
+          this.cupos = data;
+          this.cupoSeleccionado = data.find(c => c.hora_inicio === cita.hora_inicio.slice(0, 5)) || null;
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err) => this.avisarError(err, 'No se pudieron consultar las horas libres.')
+    });
+  }
+
+  private avisarError(err: any, porDefecto: string) {
+    Swal.fire('Error', err?.error?.error || porDefecto, 'error');
   }
 
   guardarModificacionCita() {
-    if (!this.citaParaModificar) return;
-    this.http.put(`http://localhost:3000/api/citas/${this.citaParaModificar.id || this.citaParaModificar.id_cita}`, this.citaParaModificar).subscribe({
+    if (!this.citaParaModificar || !this.cupoSeleccionado) return;
+    const cambio = { fecha: this.citaParaModificar.fecha, ...this.cupoSeleccionado };
+    this.http.put(`${environment.apiUrl}/citas/${this.citaParaModificar.id || this.citaParaModificar.id_cita}`, cambio).subscribe({
       next: () => {
-        alert('Cita modificada exitosamente');
+        Swal.fire('Cita reprogramada', '', 'success');
         if (this.rolUsuario === 'Recepcionista') {
           this.cargarTodasLasCitas();
         } else {
@@ -263,7 +295,7 @@ cargarDatosDoctor() {
         }
         this.citaParaModificar = null;
       },
-      error: (err) => console.error('Error al modificar cita:', err)
+      error: (err) => this.avisarError(err, 'No se pudo reprogramar la cita.')
     });
   }
 
@@ -272,7 +304,7 @@ cargarDatosDoctor() {
   }
 
   marcarAtendido(cita: any) {
-    this.http.patch(`http://localhost:3000/api/citas/${cita.id || cita.id_cita}/atender`, {}).subscribe({
+    this.http.patch(`${environment.apiUrl}/citas/${cita.id || cita.id_cita}/atender`, {}).subscribe({
       next: () => {
         cita.estado = 'Finalizada';
         this.filtrarCitasPorFecha(this.fechaSeleccionada);
@@ -287,14 +319,14 @@ cargarDatosDoctor() {
 
         this.cdr.detectChanges();
       },
-      error: (err) => console.error('Error al actualizar estado', err)
+      error: (err) => this.avisarError(err, 'No se pudo finalizar la cita.')
     });
   }
 
   confirmarCancelacion() {
     if (!this.citaParaCancelar) return;
 
-    this.http.patch(`http://localhost:3000/api/citas/${this.citaParaCancelar.id || this.citaParaCancelar.id_cita}/cancelar`, {}).subscribe({
+    this.http.patch(`${environment.apiUrl}/citas/${this.citaParaCancelar.id || this.citaParaCancelar.id_cita}/cancelar`, {}).subscribe({
       next: () => {
         if (this.rolUsuario === 'Recepcionista') {
           this.cargarTodasLasCitas();
@@ -304,7 +336,7 @@ cargarDatosDoctor() {
         this.citaParaCancelar = null;
       },
       error: (err) => {
-        console.error('Error al cancelar la cita:', err);
+        this.avisarError(err, 'No se pudo cancelar la cita.');
       }
     });
   }
