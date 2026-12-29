@@ -55,7 +55,7 @@ Tipos de commit: `feat`, `fix`, `docs`, `test`, `chore`, `merge`.
 | Línea base | Etiqueta | Contenido | Estado |
 | --- | --- | --- | --- |
 | Punto de partida | `v0.0-original` | Código recibido | Etiqueta existente; no es línea base |
-| LB-1 | `v1.0.0` | Todos los CI aprobados antes de la MFA | Pendiente |
+| LB-1 | `v1.0.0` | Todos los CI aprobados antes de la MFA | Pendiente: pull request n.º 1 abierto |
 | LB-2 | `v1.1.0` | LB-1 más RFC-01 (MFA) | Pendiente |
 
 **Para aprobar una línea base:**
@@ -64,6 +64,16 @@ Tipos de commit: `feat`, `fix`, `docs`, `test`, `chore`, `merge`.
 3. La ERS, el modelo y el código dicen lo mismo.
 4. No hay claves ni archivos `.env` en el repositorio.
 5. Los cuatro integrantes aprueban el *pull request*.
+
+**Avance de la LB-1 al 29 de diciembre de 2026:**
+
+| Criterio | Estado |
+| --- | --- |
+| 1. Integración | Cumplido: el pull request n.º 1 no tiene conflictos |
+| 2. Pruebas | Cumplido: `evidencias/correcciones/pruebas_automaticas.txt` |
+| 3. Coherencia | Pendiente: falta el modelo formal (CI-06) |
+| 4. Secretos | Cumplido: el repositorio no contiene claves ni archivos `.env` |
+| 5. Aprobación | Pendiente: revisión del pull request n.º 1 |
 
 **Para reconstruirla:** `git checkout <etiqueta>` y seguir el `README.md`.
 
