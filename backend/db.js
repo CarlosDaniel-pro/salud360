@@ -1,16 +1,13 @@
 const { Pool, types } = require('pg');
 require('dotenv').config({ quiet: true });
+const { conexion } = require('./seguridad/configuracion');
 
 // Las fechas sin hora viajan como AAAA-MM-DD. Convertidas a Date cambiaban de
 // día según la zona horaria del servidor.
 types.setTypeParser(types.builtins.DATE, (valor) => valor);
 
 const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
+    ...conexion(),
     max: Number(process.env.DB_POOL_MAX) || 20,
     connectionTimeoutMillis: 5000,
     // «Hoy» y la hora actual son los de la clínica, aunque el servidor esté en otro país.

@@ -25,6 +25,8 @@ erDiagram
 
 La tabla `auditoria` no tiene clave foránea a `usuario`, para que el registro sobreviva a los cambios de la cuenta.
 
+La tabla `migracion` solo anota los scripts que aplicó `backend/migrar.js`; no forma parte del modelo.
+
 ## Restricciones
 
 | Tabla | Restricción |
