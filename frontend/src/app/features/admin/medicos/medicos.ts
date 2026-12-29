@@ -154,7 +154,7 @@ export class MedicosComponent implements OnInit {
             console.error(err);
             Swal.fire(
               'Error',
-              'Hubo un problema al procesar la solicitud.',
+              err?.error?.error || 'Hubo un problema al procesar la solicitud.',
               'error'
             );
           }

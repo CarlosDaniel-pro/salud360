@@ -108,7 +108,7 @@ export class ModalHorarioComponent implements OnChanges {
       },
       error: (err) => {
         console.error(err);
-        Swal.fire('Error', 'Hubo un problema al guardar los horarios.', 'error');
+        Swal.fire('Error', err?.error?.error || 'Hubo un problema al guardar los horarios.', 'error');
       }
     });
   }

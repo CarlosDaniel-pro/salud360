@@ -174,6 +174,16 @@ test('PS-16 la información pública no incluye datos personales', async() => {
     assert.equal((await pedir('GET', '/publico/medicos/abc/horarios')).estado, 400);
     assert.equal((await pedir('GET', '/publico/pacientes')).estado, 401);
 });
+test('PS-17 el médico solo ve historiales de sus pacientes y el panel no los nombra', async() => {
+    const pacientes = async(token) => new Set((await pedir('GET', '/historiales', { token })).datos.map((h) => h.id_paciente));
+    // El paciente 2 tiene cita con el médico 1; el paciente 3 solo con el médico 2.
+    await pool.query("INSERT INTO historial_medico (id_paciente,id_medico,estatura,peso,motivo) VALUES (3,2,1.2,25,'x')");
+    const [m1, m2] = [await pacientes(t.m1), await pacientes(t.m2)];
+    assert.ok(m1.has(2) && !m1.has(3));
+    assert.ok(m2.has(3));
+    const panel = await pedir('GET', '/dashboard/actividad-reciente', { token: t.admin });
+    assert.doesNotMatch(JSON.stringify(panel.datos), /Pablo|Paula|Pedro/);
+});
 test('PR-01 el servidor sobrevive a un corte de conexiones de la base', async() => {
     await pool.query('SELECT 1');
     const { Client } = require('pg');

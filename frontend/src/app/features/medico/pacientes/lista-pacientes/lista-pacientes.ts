@@ -5,6 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { PacienteService } from '../../../../core/services/paciente';
 import { AuthService } from '../../../../core/services/auth';
 import Swal from 'sweetalert2';
+import { Cupo, fechaLocal } from '../../../../core/utils/citas';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-lista-pacientes',
@@ -40,8 +42,7 @@ export class ListaPacientesComponent implements OnInit {
     apellidos: '',
     direccion: '',
     fecha_nacimiento: '',
-    sexo: 'M',
-    tipo_sangre: 'O+'
+    sexo: 'M'
   };
 
   pacienteParaEliminar: any = null;
@@ -54,12 +55,14 @@ export class ListaPacientesComponent implements OnInit {
     id_especialidad: '',
     id_medico: '',
     fecha: '',
-    hora_inicio: '',
-    hora_fin: '',
     motivo: '',
-    observaciones: '',
-    estado: 'Agendada'
+    observaciones: ''
   };
+
+  // Horas libres del médico en la fecha elegida (RF_06)
+  hoy: string = fechaLocal();
+  cupos: Cupo[] | null = null;
+  cupoSeleccionado: Cupo | null = null;
 
   ngOnInit() {
     const usuario = this.authService.getUsuarioLogueado();
@@ -131,7 +134,7 @@ export class ListaPacientesComponent implements OnInit {
   }
 
   cargarEspecialidades() {
-    this.http.get<any[]>('http://localhost:3000/api/especialidades').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/especialidades`).subscribe({
       next: (data) => {
         this.especialidades = data;
         this.cdr.detectChanges();
@@ -140,12 +143,29 @@ export class ListaPacientesComponent implements OnInit {
     });
   }
 
+  cargarCupos() {
+    this.cupos = null;
+    this.cupoSeleccionado = null;
+    const { id_medico, fecha } = this.nuevaCita;
+    if (!id_medico || !fecha) return;
+    this.http.get<Cupo[]>(`${environment.apiUrl}/medicos/${id_medico}/cupos?fecha=${fecha}`).subscribe({
+      next: (data) => {
+        // Se ignora una respuesta atrasada si ya cambió el médico o la fecha
+        if (id_medico === this.nuevaCita.id_medico && fecha === this.nuevaCita.fecha) this.cupos = data;
+        this.cdr.detectChanges();
+      },
+      error: (err) => Swal.fire('Error', err?.error?.error || 'No se pudieron consultar las horas libres.', 'error')
+    });
+  }
+
   onEspecialidadChange(idEspecialidad: any) {
+    this.nuevaCita.id_medico = '';
+    this.cargarCupos();
     if (!idEspecialidad) {
       this.medicosDisponibles = [];
       return;
     }
-    this.http.get<any[]>(`http://localhost:3000/api/medicos/especialidad/${idEspecialidad}`).subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/medicos/especialidad/${idEspecialidad}`).subscribe({
       next: (data) => {
         this.medicosDisponibles = data;
         this.cdr.detectChanges();
@@ -160,37 +180,32 @@ export class ListaPacientesComponent implements OnInit {
       id_especialidad: '',
       id_medico: '',
       fecha: '',
-      hora_inicio: '',
-      hora_fin: '',
       motivo: '',
-      observaciones: '',
-      estado: 'Agendada'
+      observaciones: ''
     };
     this.medicosDisponibles = [];
+    this.cargarCupos();
     this.cdr.detectChanges();
   }
 
   guardarCita() {
+    if (!this.cupoSeleccionado) {
+      Swal.fire('Atención', 'Seleccione especialidad, médico, fecha y una hora libre.', 'warning');
+      return;
+    }
     const datosCita = {
       id_paciente: this.pacienteSeleccionado.id_paciente,
-      ...this.nuevaCita
+      ...this.nuevaCita,
+      ...this.cupoSeleccionado
     };
 
-    this.http.post('http://localhost:3000/api/citas', datosCita).subscribe({
+    this.http.post(`${environment.apiUrl}/citas`, datosCita).subscribe({
       next: () => {
         Swal.fire('¡Éxito!', 'Cita agendada exitosamente', 'success');
       },
       error: (err) => {
-        console.error('Error al guardar la cita', err);
-        
-        // Verificamos si el error viene de la excepción del trigger de la base de datos
-        const mensajeBackend = err?.error?.error || err?.error?.message;
-        
-        if (mensajeBackend && mensajeBackend.includes('Conflicto de Agenda')) {
-          Swal.fire('Conflicto de Horario', 'Ya existe una cita agendada para este médico en el mismo horario.', 'warning');
-        } else {
-          Swal.fire('Error', mensajeBackend || 'No se pudo guardar la cita.', 'error');
-        }
+        Swal.fire('No se agendó la cita', err?.error?.error || 'No se pudo guardar la cita.', 'error');
+        this.cargarCupos();
       }
     });
   }
@@ -206,8 +221,7 @@ export class ListaPacientesComponent implements OnInit {
       apellidos: '',
       direccion: '',
       fecha_nacimiento: '',
-      sexo: 'M',
-      tipo_sangre: 'O+'
+      sexo: 'M'
     };
     this.cdr.detectChanges();
   }
@@ -219,13 +233,13 @@ export class ListaPacientesComponent implements OnInit {
   }
 
   guardarPacienteModal() {
-    if (this.pacienteActual.cedula && this.pacienteActual.cedula.length > 10) {
-      Swal.fire('Atención', 'La cédula no puede superar los 10 caracteres.', 'warning');
+    if (!/^\d{10}$/.test(this.pacienteActual.cedula || '')) {
+      Swal.fire('Atención', 'La cédula debe tener exactamente 10 dígitos.', 'warning');
       return;
     }
 
     if (this.editandoPaciente && this.pacienteActual.id_paciente) {
-      this.http.put(`http://localhost:3000/api/pacientes/${this.pacienteActual.id_paciente}`, this.pacienteActual).subscribe({
+      this.http.put(`${environment.apiUrl}/pacientes/${this.pacienteActual.id_paciente}`, this.pacienteActual).subscribe({
         next: () => {
           Swal.fire('¡Actualizado!', 'Paciente actualizado exitosamente', 'success');
           this.cargarLista();
@@ -236,7 +250,7 @@ export class ListaPacientesComponent implements OnInit {
         }
       });
     } else {
-      this.http.post('http://localhost:3000/api/pacientes', this.pacienteActual).subscribe({
+      this.http.post(`${environment.apiUrl}/pacientes`, this.pacienteActual).subscribe({
         next: () => {
           Swal.fire('¡Registrado!', 'Paciente registrado exitosamente', 'success');
           this.cargarLista();
@@ -261,7 +275,7 @@ export class ListaPacientesComponent implements OnInit {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.http.patch(`http://localhost:3000/api/pacientes/${paciente.id_paciente}/desactivar`, {}).subscribe({
+        this.http.patch(`${environment.apiUrl}/pacientes/${paciente.id_paciente}/desactivar`, {}).subscribe({
           next: () => {
             // Actualizamos el estado localmente de inmediato para que el filtro y la vista reaccionen al instante
             paciente.estado = false;
@@ -270,7 +284,7 @@ export class ListaPacientesComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error al desactivar paciente', err);
-            Swal.fire('Error', 'No se pudo desactivar el paciente.', 'error');
+            Swal.fire('Error', err?.error?.error || 'No se pudo desactivar el paciente.', 'error');
           }
         });
       }

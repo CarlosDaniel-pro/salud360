@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth';
 import Swal from 'sweetalert2';
+import { EstadoImc, calcularImc, clasificarImc } from '../../../core/utils/imc';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-historial-medico',
@@ -63,6 +65,13 @@ export class HistorialMedicoComponent implements OnInit {
     this.cargarCie10();
   }
 
+  // Alerta del IMC por color según el nivel de riesgo (RF_11)
+  clasificarImc = clasificarImc;
+
+  get imcActual(): EstadoImc | null {
+    return clasificarImc(calcularImc(this.nuevoHistorial.peso, this.nuevoHistorial.estatura));
+  }
+
   // --- GETTERS DE FILTRADO Y PAGINACIÓN ---
   get historialesFiltrados(): any[] {
     return this.historiales.filter(h => {
@@ -70,10 +79,14 @@ export class HistorialMedicoComponent implements OnInit {
       const nombrePaciente = (h.paciente || '').toLowerCase();
       const cedulaPaciente = (h.cedula || '').toLowerCase();
       const motivoConsulta = (h.motivo || '').toLowerCase();
+      const medico = (h.medico || '').toLowerCase();
+      const codigos = (h.diagnosticos || []).join(' ').toLowerCase();
 
       const coincideTexto = nombrePaciente.includes(texto) || 
                             cedulaPaciente.includes(texto) || 
-                            motivoConsulta.includes(texto);
+                            motivoConsulta.includes(texto) ||
+                            medico.includes(texto) ||
+                            codigos.includes(texto);
       
       let coincideEstado = true;
       const estadoHistorial = h.estado !== false; 
@@ -113,7 +126,7 @@ export class HistorialMedicoComponent implements OnInit {
   }
 
   cargarHistoriales() {
-    this.http.get<any[]>('http://localhost:3000/api/historiales').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/historiales`).subscribe({
       next: (data) => {
         this.historiales = data.sort((a: any, b: any) => b.id - a.id);
         this.cdr.detectChanges();
@@ -123,7 +136,7 @@ export class HistorialMedicoComponent implements OnInit {
   }
 
   cargarEspecialidades() {
-    this.http.get<any[]>('http://localhost:3000/api/especialidades').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/especialidades`).subscribe({
       next: (data) => {
         this.especialidades = data;
         this.cdr.detectChanges();
@@ -133,7 +146,7 @@ export class HistorialMedicoComponent implements OnInit {
   }
 
   cargarMedicos() {
-    this.http.get<any[]>('http://localhost:3000/api/medicos').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/medicos`).subscribe({
       next: (data) => {
         this.medicos = data;
         this.medicosDisponibles = data;
@@ -144,7 +157,7 @@ export class HistorialMedicoComponent implements OnInit {
   }
 
   cargarCie10() {
-    this.http.get<any[]>('http://localhost:3000/api/diagnosticos').subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/diagnosticos`).subscribe({
       next: (data) => {
         this.cie10Disponibles = data.map(item => ({ ...item, seleccionado: false }));
         this.cdr.detectChanges();
@@ -159,7 +172,7 @@ export class HistorialMedicoComponent implements OnInit {
       return;
     }
 
-    this.http.get<any[]>(`http://localhost:3000/api/medicos/especialidad/${idEspecialidad}`).subscribe({
+    this.http.get<any[]>(`${environment.apiUrl}/medicos/especialidad/${idEspecialidad}`).subscribe({
       next: (data) => {
         this.medicosDisponibles = data;
         this.cdr.detectChanges();
@@ -181,7 +194,7 @@ export class HistorialMedicoComponent implements OnInit {
   buscarPacientePorCedula() {
     if (!this.nuevoHistorial.cedula_paciente) return;
     
-    this.http.get<any>(`http://localhost:3000/api/pacientes/cedula/${this.nuevoHistorial.cedula_paciente}`).subscribe({
+    this.http.get<any>(`${environment.apiUrl}/pacientes/cedula/${this.nuevoHistorial.cedula_paciente}`).subscribe({
       next: (paciente) => {
         if (paciente) {
           this.nuevoHistorial.id_paciente = paciente.id_paciente;
@@ -312,7 +325,7 @@ export class HistorialMedicoComponent implements OnInit {
     };
 
     if (this.editando && this.idHistorialEditando) {
-      this.http.put(`http://localhost:3000/api/historial/${this.idHistorialEditando}`, payload).subscribe({
+      this.http.put(`${environment.apiUrl}/historial/${this.idHistorialEditando}`, payload).subscribe({
         next: () => {
           Swal.fire('¡Actualizado!', 'Historial clínico actualizado exitosamente', 'success');
           this.cargarHistoriales();
@@ -324,7 +337,7 @@ export class HistorialMedicoComponent implements OnInit {
         }
       });
     } else {
-      this.http.post('http://localhost:3000/api/historial', payload).subscribe({
+      this.http.post(`${environment.apiUrl}/historial`, payload).subscribe({
         next: () => {
           Swal.fire('¡Guardado!', 'Historial clínico guardado exitosamente', 'success');
           this.cargarHistoriales();
@@ -356,7 +369,7 @@ export class HistorialMedicoComponent implements OnInit {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.http.delete(`http://localhost:3000/api/historial/${this.historialParaEliminar.id}`).subscribe({
+        this.http.delete(`${environment.apiUrl}/historial/${this.historialParaEliminar.id}`).subscribe({
           next: () => {
             this.cargarHistoriales();
             this.historialParaEliminar = null;
@@ -364,7 +377,7 @@ export class HistorialMedicoComponent implements OnInit {
           },
           error: (err) => {
             console.error('Error al eliminar historial:', err);
-            Swal.fire('Error', 'No se pudo eliminar el historial.', 'error');
+            Swal.fire('Error', err?.error?.error || 'No se pudo eliminar el historial.', 'error');
           }
         });
       }

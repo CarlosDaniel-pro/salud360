@@ -68,7 +68,11 @@
                             <td>
                                 <span class="badge bg-success-subtle text-success fw-bold px-2 py-1">{{ h.tipo_sangre }}</span>
                             </td>
-                            <td class="text-muted">{{ h.imc || 'N/A' }}</td>
+                            <td class="text-muted">
+                                @if (clasificarImc(h.imc); as estado) {
+                                <span class="badge bg-{{ estado.color }}-subtle text-{{ estado.color }}-emphasis">{{ h.imc }} · {{ estado.texto }}</span>
+                                } @else { N/A }
+                            </td>
                             <td>
                                 <div class="d-flex gap-1 flex-wrap">
                                     @for (diag of h.diagnosticos; track diag) {
@@ -203,6 +207,19 @@
                             <input type="text" class="form-control border-0 bg-white shadow-none" placeholder="Frec. Cardiaca" [(ngModel)]="nuevoHistorial.frecuencia_cardiaca" />
                         </div>
                     </div>
+                    <div class="row g-2 mt-0">
+                        <div class="col-md-6">
+                            <input type="text" inputmode="decimal" class="form-control border-0 bg-white shadow-none" placeholder="Temperatura (°C)" aria-label="Temperatura en grados" [(ngModel)]="nuevoHistorial.temperatura" />
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" inputmode="numeric" class="form-control border-0 bg-white shadow-none" placeholder="Saturación de O₂ (%)" aria-label="Saturación de oxígeno en porcentaje" [(ngModel)]="nuevoHistorial.saturacion" />
+                        </div>
+                    </div>
+                    @if (imcActual; as estado) {
+                    <div class="alert alert-{{ estado.color }} py-2 px-3 mt-2 mb-0 small" role="status">
+                        IMC: <strong>{{ estado.imc }}</strong> · {{ estado.texto }} <span class="opacity-75">(rangos para adultos)</span>
+                    </div>
+                    }
                 </div>
 
                 <!-- Textareas Clínicos -->
@@ -311,7 +328,7 @@
             <div class="text-center py-3">
                 <div class="text-warning display-4 mb-2">⚠️</div>
                 <h5 class="fw-bold text-dark mb-2">¿Eliminar Historia Clínica?</h5>
-                <p class="text-muted small px-4 mb-4">Esta acción eliminará el registro permanentemente.</p>
+                <p class="text-muted small px-4 mb-4">El registro dejará de mostrarse, pero se conservará para auditoría.</p>
                 <div class="d-flex justify-content-center gap-3">
                     <button type="button" class="btn btn-danger px-4 py-2 rounded-3 fw-bold" data-bs-dismiss="modal" (click)="confirmarEliminacion()">Sí, eliminar</button>
                     <button type="button" class="btn btn-light px-4 py-2 rounded-3 text-secondary fw-bold" data-bs-dismiss="modal">Cancelar</button>

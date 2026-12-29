@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export interface Medico {
   id_medico?: number;
@@ -21,7 +22,7 @@ export interface Medico {
 })
 export class MedicoService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/medicos';
+  private apiUrl = `${environment.apiUrl}/medicos`;
 
   getMedicos(): Observable<Medico[]> {
     return this.http.get<Medico[]>(this.apiUrl);
