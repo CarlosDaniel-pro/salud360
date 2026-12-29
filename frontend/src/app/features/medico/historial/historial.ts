@@ -252,6 +252,11 @@ export class HistorialMedicoComponent implements OnInit {
       diagnosticos: []
     };
 
+    // Recuperar los diagnósticos ya registrados (antes se perdían al editar)
+    const idsDiagnosticos: number[] = h.diagnosticos_ids || [];
+    this.cie10Disponibles.forEach(d => d.seleccionado = idsDiagnosticos.includes(d.id_diagnostico));
+    this.nuevoHistorial.diagnosticos = this.cie10Disponibles.filter(d => d.seleccionado);
+
     if (h.id_especialidad) {
       this.onEspecialidadChange(h.id_especialidad);
     }
@@ -351,7 +356,7 @@ export class HistorialMedicoComponent implements OnInit {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.http.delete(`http://localhost:3000/api/historiales/${this.historialParaEliminar.id}`).subscribe({
+        this.http.delete(`http://localhost:3000/api/historial/${this.historialParaEliminar.id}`).subscribe({
           next: () => {
             this.cargarHistoriales();
             this.historialParaEliminar = null;
