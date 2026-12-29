@@ -12,7 +12,9 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD,
     port: process.env.DB_PORT,
     max: Number(process.env.DB_POOL_MAX) || 20,
-    connectionTimeoutMillis: 5000
+    connectionTimeoutMillis: 5000,
+    // «Hoy» y la hora actual son los de la clínica, aunque el servidor esté en otro país.
+    options: `-c timezone=${process.env.ZONA_HORARIA || 'America/Guayaquil'}`
 });
 
 // Sin este manejador, un corte de PostgreSQL termina el proceso de Node.
