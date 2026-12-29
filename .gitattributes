@@ -1,0 +1,2 @@
+# Evita conflictos por finales de línea (CRLF de Windows y LF) en la API.
+/backend/** text=auto

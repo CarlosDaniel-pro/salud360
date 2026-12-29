@@ -105,3 +105,26 @@ test('PB-10 RF_11 se rechazan signos vitales imposibles', async() => {
     }
     assert.equal((await pedir('POST', '/historial', t.m1, h)).estado, 201);
 });
+test('PB-11 el médico recibe sus citas cerradas solo si las pide con ?todas=true', async() => {
+    const { datos } = await agendar({ fecha: lunes(6) });
+    await pedir('PATCH', `/citas/${datos.id_cita}/cancelar`, t.rec);
+    const ids = async(q) => (await pedir('GET', `/medico/citas/2${q}`, t.m1)).datos.map((c) => c.id);
+    assert.ok(!(await ids('')).includes(datos.id_cita));
+    assert.ok((await ids('?todas=true')).includes(datos.id_cita));
+});
+test('PB-12 editar un historial conserva sus datos y diagnósticos', async() => {
+    const nuevo = await pedir('POST', '/historial', t.m1, { id_paciente: 1, id_medico: 1, id_especialidad: 1,
+        estatura: 1.7, peso: 70, temperatura: 36.5, antecedentes: 'ninguno', motivo: 'x', diagnosticos: [1, 3] });
+    const buscar = async() => (await pedir('GET', '/historiales', t.m1)).datos.find((h) => h.id === nuevo.datos.id_historial);
+    const antes = await buscar();
+    assert.equal(antes.cedula, '0100000006');
+    assert.deepEqual([...antes.diagnosticos_ids].sort(), [1, 3]);
+    const cambio = await pedir('PUT', `/historial/${antes.id}`, t.m1,
+        { ...antes, motivo: 'y', diagnosticos: antes.diagnosticos_ids });
+    assert.equal(cambio.estado, 200);
+    const despues = await buscar();
+    assert.equal(despues.motivo, 'y');
+    for (const campo of ['peso', 'temperatura', 'antecedentes', 'diagnosticos_ids']) {
+        assert.deepEqual(despues[campo], antes[campo], campo);
+    }
+});
