@@ -251,7 +251,7 @@ app.patch('/api/pacientes/:id/desactivar', async(req, res) => {
         res.json({ message: 'Paciente desactivado del sistema' });
     } catch (error) {
         console.error(error.message);
-        res.status(500).send('Error al desactivar el paciente');
+        res.status(500).json({ error: error.message });
     }
 });
 
@@ -887,6 +887,7 @@ app.get('/api/historiales', async(req, res) => {
             LEFT JOIN especialidad e ON h.id_especialidad = e.id_especialidad
             LEFT JOIN historial_diagnostico hd ON h.id_historial = hd.id_historial
             LEFT JOIN diagnostico d ON hd.id_diagnostico = d.id_diagnostico
+            WHERE h.estado = true
             GROUP BY h.id_historial, p.nombres, p.apellidos, m.nombres, m.apellidos, e.nombre
             ORDER BY h.id_historial DESC;
         `;
@@ -929,7 +930,7 @@ app.put('/api/historial/:id', async(req, res) => {
                 estatura = $4, peso = $5, tipo_sangre = $6, presion_arterial = $7,
                 frec_cardiaca = $8, temperatura = $9, saturacion = $10,
                 motivo = $11, antecedentes = $12, observaciones = $13, plan_tratamiento = $14
-            WHERE id_historial = $15
+            WHERE id_historial = $15 AND estado = true
             RETURNING id_historial, imc;
         `;
         const values = [
@@ -968,35 +969,19 @@ app.put('/api/historial/:id', async(req, res) => {
     }
 });
 
-// Eliminar historial médico y sus diagnósticos asociados
+// Baja lógica: el historial deja de mostrarse, pero se conserva (RF_10)
 app.delete('/api/historial/:id', async(req, res) => {
     const { id } = req.params;
-    const client = await pool.connect();
-
     try {
-        await client.query('BEGIN');
-
-        // 1. Eliminar los registros de diagnósticos asociados en la tabla intermedia
-        await client.query('DELETE FROM historial_diagnostico WHERE id_historial = $1', [id]);
-
-        // 2. Eliminar el historial médico principal
-        const deleteQuery = 'DELETE FROM historial_medico WHERE id_historial = $1 RETURNING id_historial;';
-        const result = await client.query(deleteQuery, [id]);
-
+        const result = await pool.query(
+            'UPDATE historial_medico SET estado = false WHERE id_historial = $1 AND estado = true RETURNING id_historial', [id]);
         if (result.rows.length === 0) {
-            await client.query('ROLLBACK');
             return res.status(404).json({ error: 'Historial no encontrado' });
         }
-
-        await client.query('COMMIT');
-        res.json({ message: 'Historial eliminado exitosamente', id_historial: id });
-
+        res.json({ message: 'Historial dado de baja', id_historial: id });
     } catch (error) {
-        await client.query('ROLLBACK');
-        console.error('Error al eliminar historial:', error.message);
+        console.error('Error al dar de baja el historial:', error.message);
         res.status(500).json({ error: error.message });
-    } finally {
-        client.release();
     }
 });
 
@@ -1296,11 +1281,12 @@ app.patch('/api/citas/:id/atender', async(req, res) => {
     try {
         const { id } = req.params;
         const query = `UPDATE cita_medica SET estado = 'Finalizada' WHERE id_cita = $1`;
-        await pool.query(query, [id]);
+        const result = await pool.query(query, [id]);
+        if (result.rowCount === 0) return res.status(404).json({ error: 'Cita médica no encontrada' });
         res.json({ message: 'Cita marcada como finalizada' });
     } catch (error) {
         console.error('Error al actualizar cita:', error.message);
-        res.status(500).send('Error en el servidor');
+        res.status(500).json({ error: error.message });
     }
 });
 
@@ -1309,11 +1295,12 @@ app.patch('/api/citas/:id/cancelar', async(req, res) => {
     try {
         const { id } = req.params;
         const query = `UPDATE cita_medica SET estado = 'Cancelada' WHERE id_cita = $1`;
-        await pool.query(query, [id]);
+        const result = await pool.query(query, [id]);
+        if (result.rowCount === 0) return res.status(404).json({ error: 'Cita médica no encontrada' });
         res.json({ message: 'Cita cancelada exitosamente' });
     } catch (error) {
         console.error('Error al cancelar cita:', error.message);
-        res.status(500).send('Error en el servidor');
+        res.status(500).json({ error: error.message });
     }
 });
 

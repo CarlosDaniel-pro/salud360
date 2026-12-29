@@ -1,4 +1,4 @@
-// Requiere una base de PRUEBAS cargada con db/01, 02 y 03. Los datos cambian.
+// Requiere una base de PRUEBAS cargada con db/01, 02, 03 y 04. Los datos cambian.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const jwt = require('jsonwebtoken');
@@ -87,12 +87,13 @@ test('PS-06 un usuario inactivo no puede entrar', async() => {
     assert.equal(r.estado, 401);
     assert.equal(r.datos.error, 'Credenciales incorrectas');
 });
+// Se usa la recepcionista: un médico con citas pendientes ya no se puede dar de baja (RF_07).
 test('PS-07 desactivar a un usuario corta su sesión abierta', async() => {
-    await pool.query('UPDATE persona SET estado = false WHERE id_persona = 3');
+    await pool.query('UPDATE persona SET estado = false WHERE id_persona = 4');
     try {
-        assert.equal((await pedir('GET', '/historiales', { token: t.m2 })).estado, 401);
+        assert.equal((await pedir('GET', '/citas', { token: t.rec })).estado, 401);
     } finally {
-        await pool.query('UPDATE persona SET estado = true WHERE id_persona = 3');
+        await pool.query('UPDATE persona SET estado = true WHERE id_persona = 4');
     }
 });
 test('PS-08 el sexto intento de login se bloquea, también en paralelo', async() => {

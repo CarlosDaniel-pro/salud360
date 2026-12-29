@@ -1,7 +1,16 @@
 // Solo estos mensajes de negocio llegan al cliente. Cualquier otro texto
 // (SQL, tablas, conexión) se sustituye y queda únicamente en el servidor.
 const MENSAJES_PUBLICOS = [
-    /^Conflicto de Agenda para este médico\.$/,
+    /^Conflicto de Agenda para este (médico|paciente)\.$/,
+    /^La cita (ya está finalizada o cancelada y no se puede modificar|está fuera del horario de atención del médico)\.$/,
+    /^La fecha de la cita no puede ser anterior a hoy\.$/,
+    /^El (médico|paciente) seleccionado está inactivo\.$/,
+    /^El médico no atiende la especialidad seleccionada\.$/,
+    /^El médico tiene citas pendientes\. Reprográmelas o cancélelas antes de darlo de baja\.$/,
+    /^El paciente tiene citas pendientes\. Cancélelas antes de darlo de baja\.$/,
+    /^La especialidad tiene médicos vinculados o citas pendientes\.$/,
+    /^El horario tiene citas agendadas\. Reprográmelas antes de cambiarlo\.$/,
+    /^(La estatura|El peso|La temperatura|La frecuencia cardíaca|La saturación de oxígeno) debe estar entre [\d.]+ y [\d.]+ (metros|kilogramos|grados|latidos por minuto|por ciento)\.$/,
     /^Conflicto de horario detectado en el día \d\. Los bloques no pueden superponerse\.$/,
     /^La cédula debe tener exactamente 10 dígitos numéricos\.$/,
     /^La fecha de nacimiento no puede ser mayor a la fecha actual\.$/,

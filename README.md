@@ -6,14 +6,14 @@ Sistema clínico: API Node.js/Express, web Angular y PostgreSQL.
 | --- | --- |
 | `backend/`, `frontend/` | API y aplicación web |
 | `movil/`, `backend-movil/` | App móvil y su backend, sin modificar |
-| `db/` | Esquema, auditoría y datos ficticios |
+| `db/` | Esquema, auditoría, datos ficticios y reglas de negocio |
 | `pruebas/`, `evidencias/`, `docs/` | Pruebas, resultados e informes |
 
 ## Instalar
 Requiere Node 22 y PostgreSQL 16 o superior.
 
-1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql` y `db/03_datos_prueba.sql`.
-   En una base que ya existe, ejecutar **solo** `db/02_seguridad.sql`: sin él no se guarda la auditoría.
+1. Crear una base de prueba y ejecutar en orden `db/01_esquema.sql`, `db/02_seguridad.sql`, `db/03_datos_prueba.sql` y `db/04_reglas_negocio.sql`.
+   En una base que ya existe, ejecutar **solo** `db/02_seguridad.sql` y `db/04_reglas_negocio.sql`: sin ellos no se guarda la auditoría ni se aplican las reglas de negocio.
 2. En `backend/`, copiar `.env.example` como `.env`, completarlo y ejecutar `npm ci` y `npm start`.
 3. En `frontend/`, ejecutar `npm ci` y `npm start`. Abrir http://localhost:4200.
 

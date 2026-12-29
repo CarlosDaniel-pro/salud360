@@ -342,7 +342,7 @@ export class HistorialMedicoComponent implements OnInit {
 
     Swal.fire({
       title: '¿Eliminar Historia Clínica?',
-      text: "Esta acción eliminará el registro permanentemente.",
+      text: "El registro dejará de mostrarse, pero se conservará para auditoría.",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#dc3545',
