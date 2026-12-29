@@ -5,7 +5,7 @@ const path = require('node:path');
 const { buscarRegla, politica } = require('../seguridad/permisos');
 const { crearLimitador } = require('../seguridad/intentos');
 const { diaConChoque, diaDeLaSemana, cuposLibres } = require('../servicios/horarios');
-const { claveSegura, validarConfiguracion } = require('../seguridad/configuracion');
+const { claveSegura, validarConfiguracion, conexion } = require('../seguridad/configuracion');
 
 test('PU-01 toda ruta privada tiene política de acceso', () => {
     const carpeta = path.join(__dirname, '../rutas');
@@ -48,6 +48,13 @@ test('PU-05 no arranca sin claves o con JWT_SECRET corto', () => {
     assert.throws(() => validarConfiguracion({}), /Faltan variables/);
     assert.throws(() => validarConfiguracion({ ...base, JWT_SECRET: 'corto' }), /32 caracteres/);
     assert.doesNotThrow(() => validarConfiguracion({ ...base, JWT_SECRET: 'x'.repeat(32) }));
+});
+test('PU-08 acepta DATABASE_URL y verifica el certificado salvo que se indique lo contrario', () => {
+    const env = { DATABASE_URL: 'postgresql://h/n', JWT_SECRET: 'x'.repeat(32) };
+    assert.doesNotThrow(() => validarConfiguracion(env));
+    assert.deepEqual(conexion(env), { connectionString: env.DATABASE_URL, ssl: false });
+    assert.equal(conexion({ ...env, DB_SSL: 'true' }).ssl.rejectUnauthorized, true);
+    assert.equal(conexion({ ...env, DB_SSL: 'true', DB_SSL_VERIFICAR: 'false' }).ssl.rejectUnauthorized, false);
 });
 test('PU-06 detecta bloques de horario superpuestos solo en el mismo día', () => {
     const b = (dia_semana, hora_inicio, hora_fin) => ({ dia_semana, hora_inicio, hora_fin });

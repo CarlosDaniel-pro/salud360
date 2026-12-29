@@ -35,6 +35,10 @@ Cambios previos a la línea base LB-1 (`v1.0.0`).
 ### Librerías (`jackeline/dependencias`)
 - App móvil: Angular 20.3.36 y Capacitor 8.7.2, sin fallas reportadas en producción.
 
+### Despliegue (`jackeline/despliegue`)
+- `backend/migrar.js` aplica los scripts pendientes de la base. `render.yaml` publica la API.
+- La API acepta `DATABASE_URL` y conexión cifrada con la base.
+
 ### Documentación (`jackeline/ers-2.0`)
 - ERS 2.0 y documento de arquitectura.
 

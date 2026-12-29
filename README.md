@@ -22,6 +22,8 @@ Requiere Node 22 y PostgreSQL 16 o superior.
 
 Los usuarios ficticios están en `db/03_datos_prueba.sql`.
 
+Para publicar la API: `docs/DESPLIEGUE.md`. Para aplicar los scripts pendientes en una base existente: `npm run migrar` en `backend/`.
+
 ## Probar
 - `cd backend && npm test`: `DB_NAME` debe contener la palabra "prueba". Las pruebas modifican los datos.
 - `pruebas/seguridad/ataques.sh http://localhost:3000/api`: diez ataques; vuelva a cargar la base después.

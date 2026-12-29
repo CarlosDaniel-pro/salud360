@@ -1,0 +1,34 @@
+# Publicación en Render: API y base de datos. Guía: docs/DESPLIEGUE.md
+databases:
+  - name: salud360-bd
+    plan: free
+    databaseName: salud360
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: salud360-api
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm ci --omit=dev
+    # Si una migración falla, la versión nueva no arranca y sigue la anterior.
+    startCommand: cd backend && node migrar.js && node index.js
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: salud360-bd
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_POOL_MAX
+        value: "10"
+      - key: ZONA_HORARIA
+        value: America/Guayaquil
+      # Datos ficticios para la demostración. Cambiar a "false" antes de usar datos reales.
+      - key: DATOS_PRUEBA
+        value: "true"
+      - key: CORS_ORIGENES
+        value: http://localhost:4200,http://localhost:8100,http://localhost
