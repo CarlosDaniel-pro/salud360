@@ -869,16 +869,23 @@ app.get('/api/historiales', async(req, res) => {
         const query = `
             SELECT 
                 h.id_historial AS id,
+                h.id_paciente, h.id_medico, h.id_especialidad, h.id_cita,
+                p.cedula,
                 p.nombres || ' ' || p.apellidos AS paciente,
                 m.nombres || ' ' || m.apellidos AS medico,
                 e.nombre AS especialidad,
                 h.tipo_sangre,
                 h.imc,
-                h.motivo,
+                h.estatura, h.peso, h.presion_arterial, h.frec_cardiaca, h.temperatura, h.saturacion,
+                h.motivo, h.antecedentes, h.observaciones, h.plan_tratamiento,
                 COALESCE(
                     ARRAY_AGG(d.codigo) FILTER (WHERE d.codigo IS NOT NULL), 
                     ARRAY[]::VARCHAR[]
-                ) AS diagnosticos
+                ) AS diagnosticos,
+                COALESCE(
+                    ARRAY_AGG(d.id_diagnostico) FILTER (WHERE d.id_diagnostico IS NOT NULL),
+                    ARRAY[]::INTEGER[]
+                ) AS diagnosticos_ids
             FROM historial_medico h
             LEFT JOIN paciente pac ON h.id_paciente = pac.id_paciente
             LEFT JOIN persona p ON pac.id_persona = p.id_persona
@@ -888,7 +895,7 @@ app.get('/api/historiales', async(req, res) => {
             LEFT JOIN historial_diagnostico hd ON h.id_historial = hd.id_historial
             LEFT JOIN diagnostico d ON hd.id_diagnostico = d.id_diagnostico
             WHERE h.estado = true
-            GROUP BY h.id_historial, p.nombres, p.apellidos, m.nombres, m.apellidos, e.nombre
+            GROUP BY h.id_historial, p.cedula, p.nombres, p.apellidos, m.nombres, m.apellidos, e.nombre
             ORDER BY h.id_historial DESC;
         `;
         const result = await pool.query(query);
@@ -1265,9 +1272,11 @@ app.get('/api/medico/citas/:idUsuario', async(req, res) => {
             INNER JOIN medico m ON c.id_medico = m.id_medico
             INNER JOIN paciente pac ON c.id_paciente = pac.id_paciente
             INNER JOIN persona p ON pac.id_persona = p.id_persona
-            WHERE m.id_usuario = $1 AND c.estado = 'Agendada';
+            WHERE m.id_usuario = $1 AND ($2 OR c.estado = 'Agendada')
+            ORDER BY c.fecha, c.hora_inicio;
         `;
-        const result = await pool.query(query, [idUsuario]);
+        // ?todas=true incluye también las citas finalizadas y canceladas
+        const result = await pool.query(query, [idUsuario, req.query.todas === 'true']);
         res.json(result.rows);
     } catch (error) {
         // Esto te mostrará en la consola de Node.js el motivo exacto del fallo (ej. columna no encontrada)
