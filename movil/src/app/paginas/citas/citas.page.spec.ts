@@ -49,6 +49,22 @@ describe('Citas en la app', () => {
     expect(html.textContent).toContain('Hay 1 cita pendiente para hoy.');
   });
 
+  it('PM-13 muestra los avisos sin leer y los marca al abrirlos', () => {
+    const f = abrir('Medico');
+    http.expectOne(`${environment.apiUrl}/notificaciones`).flush({
+      no_leidas: 1, citas_hoy: 1, citas_manana: 0,
+      notificaciones: [{ id: 3, tipo: 'Reprogramada', fecha: '2027-01-04', hora: '08:00', leida: false, paciente: 'Paula Dos', medico: 'Mario Uno' }]
+    });
+    const html = f.nativeElement as HTMLElement;
+    (html.querySelector('.avisos button') as HTMLElement).click();
+    f.detectChanges();
+    expect(html.textContent).toContain('Cita reprogramada: Paula Dos');
+    const envio = http.expectOne((r) => r.method === 'PATCH');
+    expect(envio.request.body).toEqual({ hasta: 3 });
+    envio.flush({});
+    expect(html.querySelector('.avisos ion-badge')).toBeNull();
+  });
+
   it('PM-10 el formulario solo guarda con los datos completos y avisa si la hora se ocupó', () => {
     abrir('Recepcionista');
     const f = TestBed.createComponent(FormularioCitaComponent);

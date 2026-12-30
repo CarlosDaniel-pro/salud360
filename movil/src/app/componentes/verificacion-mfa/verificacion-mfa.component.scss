@@ -1,0 +1,33 @@
+.fondo {
+  z-index: 2000;
+}
+
+code {
+  display: block;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f5f8f6;
+  color: #174d28;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+.abrir {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  border: 1px solid #91c5a0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #14702f;
+  font-size: 15px;
+  font-weight: 700;
+}

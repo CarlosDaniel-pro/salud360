@@ -30,6 +30,11 @@ import {
   fechaLocal
 } from '../../componentes/formulario-cita/formulario-cita.component';
 
+import {
+  Avisos,
+  NotificacionesService
+} from '../../servicios/notificaciones';
+
 import { mensajeDeError } from '../../servicios/errores';
 
 import {
@@ -58,12 +63,16 @@ export class CitasPage implements OnInit {
   mensajeExito = '';
   usuario: UsuarioSesion | null = null;
 
+  avisos: Avisos | null = null;
+  mostrarAvisos = false;
+
   mostrarFormulario = false;
   citaAReprogramar: Cita | null = null;
 
   constructor(
     private citasService: CitasService,
     private authService: AuthService,
+    private notificaciones: NotificacionesService,
     private alertas: AlertController,
     private changeDetector:
       ChangeDetectorRef
@@ -77,7 +86,34 @@ export class CitasPage implements OnInit {
     this.cargarCitas();
   }
 
+  /** Avisos de citas agendadas, reprogramadas o canceladas por otra persona. */
+  private cargarAvisos(): void {
+    this.notificaciones.obtener().subscribe({
+      next: (avisos) => {
+        this.avisos = avisos;
+        this.changeDetector.detectChanges();
+      },
+      // Sin avisos la agenda sigue funcionando.
+      error: () => {}
+    });
+  }
+
+  alternarAvisos(): void {
+    this.mostrarAvisos = !this.mostrarAvisos;
+    const avisos = this.avisos;
+    if (!this.mostrarAvisos || !avisos?.no_leidas) return;
+    this.notificaciones.marcarLeidas(avisos.notificaciones[0].id).subscribe({
+      next: () => {
+        avisos.no_leidas = 0;
+        this.changeDetector.detectChanges();
+      },
+      error: () => {}
+    });
+  }
+
   cargarCitas(): void {
+
+    this.cargarAvisos();
 
     this.citasService
       .obtenerCitas()
