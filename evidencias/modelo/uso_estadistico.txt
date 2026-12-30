@@ -1,0 +1,21 @@
+CON la corrección db/07_verificacion_formal.sql
+Operaciones: 3000. Semilla: 2026
+Operación             Total  Aceptadas  Rechazadas
+agendar                1099        544         555
+reprogramar             293         71         222
+atender                 392        174         218
+cancelar                348        193         155
+historial con cita      377        117         260
+historial sin cita      147        147           0
+editar historial        111         43          68
+ocultar historial        95         36          59
+baja de médico           56          0          56
+cambiar horario          82         24          58
+
+Operaciones después de las cuales no se cumplía alguna propiedad: 0
+Con 95 % de confianza, la tasa de fallo es menor a 0,10 % para este perfil (regla de tres).
+
+SIN la corrección, mismas operaciones
+Operaciones después de las cuales no se cumplía alguna propiedad: 2999
+  El historial y su cita son del mismo médico (RF_02): primera en la operación 2
+  Sin citas en el pasado (RF_06): primera en la operación 3

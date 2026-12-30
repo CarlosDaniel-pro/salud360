@@ -25,7 +25,7 @@ Los cuatro integrantes aprueban en conjunto los requisitos, las solicitudes de c
 | CI-03 | Aplicación web | `frontend/` | Jackeline | CI-02 | En integración |
 | CI-04 | Aplicación móvil | `movil/` | Jackeline | CI-02 | En integración |
 | CI-05 | Base de datos | `db/` | Jackeline | CI-01 | En integración |
-| CI-06 | Modelo formal | Falta crearlo | Ybellise | CI-01 | Pendiente |
+| CI-06 | Modelo formal | `modelo/` | Ybellise | CI-01 | En revisión, rama `ybellise/modelo-formal` |
 | CI-07 | Pruebas | `backend/test/`, archivos `.spec.ts`, `pruebas/` | Cada autor | CI-02, CI-03, CI-05 | En integración |
 | CI-08 | Informes y evidencias | `docs/`, `evidencias/` | Todos | Todos | En elaboración |
 
@@ -71,7 +71,7 @@ Tipos de commit: `feat`, `fix`, `docs`, `test`, `chore`, `merge`.
 | --- | --- |
 | 1. Integración | Cumplido: el pull request n.º 1 no tiene conflictos |
 | 2. Pruebas | Cumplido: `evidencias/correcciones/pruebas_automaticas.txt` |
-| 3. Coherencia | Pendiente: falta el modelo formal (CI-06) |
+| 3. Coherencia | El modelo y el código coinciden en `evidencias/modelo/`; pendiente unir la rama `ybellise/modelo-formal` |
 | 4. Secretos | Cumplido: el repositorio no contiene claves ni archivos `.env` |
 | 5. Aprobación | Pendiente: revisión del pull request n.º 1 |
 
@@ -83,7 +83,7 @@ Antes de LB-1, cada arreglo se registra como *issue*. Después, se usa la planti
 | ID | Solicitud | Origen | Decisión | Versión |
 | --- | --- | --- | --- | --- |
 | RFC-01 | Autenticación multifactor en operaciones críticas | Enunciado del proyecto | Pendiente: requiere LB-1 aprobada | — |
-| RFC-02 | Borrado definitivo del historial a pedido del paciente | Sugerencia para el requisito contradictorio | Pendiente: análisis de Ybellise Ullauri | — |
+| RFC-02 | Borrado definitivo del historial a pedido del paciente | Sugerencia para el requisito contradictorio | Propuesta: rechazarla, porque contradice RF_10 (CE-4 del modelo). Pendiente la aprobación del grupo | — |
 
 ## Integridad
 - Git identifica cada commit con un código calculado a partir de su contenido.

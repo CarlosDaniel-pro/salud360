@@ -39,6 +39,11 @@ Cambios previos a la línea base LB-1 (`v1.0.0`).
 - `backend/migrar.js` aplica los scripts pendientes de la base. `render.yaml` publica la API.
 - La API acepta `DATABASE_URL` y conexión cifrada con la base.
 
+### Modelo formal y Cleanroom (`ybellise/modelo-formal`)
+- Modelo en TLA+ de citas, historiales y permisos, verificado con TLC.
+- `db/07_verificacion_formal.sql` corrige tres huecos que encontró el modelo.
+- Pruebas PB-16 a PB-19 y prueba estadística de uso.
+
 ### Documentación (`jackeline/ers-2.0`)
 - ERS 2.0 y documento de arquitectura.
 
