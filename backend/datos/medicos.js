@@ -3,8 +3,8 @@ const pool = require('../db');
 const { transaccion } = require('../db');
 
 const listar = async() => (await pool.query(`
-    SELECT m.id_medico, m.numero_licencia, p.cedula, p.nombres, p.apellidos, p.telefono, p.estado,
-           u.correo_electronico,
+    SELECT m.id_medico, m.id_usuario, m.numero_licencia, p.cedula, p.nombres, p.apellidos, p.telefono, p.estado,
+           u.correo_electronico, EXISTS (SELECT 1 FROM mfa_usuario f WHERE f.id_usuario = u.id_usuario AND f.activo) AS mfa,
            string_agg(e.nombre, ', ' ORDER BY e.nombre) AS especialidades,
            string_agg(e.id_especialidad::text, ',' ORDER BY e.nombre) AS id_especialidades
       FROM medico m

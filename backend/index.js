@@ -26,7 +26,7 @@ app.use('/api', (req, res, next) => {
         next(error);
     });
 });
-for (const modulo of ['pacientes', 'catalogos', 'medicos', 'citas', 'historiales', 'recepcionistas', 'panel']) {
+for (const modulo of ['pacientes', 'catalogos', 'medicos', 'citas', 'historiales', 'recepcionistas', 'panel', 'mfa', 'reportes', 'notificaciones']) {
     app.use('/api', require(`./rutas/${modulo}`));
 }
 

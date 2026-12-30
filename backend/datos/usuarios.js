@@ -5,4 +5,7 @@ const porCorreo = async(correo) => (await pool.query(`
       FROM usuario u JOIN persona p ON p.id_persona = u.id_persona
      WHERE LOWER(u.correo_electronico) = $1`, [correo])).rows[0];
 
-module.exports = { porCorreo };
+const porId = async(id) => (await pool.query(
+    'SELECT correo_electronico, contrasena FROM usuario WHERE id_usuario = $1', [id])).rows[0];
+
+module.exports = { porCorreo, porId };

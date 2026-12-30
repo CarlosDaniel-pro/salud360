@@ -12,6 +12,8 @@ rutas.get('/medicos', manejar(async(req, res) => {
             delete medico.cedula;
             delete medico.telefono;
             delete medico.correo_electronico;
+            delete medico.id_usuario;
+            delete medico.mfa;
         }
     }
     res.json(lista);

@@ -9,6 +9,7 @@ process.env.JWT_SECRET ||= 'secreto-solo-para-pruebas-automaticas-0001';
 const app = require('../index');
 const pool = require('../db');
 const { politica } = require('../seguridad/permisos');
+const { verificarMfa } = require('./apoyo');
 
 const CLAVE = 'Pruebas-Salud360';
 let servidor, base;
@@ -37,7 +38,7 @@ test.before(async() => {
     for (const [n, c] of [['admin', 'admin'], ['m1', 'medico1'], ['m2', 'medico2'], ['rec', 'recepcion']]) {
         const r = await entrar(`${c}@prueba.local`);
         assert.equal(r.estado, 200);
-        t[n] = r.datos.token;
+        t[n] = await verificarMfa(base, r.datos.token);
     }
 });
 test.after(async() => { servidor.close(); await pool.end(); });

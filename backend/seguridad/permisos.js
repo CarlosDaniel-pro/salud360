@@ -2,6 +2,9 @@
 const A = 'Admin';
 const M = 'Medico';
 const R = 'Recepcionista';
+// Toda operación que cambia datos es crítica y exige el segundo factor (RFC-01).
+// Una ruta nueva también lo exige, salvo que se marque aquí de forma expresa.
+const SIN_MFA = 'sin segundo factor';
 
 const politica = [
     ['GET', '/pacientes', [M, R]],
@@ -51,16 +54,24 @@ const politica = [
 
     ['GET', '/dashboard/estadisticas', [A]],
     ['GET', '/dashboard/actividad-reciente', [A]],
-    ['GET', '/auditoria', [A]]
+    ['GET', '/auditoria', [A]],
+    ['GET', '/reportes/indicadores', [A]],
+
+    ['GET', '/notificaciones', [M, R]],
+    ['PATCH', '/notificaciones/leidas', [M, R], SIN_MFA],
+
+    ['POST', '/mfa/activar', [A, M, R], SIN_MFA],
+    ['POST', '/mfa/verificar', [A, M, R], SIN_MFA],
+    ['DELETE', '/usuarios/:id/mfa', [A]]
 ];
 
-const reglas = politica.map(([metodo, ruta, roles]) => {
+const reglas = politica.map(([metodo, ruta, roles, excepcion]) => {
     const nombres = [];
     const patron = ruta.replace(/:(\w+)/g, (_, nombre) => {
         nombres.push(nombre);
         return '([^/]+)';
     });
-    return { metodo, ruta, roles, nombres, expresion: new RegExp(`^${patron}/?$`, 'i') };
+    return { metodo, ruta, roles, mfa: metodo !== 'GET' && excepcion !== SIN_MFA, nombres, expresion: new RegExp(`^${patron}/?$`, 'i') };
 });
 
 function buscarRegla(metodo, ruta) {
