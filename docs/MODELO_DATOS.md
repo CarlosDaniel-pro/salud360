@@ -44,6 +44,9 @@ La tabla `migracion` solo anota los scripts que aplicó `backend/migrar.js`; no 
 | Trigger | Regla | Requisito | Prueba |
 | --- | --- | --- | --- |
 | `trg_validar_cita` | Fecha no pasada, médico y paciente activos, especialidad y horario del médico, sin choques; una cita cerrada no cambia | RF_06, RF_09 | PB-01 a PB-05 |
+| `trg_validar_hora_cita` | No agendar hoy en una hora que ya pasó | RF_06 | PB-16 |
+| `trg_validar_cita_historial` | El historial solo se une a una cita del mismo médico y paciente | RF_02, RF_09 | PB-17 |
+| `trg_bloquear_persona`, `trg_bloquear_horario` | La baja y el cambio de horario esperan a las reservas en curso | RF_05, RF_07, RF_08 | PB-18 |
 | `trg_validar_baja_persona` | No dar de baja a un médico o paciente con citas pendientes | RF_05, RF_07 | PB-06 |
 | `trg_validar_nombre_especialidad` | El nombre no se repite | RF_04 | PB-15 |
 | `trg_validar_baja_especialidad` | No dar de baja una especialidad con médicos o citas | RF_04 | PB-07 |

@@ -1,0 +1,7 @@
+corregida                Model checking completed. No error has been found. | 534153 states generated, 160236 distinct states found, 0 states left on queue.
+ce1_hora_pasada          Error: Invariant SinCitasEnElPasado is violated. | 58 states generated, 26 distinct states found, 23 states left on queue.
+ce2_cita_ajena           Error: Invariant SoloAutorizados is violated. | 107 states generated, 54 distinct states found, 50 states left on queue.
+ce4_borrado              Error: Invariant HistorialConservado is violated. | 557 states generated, 243 distinct states found, 223 states left on queue.
+concurrencia_corregida   Model checking completed. No error has been found. | 37 states generated, 31 distinct states found, 0 states left on queue.
+ce3_baja_simultanea      Error: Invariant SinCitaConInactivo is violated. | 56 states generated, 40 distinct states found, 11 states left on queue.
+ce0_version_inicial      Error: Invariant UnaSolaReserva is violated. | 93 states generated, 53 distinct states found, 16 states left on queue.
