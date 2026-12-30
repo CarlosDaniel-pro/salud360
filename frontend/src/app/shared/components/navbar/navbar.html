@@ -1,4 +1,7 @@
 <div class="bg-white border-bottom py-3 px-4 d-flex justify-content-end align-items-center">
+    @if (rolUsuario === 'Medico' || rolUsuario === 'Recepcionista') {
+    <app-notificaciones class="me-2"></app-notificaciones>
+    }
     <div class="dropdown">
         <button class="btn btn-light bg-transparent border-0 d-flex align-items-center shadow-none" type="button" data-bs-toggle="dropdown">
             <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center me-2 fw-bold" style="width: 35px; height: 35px;">

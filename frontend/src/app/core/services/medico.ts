@@ -15,6 +15,8 @@ export interface Medico {
   id_especialidad?: number;
   especialidades?: string;
   estado?: boolean; // <-- Agrégalo aquí
+  id_usuario?: number;
+  mfa?: boolean; // true si ya activó la verificación en dos pasos
 }
 
 @Injectable({

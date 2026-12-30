@@ -1,0 +1,15 @@
+.lista {
+  position: absolute;
+  right: 0;
+  z-index: 1050;
+  width: 340px;
+}
+
+@media (max-width: 767px) {
+  .lista {
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

@@ -8,7 +8,8 @@ import { Navbar } from '../components/navbar/navbar';
   standalone: true,
   // Aquí agregamos Navbar para que Angular reconozca la etiqueta
   imports: [CommonModule, RouterModule, Navbar], 
-  templateUrl: './layout.html'
+  templateUrl: './layout.html',
+  styleUrl: './layout.css'
 })
 export class Layout implements OnInit {
   private router = inject(Router);
@@ -19,7 +20,8 @@ export class Layout implements OnInit {
     { titulo: 'Inicio', ruta: '/admin/inicio' },
     { titulo: 'Especialidades', ruta: '/admin/especialidades' },
     { titulo: 'Medicos', ruta: '/admin/medicos' },
-    { titulo: 'Recepcionistas', ruta: '/admin/recepcionistas' }
+    { titulo: 'Recepcionistas', ruta: '/admin/recepcionistas' },
+    { titulo: 'Reportes', ruta: '/admin/reportes' }
   ];
 
   private menuMedico = [

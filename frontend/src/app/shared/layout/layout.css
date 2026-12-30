@@ -1,0 +1,23 @@
+.menu {
+  flex: 0 0 auto;
+}
+
+.opciones {
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.contenido {
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .menu {
+    width: 250px;
+  }
+
+  .contenido {
+    height: 100%;
+  }
+}

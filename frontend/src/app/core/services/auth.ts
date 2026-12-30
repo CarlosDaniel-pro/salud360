@@ -21,6 +21,11 @@ export class AuthService {
     localStorage.setItem('rol', usuario.rol_usuario);
   }
 
+  // La verificación en dos pasos entrega un token nuevo para la misma sesión.
+  cambiarToken(token: string) {
+    localStorage.setItem('token', token);
+  }
+
   getUsuarioLogueado() {
     const usuarioStr = localStorage.getItem('usuario');
     return usuarioStr ? JSON.parse(usuarioStr) : null;

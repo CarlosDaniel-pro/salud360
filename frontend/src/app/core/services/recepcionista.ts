@@ -13,6 +13,8 @@ export interface Recepcionista {
   correo_electronico?: string; 
   contrasena?: string; // <-- Propiedad agregada para el registro
   estado?: boolean; // <-- Agrégalo aquí
+  id_usuario?: number;
+  mfa?: boolean; // true si ya activó la verificación en dos pasos
   sexo?: string; // <-- Propiedad agregada para el registro
 }
 

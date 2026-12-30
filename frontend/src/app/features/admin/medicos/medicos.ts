@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MedicoService, Medico } from '../../../core/services/medico';
 import { EspecialidadService, Especialidad } from '../../../core/services/especialidad';
+import { MfaService } from '../../../core/services/mfa';
 import Swal from 'sweetalert2';
 
 // Importamos nuestros dos modales modulares
@@ -20,6 +21,7 @@ export class MedicosComponent implements OnInit {
   private medicoService = inject(MedicoService);
   private especialidadService = inject(EspecialidadService);
   private cdr = inject(ChangeDetectorRef);
+  private mfaService = inject(MfaService);
 
   // Referencia al componente hijo del formulario
   @ViewChild(ModalFormMedicoComponent)
@@ -161,5 +163,9 @@ export class MedicosComponent implements OnInit {
         });
       }
     });
+  }
+
+  async restablecerMfa(medico: Medico) {
+    if (await this.mfaService.restablecer(medico.id_usuario!, `${medico.nombres} ${medico.apellidos}`)) this.cargarMedicos();
   }
 }

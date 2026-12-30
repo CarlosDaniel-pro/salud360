@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MfaService } from '../../../core/services/mfa';
 import Swal from 'sweetalert2';
 import { RecepcionistaService, Recepcionista } from '../../../core/services/recepcionista';
 import { ModalFormRecepcionistaComponent } from './modal/modal-form-recepcionista/modal-form-recepcionista';
@@ -15,6 +16,7 @@ export class RecepcionistasComponent implements OnInit {
 
   private recepcionistaService = inject(RecepcionistaService);
   private cdr = inject(ChangeDetectorRef);
+  private mfaService = inject(MfaService);
 
   @ViewChild(ModalFormRecepcionistaComponent)
   modalFormRecepcionista!: ModalFormRecepcionistaComponent;
@@ -138,5 +140,9 @@ export class RecepcionistasComponent implements OnInit {
         });
       }
     });
+  }
+
+  async restablecerMfa(recepcionista: Recepcionista) {
+    if (await this.mfaService.restablecer(recepcionista.id_usuario!, `${recepcionista.nombres} ${recepcionista.apellidos}`)) this.cargarRecepcionistas();
   }
 }
