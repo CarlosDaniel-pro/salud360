@@ -157,3 +157,66 @@ test('PB-15 RF_04 no se repite el nombre de una especialidad', async() => {
     assert.equal((await pedir('PUT', ruta, t.admin, { nombre: 'Neurología', descripcion: 'y' })).estado, 200);
     rechaza(await pedir('PUT', ruta, t.admin, { nombre: 'Pediatría' }), /Ya existe/);
 });
+
+// Contraejemplos del modelo formal (modelo/), convertidos en pruebas.
+test('PB-16 RF_06 no se agenda hoy en una hora que ya pasó', async() => {
+    const { rows: [hoy] } = await pool.query(
+        "SELECT CURRENT_DATE AS fecha, EXTRACT(ISODOW FROM CURRENT_DATE)::int AS dia, LOCALTIME > '00:00:59' AS sirve");
+    assert.ok(hoy.sirve, 'Repetir después de las 00:01');
+    await pool.query("INSERT INTO horario_medico (id_medico,dia_semana,hora_inicio,hora_fin) VALUES (2,$1,'00:00','24:00')", [hoy.dia]);
+    rechaza(await agendar({ id_medico: 2, id_especialidad: 2, fecha: hoy.fecha, hora_inicio: '00:00', hora_fin: '00:30' }), /ya pasó/);
+});
+test('PB-17 RF_02 y RF_09 un médico no cierra la cita de otro al guardar un historial', async() => {
+    const m2 = (await pedir('POST', '/auth/login', null,
+        { correo: 'medico2@prueba.local', contrasena: 'Pruebas-Salud360' })).datos.token;
+    const { datos } = await agendar({ fecha: lunes(9) });
+    const h = { id_paciente: 1, id_especialidad: 1, estatura: 1.7, peso: 70, motivo: 'x', id_cita: datos.id_cita };
+    const estado = async() => (await pool.query('SELECT estado FROM cita_medica WHERE id_cita = $1', [datos.id_cita])).rows[0].estado;
+    rechaza(await pedir('POST', '/historial', m2, { ...h, id_medico: 2 }), /no corresponde/);
+    rechaza(await pedir('POST', '/historial', t.m1, { ...h, id_medico: 1, id_paciente: 2 }), /no corresponde/);
+    assert.equal(await estado(), 'Agendada');
+    assert.equal((await pedir('POST', '/historial', t.m1, { ...h, id_medico: 1 })).estado, 201);
+    assert.equal(await estado(), 'Finalizada');
+});
+// Inicia dos transacciones: la segunda debe esperar y ver lo que guardó la primera.
+async function aLaVez(primera, segunda) {
+    const [a, b] = [await pool.connect(), await pool.connect()];
+    try {
+        await a.query('BEGIN');
+        await a.query(...primera);
+        const resultado = b.query(...segunda).then(() => 'aceptada', (e) => e.message);
+        await new Promise((r) => setTimeout(r, 200));
+        await a.query('COMMIT');
+        return await resultado;
+    } finally { a.release(); b.release(); }
+}
+test('PB-18 RF_07 y RF_08 la baja o el cambio de horario esperan a la reserva', async() => {
+    await pool.query("UPDATE cita_medica SET estado = 'Cancelada' WHERE id_medico = 2 AND estado = 'Agendada'");
+    const reserva = (semanas) => [`INSERT INTO cita_medica (id_paciente,id_medico,id_especialidad,fecha,hora_inicio,hora_fin)
+        VALUES (2,2,2,$1,'08:00','08:30')`, [lunes(semanas)]];
+    const baja = ['UPDATE persona SET estado = false WHERE id_persona = (SELECT id_persona FROM medico WHERE id_medico = 2)'];
+    const quitar = ['DELETE FROM horario_medico WHERE id_medico = 2 AND dia_semana = 1'];
+    assert.match(await aLaVez(reserva(10), quitar), /citas agendadas/);
+    assert.match(await aLaVez(reserva(11), baja), /citas pendientes/);
+    await pool.query("UPDATE cita_medica SET estado = 'Cancelada' WHERE id_medico = 2 AND estado = 'Agendada'");
+    assert.match(await aLaVez(baja, reserva(12)), /inactivo/);
+    await pool.query('UPDATE persona SET estado = true WHERE id_persona = (SELECT id_persona FROM medico WHERE id_medico = 2)');
+});
+test('PB-19 flujo completo: registrar, agendar, atender con IMC, consultar y ocultar', async() => {
+    const paciente = await pedir('POST', '/pacientes', t.rec, { cedula: '0199999991', nombres: 'Flujo', apellidos: 'Completo',
+        telefono: '0990000000', fecha_nacimiento: '1990-05-10', sexo: 'F', direccion: 'Machala' });
+    assert.equal(paciente.estado, 201, JSON.stringify(paciente.datos));
+    const { rows: [{ id_paciente }] } = await pool.query(
+        "SELECT id_paciente FROM paciente JOIN persona USING (id_persona) WHERE cedula = '0199999991'");
+    const { datos } = await agendar({ id_paciente, fecha: lunes(13), motivo: 'Control' });
+    const h = await pedir('POST', '/historial', t.m1, { id_paciente, id_medico: 1, id_especialidad: 1, id_cita: datos.id_cita,
+        estatura: 1.7, peso: 70, motivo: 'Control', diagnosticos: [1] });
+    assert.equal(h.estado, 201);
+    assert.equal(Number(h.datos.imc_calculado), 24.22);
+    const cita = (await pedir('GET', '/citas', t.rec)).datos.find((c) => c.id_cita === datos.id_cita);
+    assert.equal(cita.estado, 'Finalizada');
+    const visible = async() => (await pedir('GET', '/historiales', t.m1)).datos.some((x) => x.id === h.datos.id_historial);
+    assert.ok(await visible());
+    assert.equal((await pedir('DELETE', `/historial/${h.datos.id_historial}`, t.m1)).estado, 200);
+    assert.ok(!await visible());
+});

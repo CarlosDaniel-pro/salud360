@@ -4,6 +4,8 @@ const MENSAJES_PUBLICOS = [
     /^Conflicto de Agenda para este (médico|paciente)\.$/,
     /^La cita (ya está finalizada o cancelada y no se puede modificar|está fuera del horario de atención del médico)\.$/,
     /^La fecha de la cita no puede ser anterior a hoy\.$/,
+    /^La hora de la cita ya pasó\.$/,
+    /^La cita no corresponde a este médico y paciente, o está cancelada\.$/,
     /^El (médico|paciente) seleccionado está inactivo\.$/,
     /^El médico no atiende la especialidad seleccionada\.$/,
     /^El médico tiene citas pendientes\. Reprográmelas o cancélelas antes de darlo de baja\.$/,

@@ -1,0 +1,79 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 30 and seed 4694354771280706906 with 1 worker on 2 cores with 1365MB heap and 64MB offheap memory [pid: 23726] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-29 15:51:27)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 15:51:27.
+Error: Invariant SoloAutorizados is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ historiales = ( h1 :>
+      [ estado |-> "NoExiste",
+        paciente |-> nadie,
+        autor |-> nadie,
+        cambio |-> nadie ] )
+/\ creados = {}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+State 2: <Agendar line 57, col 5 to line 65, col 56 of module Salud360>
+/\ historiales = ( h1 :>
+      [ estado |-> "NoExiste",
+        paciente |-> nadie,
+        autor |-> nadie,
+        cambio |-> nadie ] )
+/\ creados = {}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Agendada",
+        medico |-> m1,
+        paciente |-> p1,
+        hora |-> 1,
+        creada |-> 1,
+        cerro |-> nadie ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+State 3: <HistorialConCita line 105, col 5 to line 109, col 34 of module Salud360>
+/\ historiales = (h1 :> [estado |-> "Visible", paciente |-> p1, autor |-> m2, cambio |-> m2])
+/\ creados = {h1}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Finalizada",
+        medico |-> m1,
+        paciente |-> p1,
+        hora |-> 1,
+        creada |-> 1,
+        cerro |-> m2 ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+107 states generated, 54 distinct states found, 50 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 19 (minimum is 15, the maximum 23 and the 95th percentile is 23).
+Finished in 00s at (2026-12-29 15:51:27)

@@ -1,0 +1,79 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 70 and seed -264851921912356837 with 1 worker on 2 cores with 1365MB heap and 64MB offheap memory [pid: 23757] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-29 15:51:27)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 15:51:28.
+Error: Invariant HistorialConservado is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ historiales = ( h1 :>
+      [ estado |-> "NoExiste",
+        paciente |-> nadie,
+        autor |-> nadie,
+        cambio |-> nadie ] )
+/\ creados = {}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+State 2: <HistorialSinCita line 101, col 5 to line 101, col 65 of module Salud360>
+/\ historiales = (h1 :> [estado |-> "Visible", paciente |-> p1, autor |-> m1, cambio |-> m1])
+/\ creados = {h1}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+State 3: <BorrarDefinitivo line 126, col 5 to line 129, col 50 of module Salud360>
+/\ historiales = ( h1 :>
+      [ estado |-> "NoExiste",
+        paciente |-> nadie,
+        autor |-> nadie,
+        cambio |-> nadie ] )
+/\ creados = {h1}
+/\ activo = (m1 :> TRUE @@ m2 :> TRUE)
+/\ reloj = 1
+/\ citas = ( c1 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] @@
+  c2 :>
+      [ estado |-> "Libre",
+        medico |-> nadie,
+        paciente |-> nadie,
+        hora |-> 0,
+        creada |-> 0,
+        cerro |-> nadie ] )
+
+557 states generated, 243 distinct states found, 223 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 13 (minimum is 10, the maximum 23 and the 95th percentile is 23).
+Finished in 00s at (2026-12-29 15:51:28)

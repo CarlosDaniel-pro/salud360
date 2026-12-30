@@ -1,0 +1,53 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 2 and seed -2567737194926350217 with 1 worker on 2 cores with 1365MB heap and 64MB offheap memory [pid: 23819] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Starting... (2026-12-29 15:51:29)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 15:51:30.
+Error: Invariant SinCitaConInactivo is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ bloqueo = nadie
+/\ paso = (rec1 :> "inicio" @@ rec2 :> "inicio" @@ admin :> "inicio")
+/\ guardadas = {}
+/\ activo = TRUE
+
+State 2: <Entrar line 24, col 5 to line 27, col 38 of module Concurrencia>
+/\ bloqueo = rec1
+/\ paso = (rec1 :> "consulta" @@ rec2 :> "inicio" @@ admin :> "inicio")
+/\ guardadas = {}
+/\ activo = TRUE
+
+State 3: <Consultar line 31, col 5 to line 35, col 38 of module Concurrencia>
+/\ bloqueo = rec1
+/\ paso = (rec1 :> "guarda" @@ rec2 :> "inicio" @@ admin :> "inicio")
+/\ guardadas = {}
+/\ activo = TRUE
+
+State 4: <Entrar line 24, col 5 to line 27, col 38 of module Concurrencia>
+/\ bloqueo = rec1
+/\ paso = (rec1 :> "guarda" @@ rec2 :> "inicio" @@ admin :> "consulta")
+/\ guardadas = {}
+/\ activo = TRUE
+
+State 5: <Consultar line 31, col 5 to line 35, col 38 of module Concurrencia>
+/\ bloqueo = rec1
+/\ paso = (rec1 :> "guarda" @@ rec2 :> "inicio" @@ admin :> "guarda")
+/\ guardadas = {}
+/\ activo = TRUE
+
+State 6: <Guardar line 38, col 5 to line 42, col 56 of module Concurrencia>
+/\ bloqueo = nadie
+/\ paso = (rec1 :> "listo" @@ rec2 :> "inicio" @@ admin :> "guarda")
+/\ guardadas = {rec1}
+/\ activo = TRUE
+
+State 7: <Guardar line 38, col 5 to line 42, col 56 of module Concurrencia>
+/\ bloqueo = nadie
+/\ paso = (rec1 :> "listo" @@ rec2 :> "inicio" @@ admin :> "listo")
+/\ guardadas = {rec1}
+/\ activo = FALSE
+
+56 states generated, 40 distinct states found, 11 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).
+Finished in 00s at (2026-12-29 15:51:30)
