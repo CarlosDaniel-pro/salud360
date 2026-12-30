@@ -1,0 +1,74 @@
+Fecha: 2026-12-29 23:33 (Ecuador)
+Versión evaluada: 7d2a3da (cambio de emergencia RFC-01)
+Ambiente: laboratorio Linux, Node v22.24.0, PostgreSQL 16, Chrome 159, datos ficticios
+
+API: npm test con los scripts 01 a 08 de db/
+ok 1 - NC-01 el médico recibe un aviso cuando recepción agenda, reprograma o cancela
+ok 2 - NC-02 si el médico cancela, el aviso llega a recepción
+ok 3 - NC-03 una cita rechazada no genera avisos y leerlos afecta solo a los propios
+ok 4 - NC-04 el recordatorio cuenta las citas de hoy y de mañana según el rol
+ok 5 - RI-01 el reporte calcula bien los totales y las tasas
+ok 6 - RI-02 el reporte es solo del administrador, valida el período y no nombra pacientes
+ok 7 - MFA-01 el código coincide con los valores de referencia del RFC 6238
+ok 8 - MFA-02 toda operación que cambia datos exige el segundo factor
+ok 9 - MFA-03 una sesión anterior al cambio sigue consultando y puede verificarse sin volver a entrar
+ok 10 - MFA-04 no se activa sin la contraseña y el secreto se guarda cifrado
+ok 11 - MFA-05 un código sirve una sola vez, también en paralelo
+ok 12 - MFA-06 la verificación vence y no sirve a otro usuario
+ok 13 - MFA-07 el administrador restablece la MFA de quien perdió el teléfono
+ok 14 - MFA-08 cinco códigos errados bloquean al usuario y queda en la auditoría
+ok 15 - PB-01 RF_06 no se agenda en el pasado, fuera de horario ni en otra especialidad
+ok 16 - PB-02 RF_06 no se solapan las citas del médico; dos citas seguidas sí se permiten
+ok 17 - PB-03 RF_06 un paciente no puede tener dos citas a la misma hora
+ok 18 - PB-04 RF_06 dos transacciones a la vez no ocupan el mismo cupo
+ok 19 - PB-05 RF_09 una cita cancelada libera el cupo y ya no se puede atender
+ok 20 - PB-06 RF_05 y RF_07 no se da de baja a quien tiene citas pendientes
+ok 21 - PB-07 RF_04 no se da de baja una especialidad en uso; una libre sí
+ok 22 - PB-08 RF_08 no se quita un horario con citas; ampliarlo sí se permite
+ok 23 - PB-09 RF_10 eliminar un historial lo oculta pero lo conserva
+ok 24 - PB-10 RF_11 se rechazan signos vitales imposibles
+ok 25 - PB-11 el médico recibe sus citas cerradas solo si las pide con ?todas=true
+ok 26 - PB-12 editar un historial conserva sus datos y diagnósticos
+ok 27 - PB-13 los cupos descuentan las citas y ofrecen la propia al reprogramar
+ok 28 - PB-14 la cita guarda el motivo y se reprograma validando la agenda
+ok 29 - PB-15 RF_04 no se repite el nombre de una especialidad
+ok 30 - PB-16 RF_06 no se agenda hoy en una hora que ya pasó
+ok 31 - PB-17 RF_02 y RF_09 un médico no cierra la cita de otro al guardar un historial
+ok 32 - PB-18 RF_07 y RF_08 la baja o el cambio de horario esperan a la reserva
+ok 33 - PB-19 flujo completo: registrar, agendar, atender con IMC, consultar y ocultar
+ok 34 - PS-01 las rutas privadas responden 401 sin token
+ok 35 - PS-02 cada ruta rechaza con 403 a los roles no autorizados
+ok 36 - PS-03 cada rol puede consultar lo suyo
+ok 37 - PS-04 token alterado, vencido o sin firma se rechaza
+ok 38 - PS-05 el rol se toma de la base y no del token
+ok 39 - PS-06 un usuario inactivo no puede entrar
+ok 40 - PS-07 desactivar a un usuario corta su sesión abierta
+ok 41 - PS-08 el sexto intento de login se bloquea, también en paralelo
+ok 42 - PS-09 un médico no accede a registros de otro
+ok 43 - PS-10 las operaciones legítimas siguen funcionando
+ok 44 - PS-11 los errores no revelan SQL ni detalles internos
+ok 45 - PS-12 intentos de inyección no alteran la consulta
+ok 46 - PS-13 se rechazan contraseñas débiles al crear usuarios
+ok 47 - PS-14 la recepción no recibe cédula ni teléfono de los médicos
+ok 48 - PS-15 la auditoría registra eventos y no se puede alterar
+ok 49 - PS-16 la información pública no incluye datos personales
+ok 50 - PS-17 el médico solo ve historiales de sus pacientes y el panel no los nombra
+ok 51 - PR-01 el servidor sobrevive a un corte de conexiones de la base
+ok 52 - PU-01 toda ruta privada tiene política de acceso
+ok 53 - PU-02 una ruta desconocida no tiene permiso
+ok 54 - PU-03 el límite bloquea al quinto fallo y vence
+ok 55 - PU-04 política de contraseñas en sus límites
+ok 56 - PU-05 no arranca sin claves o con JWT_SECRET corto
+ok 57 - PU-08 acepta DATABASE_URL y verifica el certificado salvo que se indique lo contrario
+ok 58 - PU-06 detecta bloques de horario superpuestos solo en el mismo día
+ok 59 - PU-07 los cupos respetan el horario, las citas y la hora actual
+# tests 59
+# pass 59
+# fail 0
+
+Web: npm test
+ Test Files  7 passed (7)
+      Tests  15 passed (15)
+
+App: npm test con Chrome sin ventana
+TOTAL: 20 SUCCESS

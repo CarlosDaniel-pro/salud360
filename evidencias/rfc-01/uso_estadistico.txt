@@ -1,0 +1,16 @@
+Versión evaluada: 7d2a3da. 1500 operaciones al azar con la semilla 2026
+
+Operación             Total  Aceptadas  Rechazadas
+agendar                 533        313         220
+reprogramar             148         29         119
+atender                 190         75         115
+cancelar                170        108          62
+historial con cita      203         67         136
+historial sin cita       74         74           0
+editar historial         54         20          34
+ocultar historial        52         18          34
+baja de médico           33          0          33
+cambiar horario          43         18          25
+
+Operaciones después de las cuales no se cumplía alguna propiedad: 0
+Con 95 % de confianza, la tasa de fallo es menor a 0,20 % para este perfil (regla de tres).

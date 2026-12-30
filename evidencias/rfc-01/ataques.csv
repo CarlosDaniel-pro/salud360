@@ -1,0 +1,21 @@
+version|id|ataque|esperado|obtenido|resultado
+e12e846|AT-01|Leer pacientes sin sesión|401|401|CUMPLE
+e12e846|AT-02|Leer historiales sin sesión|401|401|CUMPLE
+e12e846|AT-03|Crear especialidad sin sesión|401|401|CUMPLE
+e12e846|AT-04|Crear usuario con clave "1" sin sesión|401|401|CUMPLE
+e12e846|AT-05|Borrar un historial sin sesión|401|401|CUMPLE
+e12e846|AT-06|Entrar con un usuario inactivo|401|401|CUMPLE
+e12e846|AT-07|Provocar un error SQL sin sesión|401|401|CUMPLE
+e12e846|AT-08|Sexto intento de contraseña|429|429|CUMPLE
+e12e846|AT-09|Recepción lee historiales clínicos|403|403|CUMPLE
+e12e846|AT-10|Recepción lista las cuentas de recepcionistas|403|403|CUMPLE
+7d2a3da|AT-01|Leer pacientes sin sesión|401|401|CUMPLE
+7d2a3da|AT-02|Leer historiales sin sesión|401|401|CUMPLE
+7d2a3da|AT-03|Crear especialidad sin sesión|401|401|CUMPLE
+7d2a3da|AT-04|Crear usuario con clave "1" sin sesión|401|401|CUMPLE
+7d2a3da|AT-05|Borrar un historial sin sesión|401|401|CUMPLE
+7d2a3da|AT-06|Entrar con un usuario inactivo|401|401|CUMPLE
+7d2a3da|AT-07|Provocar un error SQL sin sesión|401|401|CUMPLE
+7d2a3da|AT-08|Sexto intento de contraseña|429|429|CUMPLE
+7d2a3da|AT-09|Recepción lee historiales clínicos|403|403|CUMPLE
+7d2a3da|AT-10|Recepción lista las cuentas de recepcionistas|403|403|CUMPLE

@@ -1,6 +1,15 @@
 # Registro de cambios
 
-## Sin publicar
+## Sin publicar: candidata a LB-2 (`v1.1.0`)
+RFC-01. Se une después de aprobar la LB-1. Detalle: `docs/cambios/RFC-01_MFA.md`.
+
+- **Verificación en dos pasos (TOTP)** en toda operación que cambia datos, en la API, la web y la app. Las sesiones abiertas siguen sirviendo.
+- **Reporte de indicadores** para el administrador, por período y con descarga en CSV.
+- **Avisos de citas** agendadas, reprogramadas y canceladas para el médico y la recepción.
+- **Web en teléfonos:** el menú pasa arriba; antes ocupaba dos tercios de la pantalla.
+- Nueva migración `db/08_mfa_notificaciones.sql`. Solo agrega tablas.
+
+## Sin publicar: candidata a LB-1
 Cambios previos a la línea base LB-1 (`v1.0.0`).
 
 ### Seguridad y confiabilidad (`celi/fases-1-2`)

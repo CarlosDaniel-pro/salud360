@@ -1,0 +1,10 @@
+{"version":"e12e846","usuarios":50,"solicitudes":14612,"solicitudes_por_s":484.2,"errores_pct":0,"p95_ms":5.46,"p99_ms":10.27,"max_ms":176.83}
+{"version":"7d2a3da","usuarios":50,"solicitudes":14610,"solicitudes_por_s":483.6,"errores_pct":0,"p95_ms":5.85,"p99_ms":10.55,"max_ms":180.07}
+{"version":"7d2a3da","usuarios":100,"solicitudes":28996,"solicitudes_por_s":959.7,"errores_pct":0,"p95_ms":9.95,"p99_ms":31.29,"max_ms":98.68}
+{"version":"e12e846","usuarios":100,"solicitudes":29136,"solicitudes_por_s":964.5,"errores_pct":0,"p95_ms":6.18,"p99_ms":36.1,"max_ms":122.06}
+{"version":"e12e846","usuarios":200,"solicitudes":57460,"solicitudes_por_s":1901.4,"errores_pct":0,"p95_ms":13.3,"p99_ms":54.36,"max_ms":117.55}
+{"version":"7d2a3da","usuarios":200,"solicitudes":57382,"solicitudes_por_s":1898.6,"errores_pct":0,"p95_ms":11.58,"p99_ms":65.72,"max_ms":186.38}
+{"version":"7d2a3da","usuarios":200,"solicitudes":57278,"solicitudes_por_s":1895,"errores_pct":0,"p95_ms":14.1,"p99_ms":43.77,"max_ms":144.08}
+{"version":"e12e846","usuarios":200,"solicitudes":57490,"solicitudes_por_s":1902.4,"errores_pct":0,"p95_ms":8.83,"p99_ms":72.79,"max_ms":201.54}
+{"version":"e12e846","usuarios":200,"solicitudes":57890,"solicitudes_por_s":1915.4,"errores_pct":0,"p95_ms":8.88,"p99_ms":36.58,"max_ms":95.18}
+{"version":"7d2a3da","usuarios":200,"solicitudes":57882,"solicitudes_por_s":1915,"errores_pct":0,"p95_ms":8.13,"p99_ms":19.93,"max_ms":342}

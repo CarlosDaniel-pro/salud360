@@ -1,0 +1,21 @@
+navegador|versión|tamaño|recorrido|resultado|detalle
+Chrome|159.0.8154.112|escritorio 1366x768|Administrador: crear especialidad con MFA|CUMPLE|
+Chrome|159.0.8154.112|escritorio 1366x768|Administrador: reporte de indicadores|CUMPLE|
+Chrome|159.0.8154.112|escritorio 1366x768|Recepción: agenda de citas|CUMPLE|
+Chrome|159.0.8154.112|escritorio 1366x768|Médico: avisos de citas|CUMPLE|
+Chrome|159.0.8154.112|escritorio 1366x768|App: recepción cancela una cita con MFA|CUMPLE|
+Chrome|159.0.8154.112|movil 390x844|Administrador: crear especialidad con MFA|CUMPLE|
+Chrome|159.0.8154.112|movil 390x844|Administrador: reporte de indicadores|CUMPLE|
+Chrome|159.0.8154.112|movil 390x844|Recepción: agenda de citas|CUMPLE|
+Chrome|159.0.8154.112|movil 390x844|Médico: avisos de citas|CUMPLE|
+Chrome|159.0.8154.112|movil 390x844|App: recepción cancela una cita con MFA|CUMPLE|
+Edge|159.0.4402.72|escritorio 1366x768|Administrador: crear especialidad con MFA|CUMPLE|
+Edge|159.0.4402.72|escritorio 1366x768|Administrador: reporte de indicadores|CUMPLE|
+Edge|159.0.4402.72|escritorio 1366x768|Recepción: agenda de citas|CUMPLE|
+Edge|159.0.4402.72|escritorio 1366x768|Médico: avisos de citas|CUMPLE|
+Edge|159.0.4402.72|escritorio 1366x768|App: recepción cancela una cita con MFA|CUMPLE|
+Edge|159.0.4402.72|movil 390x844|Administrador: crear especialidad con MFA|CUMPLE|
+Edge|159.0.4402.72|movil 390x844|Administrador: reporte de indicadores|CUMPLE|
+Edge|159.0.4402.72|movil 390x844|Recepción: agenda de citas|CUMPLE|
+Edge|159.0.4402.72|movil 390x844|Médico: avisos de citas|CUMPLE|
+Edge|159.0.4402.72|movil 390x844|App: recepción cancela una cita con MFA|CUMPLE|
