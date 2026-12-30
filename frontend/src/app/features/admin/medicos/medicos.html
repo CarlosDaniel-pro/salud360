@@ -108,6 +108,12 @@
                                     <img src="https://img.icons8.com/?size=100&id=FqXXiSW8IUD4&format=png&color=000000" alt="Eliminar" width="16" height="16" />
                                 </button>
 
+                                @if (medico.mfa) {
+                                <button class="btn btn-light btn-sm rounded-circle me-1 text-success shadow-sm" title="Restablecer la verificación en dos pasos" aria-label="Restablecer la verificación en dos pasos" (click)="restablecerMfa(medico)">
+                                    <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                                </button>
+                                }
+
                                 <!-- Botón Configurar Horario -->
                                 <button class="btn btn-light btn-sm rounded-circle text-info shadow-sm" title="Configurar Horario" data-bs-toggle="modal" data-bs-target="#modalHorario" (click)="abrirModalHorario(medico)">
                                     <img src="https://img.icons8.com/?size=100&id=h4gbiurTajWV&format=png&color=000000" alt="Horario" width="16" height="16" />

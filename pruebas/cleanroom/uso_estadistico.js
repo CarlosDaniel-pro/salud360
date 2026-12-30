@@ -7,6 +7,7 @@ if (!/prueba/i.test(process.env.DB_NAME || '')) throw new Error('DB_NAME debe co
 process.env.JWT_SECRET ||= 'secreto-solo-para-pruebas-automaticas-0001';
 const app = require(path.join(B, 'index'));
 const pool = require(path.join(B, 'db'));
+const { verificarMfa } = require(path.join(B, 'test', 'apoyo'));
 
 const TOTAL = Number(process.argv[2]) || 3000;
 const semilla = Number(process.argv[3]) || 2026;
@@ -41,7 +42,7 @@ const PROPIEDADES = {
     };
     const t = {};
     for (const [n, c] of [['A', 'admin'], ['1', 'medico1'], ['2', 'medico2'], ['R', 'recepcion']]) {
-        t[n] = (await pedir('POST', '/auth/login', null, { correo: `${c}@prueba.local`, contrasena: 'Pruebas-Salud360' })).datos.token;
+        t[n] = await verificarMfa(base, (await pedir('POST', '/auth/login', null, { correo: `${c}@prueba.local`, contrasena: 'Pruebas-Salud360' })).datos.token);
     }
     const sql = async(q, p) => (await pool.query(q, p)).rows;
     await sql('DELETE FROM horario_medico h WHERE NOT EXISTS (SELECT 1 FROM cita_medica c WHERE c.id_medico = h.id_medico)');

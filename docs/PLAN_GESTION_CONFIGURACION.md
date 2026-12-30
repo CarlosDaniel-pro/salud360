@@ -82,7 +82,7 @@ Antes de LB-1, cada arreglo se registra como *issue*. Después, se usa la planti
 
 | ID | Solicitud | Origen | Decisión | Versión |
 | --- | --- | --- | --- | --- |
-| RFC-01 | Autenticación multifactor en operaciones críticas | Enunciado del proyecto | Pendiente: requiere LB-1 aprobada | — |
+| RFC-01 | Autenticación multifactor en operaciones críticas | Enunciado del proyecto | Propuesta: aceptar. Implementada en rama ([expediente](cambios/RFC-01_MFA.md)); falta aprobar la LB-1 y el cambio | v1.1.0 (prevista) |
 | RFC-02 | Borrado definitivo del historial a pedido del paciente | Sugerencia para el requisito contradictorio | Propuesta: rechazarla, porque contradice RF_10 (CE-4 del modelo). Pendiente la aprobación del grupo | — |
 
 ## Integridad

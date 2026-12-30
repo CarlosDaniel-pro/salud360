@@ -1,0 +1,94 @@
+<div class="container-fluid">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold text-dark mb-1">Reporte de indicadores</h3>
+            <p class="text-muted mb-0 small">Resultados de la agenda y de la seguridad en un período</p>
+        </div>
+        <form class="d-flex flex-wrap align-items-end gap-2" (ngSubmit)="consultar()">
+            <div>
+                <label for="desde" class="form-label small fw-bold mb-1">Desde</label>
+                <input id="desde" name="desde" type="date" class="form-control" required [(ngModel)]="desde">
+            </div>
+            <div>
+                <label for="hasta" class="form-label small fw-bold mb-1">Hasta</label>
+                <input id="hasta" name="hasta" type="date" class="form-control" required [(ngModel)]="hasta">
+            </div>
+            <button type="submit" class="btn btn-success">Consultar</button>
+            <button type="button" class="btn btn-outline-success" [disabled]="!reporte" (click)="descargar()">Descargar CSV</button>
+        </form>
+    </div>
+
+    @if (mensajeError) {
+    <div class="alert alert-danger" role="alert">{{ mensajeError }}</div>
+    }
+
+    @if (reporte; as r) {
+    <div class="row g-3 mb-4">
+        @for (t of [
+            { titulo: 'Citas del período', valor: r.citas.total },
+            { titulo: 'Tasa de atención', valor: porcentaje(r.citas.atencion_pct) },
+            { titulo: 'Tasa de cancelación', valor: porcentaje(r.citas.cancelacion_pct) },
+            { titulo: 'Pacientes atendidos', valor: r.citas.pacientes_atendidos },
+            { titulo: 'Citas pasadas sin cerrar', valor: r.citas.sin_cerrar }
+        ]; track t.titulo) {
+        <div class="col-6 col-lg">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body">
+                    <p class="text-muted fw-bold small mb-1">{{ t.titulo }}</p>
+                    <p class="fw-bolder fs-3 text-dark mb-0">{{ t.valor }}</p>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    <p class="text-muted small">Las tasas se calculan sobre las citas finalizadas y canceladas. Las que siguen agendadas no cuentan.</p>
+
+    @for (tabla of tablas; track tabla.titulo) {
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body">
+            <h5 class="fw-bold text-dark">{{ tabla.titulo }}</h5>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="small text-muted">
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col" class="text-end">Total</th>
+                            <th scope="col" class="text-end">Agendadas</th>
+                            <th scope="col" class="text-end">Finalizadas</th>
+                            <th scope="col" class="text-end">Canceladas</th>
+                            <th scope="col" class="text-end">Cancelación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (f of tabla.filas; track $index) {
+                        <tr>
+                            <th scope="row" class="fw-normal">{{ f.nombre }}</th>
+                            <td class="text-end">{{ f.total }}</td>
+                            <td class="text-end">{{ f.agendadas }}</td>
+                            <td class="text-end">{{ f.finalizadas }}</td>
+                            <td class="text-end">{{ f.canceladas }}</td>
+                            <td class="text-end">{{ porcentaje(f.cancelacion_pct) }}</td>
+                        </tr>
+                        } @empty {
+                        <tr><td colspan="6" class="text-center text-muted py-3">No hay citas en este período.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+            <h5 class="fw-bold text-dark">Seguridad</h5>
+            <dl class="row mb-0">
+                @for (s of seguridad; track s[0]) {
+                <dt class="col-8 col-md-4 fw-normal py-1">{{ s[1] }}</dt>
+                <dd class="col-4 col-md-2 fw-bold text-end py-1 mb-0">{{ r.seguridad[s[0]] }}</dd>
+                }
+            </dl>
+        </div>
+    </div>
+    }
+</div>

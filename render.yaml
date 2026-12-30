@@ -23,6 +23,9 @@ services:
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
+      # Cifra los secretos de la verificación en dos pasos. No cambiarla después.
+      - key: MFA_CLAVE
+        generateValue: true
       - key: DB_POOL_MAX
         value: "10"
       - key: ZONA_HORARIA

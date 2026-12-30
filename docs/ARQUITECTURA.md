@@ -28,6 +28,7 @@ flowchart TB
 - **Una API para los dos clientes.** Antes la app usaba `backend-movil`, con sus propias reglas y sin los controles de seguridad. Dos API permitían que un mismo dato se tratara de dos formas.
 - **Reglas de citas en la base.** Dos peticiones simultáneas pueden pasar una validación hecha solo en la API.
 - **Negar por defecto.** Una ruta que no está en `seguridad/permisos.js` no funciona, y PU-01 lo comprueba.
+- **Segundo factor por defecto.** Toda ruta que cambia datos exige un código temporal, salvo excepción expresa en `seguridad/permisos.js` (MFA-02 lo comprueba). Detalle: `cambios/RFC-01_MFA.md`.
 - **Rutas públicas aparte.** `/api/publico/...` entrega solo especialidades, nombres de médicos y horarios.
 
 ## Agregar una función

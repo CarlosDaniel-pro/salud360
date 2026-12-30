@@ -1,3 +1,4 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
+  <app-verificacion-mfa *ngIf="mfa.pedido$ | async as pedido" [pedido]="pedido"></app-verificacion-mfa>
 </ion-app>

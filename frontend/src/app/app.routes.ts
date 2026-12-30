@@ -39,6 +39,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/recepcionistas/recepcionistas').then(m => m.RecepcionistasComponent) 
       },
 
+      {
+        path: 'admin/reportes',
+        canActivate: [rolGuard],
+        data: { roles: ['Admin'] },
+        loadComponent: () => import('./features/admin/reportes/reportes').then(m => m.ReportesComponent)
+      },
+
       // --- RUTAS DE LA AGENDA, PACIENTES E HISTORIAL MÉDICO ---
       { 
         path: 'recepcionista/agenda',

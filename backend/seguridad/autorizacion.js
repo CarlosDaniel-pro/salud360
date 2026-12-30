@@ -1,6 +1,8 @@
 const jwt = require('jsonwebtoken');
 const pool = require('../db');
 const { buscarRegla } = require('./permisos');
+const { vigenciaMs } = require('./mfa');
+const mfaUsuario = require('../datos/mfa');
 
 const esEntero = (v) => /^[1-9]\d{0,8}$/.test(String(v));
 const negar = (res, estado, error) => res.status(estado).json({ error });
@@ -22,7 +24,9 @@ async function identificar(req) {
            JOIN persona p ON p.id_persona = u.id_persona
            LEFT JOIN medico m ON m.id_usuario = u.id_usuario
           WHERE u.id_usuario = $1`, [datos.id_usuario]);
-    return rows[0] && rows[0].estado === true ? rows[0] : null;
+    if (!rows[0] || rows[0].estado !== true) return null;
+    // Los tokens anteriores a la MFA no traen el dato «mfa»: siguen sirviendo para consultar.
+    return { ...rows[0], vence: datos.exp, mfa: datos.mfa || 0 };
 }
 
 // Reglas de pertenencia: tener el rol no basta para tocar datos de otro usuario.
@@ -65,6 +69,16 @@ async function autorizar(req, res, next) {
     }
     if (!await esPropio(req, regla)) {
         return negar(res, 403, 'Solo puede acceder a sus propios registros.');
+    }
+    // El segundo factor va al final: quien no tiene permiso recibe el mismo rechazo de siempre.
+    // Se responde 403 y no 401 para que los clientes no cierren la sesión.
+    if (regla.mfa && Date.now() >= usuario.mfa * 1000 + vigenciaMs()) {
+        const configurada = (await mfaUsuario.buscar(usuario.id_usuario))?.activo === true;
+        req.faltaMfa = true;
+        return res.status(403).json({
+            error: 'Esta operación necesita la verificación en dos pasos.',
+            codigo: configurada ? 'MFA_REQUERIDA' : 'MFA_SIN_CONFIGURAR'
+        });
     }
     next();
 }

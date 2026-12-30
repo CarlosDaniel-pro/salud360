@@ -1,0 +1,33 @@
+<div class="fondo">
+  <form class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-mfa" (ngSubmit)="continuar()">
+    <header>
+      <h2 id="titulo-mfa">Verificación en dos pasos</h2>
+      <button type="button" class="cerrar" aria-label="Cancelar" (click)="cancelar()">×</button>
+    </header>
+
+    <ng-container *ngIf="faltaContrasena; else pedirCodigo">
+      <p class="ayuda">
+        Los cambios en Salud360 necesitan un código de su teléfono. Instale una aplicación como
+        Google Authenticator y confirme su contraseña.
+      </p>
+      <label for="mfa-contrasena">Contraseña</label>
+      <input id="mfa-contrasena" name="contrasena" type="password" autocomplete="current-password" [(ngModel)]="contrasena">
+    </ng-container>
+
+    <ng-template #pedirCodigo>
+      <ng-container *ngIf="activacion">
+        <button type="button" class="abrir" (click)="abrirAplicacion()">Abrir mi aplicación de códigos</button>
+        <p class="ayuda">También puede escribir esta clave en ella, o escanear el código desde otro teléfono:</p>
+        <code>{{ activacion.secreto }}</code>
+        <img [src]="activacion.qr" alt="Código QR para la aplicación de códigos" width="180" height="180">
+      </ng-container>
+      <label for="mfa-codigo">Código de 6 dígitos que muestra su aplicación</label>
+      <input id="mfa-codigo" name="codigo" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" [(ngModel)]="codigo">
+    </ng-template>
+
+    <p class="error" role="alert" *ngIf="mensajeError">{{ mensajeError }}</p>
+    <button type="submit" class="guardar" [disabled]="!completo || procesando">
+      {{ procesando ? 'Verificando...' : faltaContrasena ? 'Continuar' : 'Verificar' }}
+    </button>
+  </form>
+</div>

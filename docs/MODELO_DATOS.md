@@ -25,6 +25,8 @@ erDiagram
 
 La tabla `auditoria` no tiene clave foránea a `usuario`, para que el registro sobreviva a los cambios de la cuenta.
 
+El script `db/08` (RFC-01) agrega `mfa_usuario`, con el secreto cifrado del segundo factor de cada `usuario`, y `notificacion`, con los avisos de citas de cada `usuario`.
+
 La tabla `migracion` solo anota los scripts que aplicó `backend/migrar.js`; no forma parte del modelo.
 
 ## Restricciones

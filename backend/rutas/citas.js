@@ -30,11 +30,11 @@ rutas.get('/medicos/:id/cupos', manejar(async(req, res) => {
     res.json(cuposLibres(agenda.bloques, ocupadas, { desde: fecha === agenda.hoy ? agenda.hora : '00:00' }));
 }));
 rutas.post('/citas', manejar(async(req, res) => {
-    const id = await citas.agendar(req.body);
+    const id = await citas.agendar(req.body, req.usuario.id_usuario);
     res.status(201).json({ message: 'Cita agendada exitosamente', id_cita: id });
 }));
 rutas.put('/citas/:id', manejar(async(req, res) => {
-    const cita = await citas.reprogramar(req.params.id, req.body);
+    const cita = await citas.reprogramar(req.params.id, req.body, req.usuario.id_usuario);
     if (!cita) throw noEncontrado('Cita médica no encontrada');
     res.json({ message: 'Cita actualizada exitosamente', cita });
 }));
@@ -43,7 +43,7 @@ rutas.patch('/citas/:id/atender', manejar(async(req, res) => {
     res.json({ message: 'Cita marcada como finalizada' });
 }));
 rutas.patch('/citas/:id/cancelar', manejar(async(req, res) => {
-    if (!await citas.cambiarEstado(req.params.id, 'Cancelada')) throw noEncontrado('Cita médica no encontrada');
+    if (!await citas.cambiarEstado(req.params.id, 'Cancelada', req.usuario.id_usuario)) throw noEncontrado('Cita médica no encontrada');
     res.json({ message: 'Cita cancelada exitosamente' });
 }));
 

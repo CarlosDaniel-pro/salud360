@@ -15,6 +15,9 @@ function clasificar(req, estado) {
         return 'LOGIN_FALLIDO';
     }
     if (estado === 401) return 'ACCESO_SIN_SESION';
+    if (req.faltaMfa) return 'MFA_REQUERIDA';
+    if (/^\/api\/mfa\//i.test(ruta) && estado !== 403) return estado < 400 ? 'MFA_CORRECTA' : 'MFA_FALLIDA';
+    if (/^\/api\/notificaciones(\/|$)/i.test(ruta) && estado < 400) return null;
     if (estado === 403) return 'ACCESO_DENEGADO';
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
         return estado < 400 ? 'OPERACION_CRITICA' : 'OPERACION_FALLIDA';

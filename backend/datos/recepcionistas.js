@@ -3,8 +3,9 @@ const pool = require('../db');
 const { transaccion } = require('../db');
 
 const listar = async() => (await pool.query(`
-    SELECT r.id_recepcionista AS id, p.cedula, p.nombres, p.apellidos,
-           u.correo_electronico AS correo, p.telefono, p.estado
+    SELECT r.id_recepcionista AS id, r.id_usuario, p.cedula, p.nombres, p.apellidos,
+           u.correo_electronico AS correo, p.telefono, p.estado,
+           EXISTS (SELECT 1 FROM mfa_usuario f WHERE f.id_usuario = u.id_usuario AND f.activo) AS mfa
       FROM recepcionista r
       JOIN usuario u ON u.id_usuario = r.id_usuario
       JOIN persona p ON p.id_persona = u.id_persona

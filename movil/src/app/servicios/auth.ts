@@ -42,6 +42,11 @@ export class AuthService {
     this.usuarioSubject.next(respuesta.usuario);
   }
 
+  /** La verificación en dos pasos entrega un token nuevo para la misma sesión. */
+  cambiarToken(token: string): void {
+    localStorage.setItem(TOKEN, token);
+  }
+
   cerrarSesion(): void {
     // Incluye las claves que usaban las versiones anteriores de la app.
     [TOKEN, USUARIO, 'salud360_token_v2', 'salud360_usuario_v2', 'salud360_token', 'salud360_usuario']

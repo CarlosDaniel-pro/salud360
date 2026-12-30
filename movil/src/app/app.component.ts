@@ -1,6 +1,10 @@
-import { Component } from '@angular/core';
+import { AsyncPipe, NgIf } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
+
+import { VerificacionMfaComponent } from './componentes/verificacion-mfa/verificacion-mfa.component';
+import { MfaService } from './servicios/mfa';
 
 import {
   homeOutline,
@@ -38,9 +42,11 @@ import {
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet],
+  imports: [AsyncPipe, IonApp, IonRouterOutlet, NgIf, VerificacionMfaComponent],
 })
 export class AppComponent {
+  readonly mfa = inject(MfaService);
+
 constructor() {
 
   addIcons({

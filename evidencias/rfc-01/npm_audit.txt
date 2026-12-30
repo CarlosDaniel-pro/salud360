@@ -1,0 +1,5 @@
+Versión evaluada: 7d2a3da. Comando: npm audit --omit=dev
+
+backend: found 0 vulnerabilities
+frontend: found 0 vulnerabilities
+movil: found 0 vulnerabilities

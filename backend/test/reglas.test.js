@@ -8,6 +8,7 @@ if (!/prueba/i.test(process.env.DB_NAME || '')) {
 process.env.JWT_SECRET ||= 'secreto-solo-para-pruebas-automaticas-0001';
 const app = require('../index');
 const pool = require('../db');
+const { verificarMfa } = require('./apoyo');
 
 let servidor, base;
 const t = {};
@@ -36,7 +37,7 @@ test.before(async() => {
     base = `http://127.0.0.1:${servidor.address().port}/api`;
     for (const [n, c] of [['admin', 'admin'], ['m1', 'medico1'], ['rec', 'recepcion']]) {
         const r = await pedir('POST', '/auth/login', null, { correo: `${c}@prueba.local`, contrasena: 'Pruebas-Salud360' });
-        t[n] = r.datos.token;
+        t[n] = await verificarMfa(base, r.datos.token);
     }
 });
 test.after(async() => { servidor.close(); await pool.end(); });
@@ -167,8 +168,8 @@ test('PB-16 RF_06 no se agenda hoy en una hora que ya pasó', async() => {
     rechaza(await agendar({ id_medico: 2, id_especialidad: 2, fecha: hoy.fecha, hora_inicio: '00:00', hora_fin: '00:30' }), /ya pasó/);
 });
 test('PB-17 RF_02 y RF_09 un médico no cierra la cita de otro al guardar un historial', async() => {
-    const m2 = (await pedir('POST', '/auth/login', null,
-        { correo: 'medico2@prueba.local', contrasena: 'Pruebas-Salud360' })).datos.token;
+    const m2 = await verificarMfa(base, (await pedir('POST', '/auth/login', null,
+        { correo: 'medico2@prueba.local', contrasena: 'Pruebas-Salud360' })).datos.token);
     const { datos } = await agendar({ fecha: lunes(9) });
     const h = { id_paciente: 1, id_especialidad: 1, estatura: 1.7, peso: 70, motivo: 'x', id_cita: datos.id_cita };
     const estado = async() => (await pool.query('SELECT estado FROM cita_medica WHERE id_cita = $1', [datos.id_cita])).rows[0].estado;

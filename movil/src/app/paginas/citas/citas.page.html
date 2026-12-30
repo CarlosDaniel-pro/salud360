@@ -48,6 +48,19 @@
 
         </section>
 
+        <section class="avisos" *ngIf="avisos && avisos.notificaciones.length > 0">
+            <button type="button" [attr.aria-expanded]="mostrarAvisos" (click)="alternarAvisos()">
+                Avisos de citas
+                <ion-badge color="danger" *ngIf="avisos.no_leidas > 0">{{ avisos.no_leidas }}</ion-badge>
+            </button>
+            <ul *ngIf="mostrarAvisos">
+                <li *ngFor="let aviso of avisos.notificaciones" [class.nuevo]="!aviso.leida">
+                    Cita {{ aviso.tipo.toLowerCase() }}: {{ aviso.paciente }}
+                    <span>{{ aviso.fecha | date:'dd/MM/yyyy' }}, {{ aviso.hora }} · Dr(a). {{ aviso.medico }}</span>
+                </li>
+            </ul>
+        </section>
+
         <button type="button" class="boton-nueva" *ngIf="puedeGestionar" (click)="abrirFormulario()">
             Agendar una cita
         </button>
